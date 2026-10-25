@@ -29,6 +29,13 @@
         ]
       }
     ],
+    "redirects": [
+      {
+        "source": "**",
+        "destination": "https://github.com/vokativ/glasanje",
+        "type": 302
+      }
+    ],
     "rewrites": [
       {
         "source": "**",

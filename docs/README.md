@@ -10,6 +10,7 @@ Start with the [README](../README.md) for registration preparation, optional fol
 | Understand maintained recipient exceptions | [Recipient decisions](recipient-decisions.md) |
 | Repeat browser, PDF and crawler checks | [Testing checklist](testing.md) |
 | Deploy, maintain domains or prepare for another election | [Deployment and maintenance](deployment.md) |
+| Website retirement, archive status and redirects | [Website retirement](retirement.md) |
 | Follow up on an already-sent registration | Public [Cyrillic human guide](https://korakdoglasa.org/pracenje/), [Latin human guide](https://korakdoglasa.org/pracenje/latin/) and [assistant playbook](https://korakdoglasa.org/pracenje/agent.md) |
 | Maintain follow-up content, resources and provider handoff | [Content maintenance contract](architecture.md#follow-up-content-maintenance), [routes and state](architecture.md#routes-and-state-transitions), [privacy boundaries](architecture.md#handoff-and-privacy), [test checklist](testing.md#follow-up-service) |
 
