@@ -2,16 +2,16 @@
 
 ## Hosting and domains
 
-Firebase Hosting serves the application and manages post-election retirement redirects. Cloudflare manages DNS for the public domains. GitHub Pages is disabled; the repository README and `docs/` provide the project archive and overview.
+Firebase Hosting serves only the post-election retirement redirects. Cloudflare manages DNS for the public domains. GitHub Pages is enabled and serves the `/docs` folder of the `master` branch (landing page `docs/index.html`, `.nojekyll`, URL https://vokativ.github.io/glasanje/). The retirement landing page is maintained in `docs/index.html`.
 
-Following the conclusion of the 2026 election cycle (25 October 2026), public domains are retired and configured in `firebase.json` to redirect all paths (`**`) to the GitHub repository page (`https://github.com/vokativ/glasanje`):
+Following the conclusion of the 2026 election cycle (25 October 2026), public domains are retired and configured in `firebase.json` to redirect all paths (`**`) to the GitHub Pages landing page (`https://vokativ.github.io/glasanje/`):
 
 | Domain | Public behavior |
 | --- | --- |
-| [korakdoglasa.org](https://korakdoglasa.org/) | Redirect (HTTP 302) to `https://github.com/vokativ/glasanje` |
-| [korakdoglasa.com](https://korakdoglasa.com/) | Redirect (HTTP 302) to `https://github.com/vokativ/glasanje` |
-| [korakdoglasa.rs](https://korakdoglasa.rs/) | Redirect (HTTP 302) to `https://github.com/vokativ/glasanje` |
-| [коракдогласа.срб](https://коракдогласа.срб/) | Redirect to `https://korakdoglasa.com/` (which redirects to GitHub) |
+| [korakdoglasa.org](https://korakdoglasa.org/) | Redirect (HTTP 302) to `https://vokativ.github.io/glasanje/` |
+| [korakdoglasa.com](https://korakdoglasa.com/) | Redirect (HTTP 302) to `https://vokativ.github.io/glasanje/` |
+| [korakdoglasa.rs](https://korakdoglasa.rs/) | Redirect (HTTP 302) to `https://vokativ.github.io/glasanje/` |
+| [коракдогласа.срб](https://коракдогласа.срб/) | Redirect to `https://korakdoglasa.com/` (which redirects to the Pages URL) |
 
 For complete rationale and lifecycle details, see [docs/retirement.md](retirement.md).
 All four use Cloudflare nameservers. Nameservers alone do not establish proxy status or ownership of redirect rules. Inspect the owning Cloudflare/Firebase settings before changing them. Keep accounts, credentials, DNS verification values and project selection in ignored local `OPERATOR.md` and `.firebaserc`; use [OPERATOR.md.example](../OPERATOR.md.example) on a fresh machine.

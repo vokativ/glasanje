@@ -11,7 +11,7 @@
 Кључни датуми изборног циклуса:
 - **3. октобар 2026. у 24:00 (поноћ по времену у Србији / 22:00:00Z):** Истекао је законски рок за подношење пријаве за упис у бирачки списак за гласање у иностранству (члан 16. Закона о јединственом бирачком списку).
 - **25. октобар 2026. године:** Одржани су избори за народне посланике Народне скупштине Републике Србије.
-- **25. октобар 2026. године:** Јавни веб-сајт је званично повучен из продукције, а све адресе преусмерене су на GitHub репозиторијум пројекта.
+- **25. октобар 2026. године:** Јавни веб-сајт је званично повучен из продукције, а све адресе преусмерене су на информативну страницу пројекта на GitHub Pages.
 
 ---
 
@@ -30,14 +30,14 @@
 
 ## 3. Архитектура преусмеравања (Redirects)
 
-Сви јавни домени пројекта преусмеравају се на страницу GitHub репозиторијума:
+Сви јавни домени пројекта преусмеравају се на информативну страницу на GitHub Pages (`https://vokativ.github.io/glasanje/`):
 
 | Домен | Преусмеравање | Статус |
 | --- | --- | --- |
-| `https://korakdoglasa.org/*` | `https://github.com/vokativ/glasanje` | HTTP 302 Found |
-| `https://korakdoglasa.com/*` | `https://github.com/vokativ/glasanje` | HTTP 302 Found |
-| `https://korakdoglasa.rs/*` | `https://github.com/vokativ/glasanje` | HTTP 302 Found |
-| `https://коракдогласа.срб/*` | `https://korakdoglasa.com/` → GitHub | Преусмеравање |
+| `https://korakdoglasa.org/*` | `https://vokativ.github.io/glasanje/` | HTTP 302 Found |
+| `https://korakdoglasa.com/*` | `https://vokativ.github.io/glasanje/` | HTTP 302 Found |
+| `https://korakdoglasa.rs/*` | `https://vokativ.github.io/glasanje/` | HTTP 302 Found |
+| `https://коракдогласа.срб/*` | `https://korakdoglasa.com/` → GitHub Pages | Преусмеравање |
 
 ### Технички детаљи конфигурације:
 - **Firebase Hosting (`firebase.json`):**
@@ -46,11 +46,13 @@
   "redirects": [
     {
       "source": "**",
-      "destination": "https://github.com/vokativ/glasanje",
+      "destination": "https://vokativ.github.io/glasanje/",
       "type": 302
     }
   ]
   ```
+- **GitHub Pages:**
+  Страница `docs/index.html` (објашњење шта је алат био и како је радио) служи се из фолдера `/docs` гране `master` на адреси `https://vokativ.github.io/glasanje/`.
 - **Зашто HTTP 302, а не 301:**
   Коришћењем статуса `302 Found` спречава се дуготрајно и тешко отклоњиво кеширање преусмеравања у прегледачима корисника (disk cache). Када се сајт поново покрене за следеће изборе (за 4–5 година), ранији посетиоци ће одмах добити нову верзију сајта без сукоба са кешираним трајним преусмеравањем (301).
 

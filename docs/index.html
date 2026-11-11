@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Корак до гласа — сајт је повучен након избора 2026.</title>
+<meta name="description" content="Корак до гласа је бесплатан алат отвореног кода који је помагао држављанима Србије у иностранству да припреме захтев за гласање из иностранства. Сајт је повучен након избора 25. октобра 2026. године; сав код је сачуван на GitHub-у.">
+<meta name="color-scheme" content="light dark">
+<style>
+:root {
+  --bg: #faf8f4;
+  --surface: #f1ede5;
+  --text: #22252b;
+  --muted: #5d636d;
+  --accent: #8c2f39;
+  --accent-hover: #6b1f28;
+  --border: #ddd7ca;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17191d;
+    --surface: #1f2227;
+    --text: #e6e3dc;
+    --muted: #a0a5ae;
+    --accent: #e0848d;
+    --accent-hover: #f1aab1;
+    --border: #33373e;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+.wrap {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 3rem 1.25rem 2.5rem;
+}
+header { padding-bottom: 2rem; border-bottom: 1px solid var(--border); }
+h1 {
+  margin: 0 0 0.75rem;
+  font-size: 2.25rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.subtitle { margin: 0; font-size: 1.15rem; color: var(--muted); }
+h2 {
+  margin: 2.5rem 0 0.75rem;
+  font-size: 1.4rem;
+  line-height: 1.3;
+  color: var(--accent);
+}
+p { margin: 0 0 1rem; }
+ul, ol { margin: 0 0 1rem; padding-left: 1.4rem; }
+li { margin-bottom: 0.5rem; }
+a { color: var(--accent); text-underline-offset: 0.18em; }
+a:hover { color: var(--accent-hover); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+.note {
+  background: var(--surface);
+  border-left: 4px solid var(--accent);
+  padding: 0.9rem 1.1rem;
+  border-radius: 0 6px 6px 0;
+}
+.note p:last-child { margin-bottom: 0; }
+footer {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+footer p { margin-bottom: 0.9rem; }
+@media (max-width: 30rem) {
+  .wrap { padding-top: 2rem; }
+  h1 { font-size: 1.8rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Корак до гласа</h1>
+  <p class="subtitle">Сајт је завршио своју мисију у изборном циклусу 2026. и повучен је. Избори су одржани 25. октобра 2026. године.</p>
+</header>
+
+<main>
+<section>
+  <h2>Шта је ово било?</h2>
+  <p><strong>Корак до гласа</strong> је био бесплатан, независан грађански алат отвореног кода. Помагао је држављанима Србије који живе у иностранству да припреме званичан захтев за упис у бирачки списак ради гласања у иностранству и да га затим сами пошаљу надлежном дипломатско-конзуларном представништву Србије.</p>
+  <p>Није било налога ни пријављивања. Лични подаци нису се слали нити чували ни на једном серверу: попуњавање и израда PDF документа одвијали су се искључиво у вашем прегледачу, на вашем уређају. Алат није примао гласове, није подносио захтев уместо вас и није био сајт државног органа.</p>
+</section>
+
+<section>
+  <h2>Како је радило?</h2>
+  <ol>
+    <li>Изабрали бисте државу у којој живите.</li>
+    <li>Алат би одредио надлежно представништво и приказао његов контакт за изборе.</li>
+    <li>Унели бисте своје податке — све у прегледачу, без слања на сервер.</li>
+    <li>Преузели бисте попуњен захтев као PDF документ.</li>
+    <li>Сами бисте га послали имејлом најкасније до рока: 3. октобра 2026. у 24:00 по српском времену.</li>
+  </ol>
+  <p>За оне који су захтев већ послали постојао је и посебан пакет за праћење поднете пријаве, са упутствима и обрасцима порука за проверу пријема и исхода.</p>
+</section>
+
+<section>
+  <h2>Где је све сада?</h2>
+  <p>Све је сачувано у јавном GitHub репозиторијуму пројекта: изворни код, база контаката представништава, документација и пакет за праћење пријава. Пројекат је објављен под МИТ лиценцом, па га свако може слободно прегледати, преузети и прилагодити.</p>
+  <ul>
+    <li><a href="https://github.com/vokativ/glasanje">GitHub репозиторијум пројекта</a></li>
+    <li><a href="https://github.com/vokativ/glasanje#readme">README — опис пројекта</a></li>
+    <li><a href="https://github.com/vokativ/glasanje/blob/master/docs/retirement.md">Пуна белешка о повлачењу и архивирању</a></li>
+  </ul>
+</section>
+
+<section>
+  <h2>Званични контакти</h2>
+  <div class="note">
+    <p>За информације о упису у бирачки списак ван изборног периода обратите се званичним институцијама:</p>
+    <ul>
+      <li><a href="https://mduls.gov.rs/">Министарство државне управе и локалне самоуправе</a></li>
+      <li><a href="https://upit.birackispisak.gov.rs/">Провера уписа у бирачки списак</a></li>
+      <li><a href="https://mfa.gov.rs/">Министарство спољних послова</a></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>Овај сајт је повучен након избора одржаних 25. октобра 2026. године.</p>
+  <p lang="en"><strong>In English:</strong> Корак до гласа (“A Step to the Vote”) was a free, open-source civic tool that helped Serbian citizens abroad prepare a voter-registration request for the 2026 parliamentary elections. The request was generated as a PDF entirely in the user’s browser, with no accounts and no personal data stored on a server, and users sent it themselves to the responsible Serbian embassy or consulate. The website was retired after the election held on 25 October 2026; the full source code is archived under the MIT licence at <a href="https://github.com/vokativ/glasanje">github.com/vokativ/glasanje</a>.</p>
+</footer>
+</div>
+</body>
+</html>

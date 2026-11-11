@@ -32,7 +32,7 @@
     "redirects": [
       {
         "source": "**",
-        "destination": "https://github.com/vokativ/glasanje",
+      "destination": "https://vokativ.github.io/glasanje/",
         "type": 302
       }
     ],
