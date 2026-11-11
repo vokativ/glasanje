@@ -2,21 +2,27 @@
 
 ## Hosting and domains
 
-Firebase Hosting serves only the post-election retirement redirects. Cloudflare manages DNS for the public domains. GitHub Pages is enabled and serves the `/docs` folder of the `master` branch (landing page `docs/index.html`, `.nojekyll`, URL https://vokativ.github.io/glasanje/). The retirement landing page is maintained in `docs/index.html`.
+Cloudflare manages DNS for the public domains and answers all four retired domains itself with a single account-level Bulk Redirect. GitHub Pages is enabled and serves the `/docs` folder of the `master` branch (landing page `docs/index.html`, `.nojekyll`, URL https://vokativ.github.io/glasanje/). The retirement landing page is maintained in `docs/index.html`. Firebase Hosting is not in the public DNS path; the Firebase project is kept only for its release history and so that its `*.web.app` hostname still redirects (`firebase.json` retains the catch-all redirect).
 
-Following the conclusion of the 2026 election cycle (25 October 2026), public domains are retired and configured in `firebase.json` to redirect all paths (`**`) to the GitHub Pages landing page (`https://vokativ.github.io/glasanje/`):
+After the 2026 election cycle (25 October 2026) the public domains are retired. Each zone has one proxied placeholder `A` record (`192.0.2.1`, originless; a DNS-only record would time out because nothing answers at that address). The Cloudflare account-level Bulk Redirect list `korakdoglasa_retired`, referenced by one account-level redirect rule, matches all four hostnames and answers HTTP 302 to the Pages landing page for every path:
 
 | Domain | Public behavior |
 | --- | --- |
-| [korakdoglasa.org](https://korakdoglasa.org/) | Redirect (HTTP 302) to `https://vokativ.github.io/glasanje/` |
-| [korakdoglasa.com](https://korakdoglasa.com/) | Redirect (HTTP 302) to `https://vokativ.github.io/glasanje/` |
-| [korakdoglasa.rs](https://korakdoglasa.rs/) | Redirect (HTTP 302) to `https://vokativ.github.io/glasanje/` |
-| [коракдогласа.срб](https://коракдогласа.срб/) | Redirect to `https://korakdoglasa.com/` (which redirects to the Pages URL) |
+| [korakdoglasa.org](https://korakdoglasa.org/) | Cloudflare edge redirect (HTTP 302) to `https://vokativ.github.io/glasanje/` |
+| [korakdoglasa.com](https://korakdoglasa.com/) | Same |
+| [korakdoglasa.rs](https://korakdoglasa.rs/) | Same |
+| [коракдогласа.срб](https://коракдогласа.срб/) | Same; list source is the punycode name `xn--80aaake8abkwdst.xn--90a3ac/` (a Unicode name never matches) |
+
+The list items use 302, subpath matching and include-subdomains on, and path and query preservation off, so deep links such as `/status` land on the landing page instead of 404ing under `/glasanje/`. Keep the target's trailing slash. Redirects must stay 302, never 301: an earlier 301 from the `.срб` domain to `.com` may still be cached in some browsers, so keep `.com` redirecting for as long as `.срб` matters. Single Redirect rules in a zone run before Bulk Redirects and would override the list, so do not leave zone-level redirect rules on these hostnames.
 
 For complete rationale and lifecycle details, see [docs/retirement.md](retirement.md).
-All four use Cloudflare nameservers. Nameservers alone do not establish proxy status or ownership of redirect rules. Inspect the owning Cloudflare/Firebase settings before changing them. Keep accounts, credentials, DNS verification values and project selection in ignored local `OPERATOR.md` and `.firebaserc`; use [OPERATOR.md.example](../OPERATOR.md.example) on a fresh machine.
+All four use Cloudflare nameservers; the Cloudflare account owns the DNS records, the Bulk list and the redirect rule. The `_acme-challenge` and `hosting-site=` TXT records are Firebase leftovers that are harmless to keep. Do not touch the SPF TXT record on `korakdoglasa.com`. Keep accounts, credentials, DNS verification values and project selection in ignored local `OPERATOR.md` and `.firebaserc`; use [OPERATOR.md.example](../OPERATOR.md.example) on a fresh machine.
 
-`firebase.json` serves `dist/glasanje` with SPA rewrites and cache/security headers. Vite builds from root `index.html`. `predev` and `build` generate ignored `public/pracenje/` resources from the maintained `content/follow-up/` package; those files are copied directly to Hosting, so Firebase serves them before the SPA rewrite. `public/sw.js` fetches `/pracenje/` from network without storing it in Cache Storage. Publishing raw repository files is not a working deployment.
+The domains are the long-term risk: renewal lapses, nameserver drift away from Cloudflare, or a changed Pages URL (renamed repo, changed Pages source) would break the redirects without any alert. Keep auto-renew on at each registrar and consider a free uptime monitor on the four hostnames.
+
+Email is not configured on these domains. Possible hardening to consider later, none of it done yet: a null MX (`0 .`), `v=spf1 -all` and a `_dmarc` record with `p=reject` on every zone, which stops others spoofing the domains. Confirm nobody sends mail as `@korakdoglasa.com` before replacing its Porkbun SPF record.
+
+When the application is live, `firebase.json` serves `dist/glasanje` with SPA rewrites and cache/security headers. Vite builds from root `index.html`. `predev` and `build` generate ignored `public/pracenje/` resources from the maintained `content/follow-up/` package; those files are copied directly to Hosting, so Firebase serves them before the SPA rewrite. `public/sw.js` fetches `/pracenje/` from network without storing it in Cache Storage. Publishing raw repository files is not a working deployment.
 
 Direct Markdown responses require `text/markdown; charset=utf-8`. Firebase headers and Vite development/preview middleware supply that header; verify decoding in the browser as well as response bytes. A working HTML guide does not prove the raw agent document is correctly decoded.
 
@@ -47,12 +53,13 @@ Keep a verified snapshot of the latest successful release until its replacement 
 - **Soak period and deployment freeze**: Deploy the deadline release 24–48 hours ahead of the deadline (`2026-10-03T22:00:00Z`). Freeze deployments from 2026-10-02T00:00:00Z until after the election deadline so visitors receive a thoroughly soaked build.
 ## Domain maintenance
 
-For each domain inspect authoritative nameservers, HTTPS certificates, response/redirect destination, application assets and `/status`. When changing redirects, test paths and queries, including `?script=latin` and country-entry parameters.
+For each domain inspect authoritative nameservers, the proxied placeholder record, the Bulk Redirect list and rule, and the HTTP response (one 302 hop to the Pages URL, for `http` and `https`, with a deep path and a query string). Local resolvers can cache the previous record for minutes; test against the Cloudflare edge IP with `curl --resolve` to confirm. When the application is live again, also check HTTPS certificates, application assets and `/status`.
 
 For new or repaired custom domains use the current [Firebase procedure](https://firebase.google.com/docs/hosting/custom-domain) and exact generated records. Preserve unrelated mail and verification records. Inspect existing [Cloudflare proxy status](https://developers.cloudflare.com/dns/proxy-status/) rather than toggling it by assumption. Normal application releases need no DNS change.
 
 ## Preparing for another election
 
+- **Revive the domains first.** For each of `korakdoglasa.org`, `.com` and `.rs`: re-point the apex `A` record to the Firebase address (DNS-only), re-verify the custom domain in Firebase (new `hosting-site=` and `_acme-challenge` records as generated), and remove the hostname from the Bulk list `korakdoglasa_retired` (or disable its redirect rule). Firebase does not support the Cyrillic domain, so `.срб` stays an edge redirect: replace its Bulk list item with a zone Single Redirect (302) to `https://korakdoglasa.com/`. Remove the `redirects` block from `firebase.json` before deploying. Never use 301.
 - Verify the official form, election date, registration deadline and source links. Do not relabel old notices as current.
 - Review `src/lib/deadline.ts`, `src/lib/missionInquiry.ts`, export/invitation copy, README and election ID/year in commands and provenance.
 - Update versioned template references in `src/lib/pdf.ts` and `public/sw.js` together. Render every PDF page to check coordinates, glyphs and attachments; review public-asset cache versioning.
