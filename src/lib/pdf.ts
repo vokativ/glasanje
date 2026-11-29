@@ -5,6 +5,8 @@
  * module does not submit or otherwise transmit them.
  */
 
+import { BASELINE_OFFSET, fitText } from './pdfFit';
+
 export interface ApplicationFormData {
   fullName: string;
   parentName: string;
@@ -23,7 +25,7 @@ export interface ApplicationFormData {
 // below: the first template page is the application form and Roboto supplies
 // the Serbian glyphs that the generated entries require.
 
-const TEMPLATE_URL = '/assets/Zahtev-za-glasanje-u-inostranstvu-2026-11-26.pdf';
+const TEMPLATE_URL = '/assets/Zahtev-za-glasanje-u-inostranstvu-2026-11-26-word.pdf';
 const FONT_URL = '/assets/Roboto-Regular.ttf';
 
 // Cache immutable asset bytes only. Never cache ApplicationFormData, which can
@@ -80,114 +82,79 @@ export async function generateApplicationPdf(data: ApplicationFormData): Promise
     import('@pdf-lib/fontkit'),
   ]);
 
-  const pdfDoc = await PDFDocument.load(template);
+  // updateMetadata:false keeps pdf-lib from adding Producer/Creator and dates; the
+  // template carries only its title and no personal data.
+  const pdfDoc = await PDFDocument.load(template, { updateMetadata: false });
   pdfDoc.registerFontkit(fontkit);
   const robotoFont = await pdfDoc.embedFont(font);
 
-  const pages = pdfDoc.getPages();
-  const page1 = pages[0];
-  // Text wraps to stay inside each template field, but deliberately does not
-  // truncate or paginate: callers must keep field values within the form's space.
-  // By default the last line sits on the field's rule and earlier lines rise above
-  // it, so a wrapped value never crosses the rule into the next field.
+  const page1 = pdfDoc.getPages()[0];
+  const black = rgb(0, 0, 0);
 
-  const writeWrappedText = (
-    page: typeof page1,
+  // Every value is fitted to its field, never truncated: wrapped to the rule width
+  // with the last line on the rule, the font shrinking in 0.5 pt steps to a floor
+  // until the block fits the space up to the element above. A value that still does
+  // not fit fails the export visibly (input limits in formLimits.ts prevent this).
+  const measure = (text: string, size: number) => robotoFont.widthOfTextAtSize(text, size);
+  const drawFitted = (
+    label: string,
     text: string,
     x: number,
-    y: number,
-    font: typeof robotoFont,
-    fontSize: number = 10,
-    maxWidth: number = 260,
-    lineHeight: number = 13,
-    lastLineOnBaseline: boolean = true,
-  ): void => {
-    if (!text) return;
-
-    const lines: string[] = [];
-    let currentLine = '';
-    for (const word of text.trim().split(/\s+/)) {
-      const testLine = currentLine ? `${currentLine} ${word}` : word;
-      if (font.widthOfTextAtSize(testLine, fontSize) > maxWidth && currentLine) {
-        lines.push(currentLine);
-        currentLine = word;
-      } else {
-        currentLine = testLine;
-      }
+    ruleY: number,
+    maxWidth: number,
+    maxHeight: number,
+    maxSize: number,
+    minSize: number,
+    singleLine = false,
+  ) => {
+    if (!text.trim()) return;
+    const fit = fitText({ text, maxWidth, maxHeight, maxSize, minSize, singleLine, measure });
+    if (!fit.fits) {
+      throw new Error(`Поље „${label}“ је предугачко да стане у образац. Скратите унос.`);
     }
-    if (currentLine) lines.push(currentLine);
-
-    let currentY = lastLineOnBaseline ? y + (lines.length - 1) * lineHeight : y;
-    for (const line of lines) {
-      page.drawText(line, { x, y: currentY, size: fontSize, font, color: rgb(0, 0, 0) });
-      currentY -= lineHeight;
+    let y = ruleY + BASELINE_OFFSET + (fit.lines.length - 1) * fit.lineHeight;
+    for (const line of fit.lines) {
+      page1.drawText(line, { x, y, size: fit.size, font: robotoFont, color: black });
+      y -= fit.lineHeight;
     }
   };
 
-  // Single-line value on a short rule (phone, e-mail): shrink the font until it
-  // fits, so a long address stays on its line instead of running past the margin.
-  const writeFittedText = (text: string, x: number, y: number, maxWidth: number): void => {
-    let size = 10;
-    while (size > 6 && robotoFont.widthOfTextAtSize(text, size) > maxWidth) size -= 0.5;
-    page1.drawText(text, { x, y, size, font: robotoFont, color: rgb(0, 0, 0) });
-  };
+  // Placement mirrors the official MFA form (Word export, A4, 595.25 x 842 pt) in
+  // PDF points from the lower-left; ruleY is the field's underline. A replacement
+  // template needs every number below re-measured.
+  const FIELD_X = 295; // 3 pt inside the rules, which span x = 292..533
+  const FIELD_WIDTH = 235;
+  const GAP = 2; // clearance below the element above a field
+  const TITLE_BOTTOM = 673.4; // bottom of the last heading line
+  const NAME_RULE = 607.5;
+  const PARENT_RULE = 582.2;
+  const JMBG_BOX = { x0: 291.62, pitch: 18.5, bottom: 529.8, height: 27.4 };
+  const ADDRESS_RULE = 504.8;
+  const CITY_RULE = 465.8;
 
-  // Fixed coordinates mirror the numbered fields in TEMPLATE_URL; they are not
-  // semantic layout rules and must move with a replacement template.
+  // 1. Име и презиме (room up to the heading, capped to stay beside its label)
+  drawFitted('Име и презиме', data.fullName, FIELD_X, NAME_RULE, FIELD_WIDTH, Math.min(TITLE_BOTTOM - GAP - NAME_RULE, 38), 10, 7);
 
-  // 1. Име и презиме
-  writeWrappedText(page1, data.fullName, 288, 567, robotoFont, 10, 225);
+  // 2. Име једног родитеља (up to the name rule)
+  drawFitted('Име једног родитеља', data.parentName, FIELD_X, PARENT_RULE, FIELD_WIDTH, NAME_RULE - GAP - PARENT_RULE, 10, 7);
 
-  // 2. Име једног родитеља
-  writeWrappedText(page1, data.parentName, 288, 539, robotoFont, 10, 225);
-
-  // 3. ЈМБГ: 13 ћелија ширине 18 које почињу на x=284 (једна цифра по ћелији)
-  const jmbgDigits = data.jmbg.replace(/\D/g, '').split('');
-  jmbgDigits.forEach((digit, index) => {
-    page1.drawText(digit, {
-      x: 290 + index * 18,
-      y: 482,
-      size: 10,
-      font: robotoFont,
-      color: rgb(0, 0, 0),
-    });
+  // 3. ЈМБГ: 13 cells, one digit per cell
+  const jmbgY = JMBG_BOX.bottom + (JMBG_BOX.height - 7) / 2;
+  data.jmbg.replace(/\D/g, '').split('').forEach((digit, index) => {
+    page1.drawText(digit, { x: JMBG_BOX.x0 + 6.4 + index * JMBG_BOX.pitch, y: jmbgY, size: 10, font: robotoFont, color: black });
   });
 
-  // 4. Адреса пребивалишта у Р. Србији
-  writeWrappedText(page1, data.serbianAddress, 288, 424, robotoFont, 9, 225, 12);
+  // 4. Адреса пребивалишта у Р. Србији (up to the bottom of the JMBG boxes)
+  drawFitted('Адреса пребивалишта', data.serbianAddress, FIELD_X, ADDRESS_RULE, FIELD_WIDTH, JMBG_BOX.bottom - GAP - ADDRESS_RULE, 9, 7);
 
-  // 5. Град, држава - где желим да гласам у иностранству
+  // 5. Град, држава - где желим да гласам у иностранству (up to the address rule)
   const votingTarget = data.desiredLocation
     ? `${data.desiredLocation} (${data.stationName})`
     : data.stationName;
-  writeWrappedText(page1, votingTarget, 288, 380, robotoFont, 9, 225, 12);
+  drawFitted('Град, држава', votingTarget, FIELD_X, CITY_RULE, FIELD_WIDTH, ADDRESS_RULE - GAP - CITY_RULE, 9, 7);
 
   // Датум
-  page1.drawText(data.signingDate, {
-    x: 135,
-    y: 249,
-    size: 10,
-    font: robotoFont,
-    color: rgb(0, 0, 0),
-  });
-
-  // The official .doc has a table-row border below the e-mail cell (it separates the cell
-  // from the footnote row, which does not fit page 1). Left alone it would read as an
-  // empty extra field under the footnote, so cover it.
-  page1.drawRectangle({ x: 328, y: 33, width: 196, height: 6, color: rgb(1, 1, 1) });
-
-  // Напомена из званичног обрасца (у шаблону се не уклапа на прву страну)
-  writeWrappedText(
-    page1,
-    'Напомена: Образац попунити читко и унети све податке који се траже. Попуњен и потписан образац са копијом пасоша или личне карте доставити дипломатско-конзуларном представништву Републике Србије на један од следећих начина: лично - доласком у представништво, путем поште, телефакса или електронским путем.',
-    72,
-    72,
-    robotoFont,
-    8,
-    451,
-    10,
-    false,
-  );
+  page1.drawText(data.signingDate, { x: 136, y: 341.3, size: 10, font: robotoFont, color: black });
 
   // Only a PNG data URL can occupy the signature box. An unreadable signature is
   // omitted after the embedding failure so one image does not prevent PDF export.
@@ -210,22 +177,15 @@ export async function generateApplicationPdf(data: ApplicationFormData): Promise
         w = w * (maxH / h);
         h = maxH;
       }
-      page1.drawImage(signatureImage, {
-        x: 345,
-        y: 222,
-        width: w,
-        height: h,
-      });
+      page1.drawImage(signatureImage, { x: 347, y: 316.7, width: w, height: h });
     } catch (err) {
       console.warn('Грешка при уметању потписа у PDF:', err);
     }
   }
 
-  // Контакт телефон
-  writeFittedText(data.phone, 345, 163, 170);
-
-  // И-мејл (на линији изнад ознаке „(и-мејл)“ у званичном обрасцу)
-  writeFittedText(data.email, 345, 110, 170);
+  // Контакт телефон и И-мејл: one line each on the rules above their labels
+  drawFitted('Контакт телефон', data.phone, 347, 257.0, 182, 40, 10, 6, true);
+  drawFitted('И-мејл', data.email, 347, 204.5, 182, 40, 10, 6, true);
 
   // A supplied ID image becomes a new PDF page, keeping it separate from the
   // application template rather than attempting to place it in a form field.

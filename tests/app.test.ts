@@ -1102,6 +1102,7 @@ describe('PDF Generator', () => {
     };
 
     const sampleData: ApplicationFormData = {
+      fullName: 'Петар Петровић',
       parentName: 'Милорад',
       jmbg: '1207985710055',
       serbianAddress: 'Немањина 11, Београд',
@@ -1125,6 +1126,7 @@ describe('PDF Generator', () => {
       'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
 
     const sampleData: ApplicationFormData = {
+      fullName: 'Петар Петровић',
       parentName: 'Милорад',
       jmbg: '1207985710055',
       serbianAddress: 'Немањина 11, Београд',
@@ -1159,6 +1161,7 @@ describe('PDF Generator', () => {
         for (const country of COUNTRIES) {
           for (const station of country.stations) {
             const pdfBytes = await generateApplicationPdf({
+              fullName: 'Петар Петровић',
               fullName: 'Петар Петровић',
               parentName: 'Милорад',
               jmbg: '1207985710055',

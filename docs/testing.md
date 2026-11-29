@@ -33,7 +33,7 @@ Across these paths, exercise drawn and paper signatures, with and without an ID 
 - Check that labels and flags show the applicant's country when an embassy elsewhere receives the request.
 - Draw, clear and redraw a signature. Add/remove an image; reject invalid type and excessive size.
 - Check the final summary, exact recipient, approval, notice link/status and registry reminder.
-- Download and render every PDF page. Inspect Cyrillic glyphs, long-field wrapping, field positions, signature or deliberately blank box, and optional attachment page.
+- Download and render every PDF page. Inspect Cyrillic glyphs, long-field wrapping, field positions, signature or deliberately blank box, and optional attachment page. Include a worst case at the maximum input lengths (`src/lib/formLimits.ts`): every field must fit its box without touching the JMBG boxes, rules or margins (`tests/pdf-fit.test.ts` covers the fitting logic). Check `pdfinfo`: A4 first page, a title only, and no producer, creator, author or dates.
 - Inspect registration, inquiry and invitation payloads in both scripts. Static copy follows the interface; names, addresses and entered values remain intact. Web Share and mail-product names stay English.
 - Inspect desktop/mobile screenshots for clipping, overlap, contrast and overflow; check console errors.
 

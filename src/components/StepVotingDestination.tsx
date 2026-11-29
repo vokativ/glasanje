@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { FORM_LIMITS } from '../lib/formLimits';
 import { latinToCyrillic, type Script, useScript } from '../lib/script';
 import { COUNTRY_BY_CODE, COUNTRIES, type VotingCountry } from '../data/missions';
 import { getApprovedRecipientBasis, getStationElectionStatus } from '../lib/stationElectionStatus';
@@ -515,6 +516,7 @@ export const StepVotingDestination: React.FC<StepVotingDestinationProps> = ({
           </label>
           <input
             id="desiredLocation"
+            maxLength={FORM_LIMITS.desiredLocation}
             name="desiredLocation"
             type="text"
             autoComplete="off"

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { FORM_LIMITS } from '../lib/formLimits';
 import { useScript } from '../lib/script';
 import { hasInternationalPhoneFormat, validateEmail, validateJmbg } from '../lib/validators';
 /**
@@ -97,6 +98,7 @@ export const StepPersonalInfo: React.FC<StepPersonalInfoProps> = ({
           </label>
           <input
             id="fullName"
+            maxLength={FORM_LIMITS.fullName}
             name="fullName"
             type="text"
             autoComplete="name"
@@ -120,6 +122,7 @@ export const StepPersonalInfo: React.FC<StepPersonalInfoProps> = ({
           </label>
           <input
             id="parentName"
+            maxLength={FORM_LIMITS.parentName}
             name="parentName"
             type="text"
             autoComplete="off"
@@ -183,6 +186,7 @@ export const StepPersonalInfo: React.FC<StepPersonalInfoProps> = ({
           </label>
           <input
             id="serbianAddress"
+            maxLength={FORM_LIMITS.serbianAddress}
             name="serbianAddress"
             type="text"
             autoComplete="section-serbian street-address"
@@ -207,6 +211,7 @@ export const StepPersonalInfo: React.FC<StepPersonalInfoProps> = ({
           </label>
           <input
             id="email"
+            maxLength={FORM_LIMITS.email}
             name="email"
             type="email"
             autoComplete="email"
@@ -235,6 +240,7 @@ export const StepPersonalInfo: React.FC<StepPersonalInfoProps> = ({
           </label>
           <input
             id="phone"
+            maxLength={FORM_LIMITS.phone}
             name="phone"
             type="tel"
             autoComplete="tel"

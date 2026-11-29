@@ -4,7 +4,7 @@
 // This is not a complete offline mirror: uncached or cross-origin requests still
 // need the network, and offline navigation can only fall back to `/index.html`.
 
-const CACHE_NAME = 'glasanje-offline-v7';
+const CACHE_NAME = 'glasanje-offline-v8';
 
 // Cache contents have no age or size policy. Change this version deliberately
 // when a stale precached asset must be invalidated.
@@ -15,7 +15,7 @@ const ASSETS_TO_PRECACHE = [
   '/favicon.ico',
   '/assets/rotunda-serbica-envelope.webp',
   '/assets/Roboto-Regular.ttf',
-  '/assets/Zahtev-za-glasanje-u-inostranstvu-2026-11-26.pdf',
+  '/assets/Zahtev-za-glasanje-u-inostranstvu-2026-11-26-word.pdf',
 ];
 
 self.addEventListener('install', (event) => {
