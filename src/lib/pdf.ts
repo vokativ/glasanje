@@ -105,10 +105,10 @@ export async function generateApplicationPdf(data: ApplicationFormData): Promise
     maxHeight: number,
     maxSize: number,
     minSize: number,
-    singleLine = false,
+    mode: 'wrap' | 'single' | 'email' = 'wrap',
   ) => {
     if (!text.trim()) return;
-    const fit = fitText({ text, maxWidth, maxHeight, maxSize, minSize, singleLine, measure });
+    const fit = fitText({ text, maxWidth, maxHeight, maxSize, minSize, singleLine: mode === 'single', email: mode === 'email', measure });
     if (!fit.fits) {
       throw new Error(`Поље „${label}“ је предугачко да стане у образац. Скратите унос.`);
     }
@@ -183,9 +183,12 @@ export async function generateApplicationPdf(data: ApplicationFormData): Promise
     }
   }
 
-  // Контакт телефон и И-мејл: one line each on the rules above their labels
-  drawFitted('Контакт телефон', data.phone, 347, 257.0, 182, 40, 10, 6, true);
-  drawFitted('И-мејл', data.email, 347, 204.5, 182, 40, 10, 6, true);
+  // Контакт телефон: one line on the rule above its label.
+  drawFitted('Контакт телефон', data.phone, 347, 257.0, 182, 40, 10, 6, 'single');
+  // И-мејл: up to two lines at the normal size (after "@" first), shrinking only when they
+  // do not fit; the block must stay 2 pt clear of the "(контакт телефон)" label above
+  // (label bottom at y = 240.9).
+  drawFitted('И-мејл', data.email, 347, 204.5, 182, 240.9 - GAP - 204.5, 10, 6, 'email');
 
   // A supplied ID image becomes a new PDF page, keeping it separate from the
   // application template rather than attempting to place it in a form field.

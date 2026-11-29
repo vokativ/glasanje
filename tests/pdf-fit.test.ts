@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import fs from 'fs';
 import { PDFDocument } from 'pdf-lib';
-import { fitText, neededHeight, BASELINE_OFFSET } from '../src/lib/pdfFit';
+import { fitText, neededHeight, wrapEmail, BASELINE_OFFSET } from '../src/lib/pdfFit';
 import { generateApplicationPdf } from '../src/lib/pdf';
 import { FORM_LIMITS } from '../src/lib/formLimits';
 
@@ -57,6 +57,58 @@ describe('fitText', () => {
     expect(measure(r.lines[0], r.size)).toBeLessThanOrEqual(182);
     expect(r.size).toBeGreaterThanOrEqual(6);
     expect(BASELINE_OFFSET).toBeGreaterThan(0);
+  });
+});
+
+describe('e-mail fitting', () => {
+  const email = (text: string) => fitText({ text, maxWidth: 182, maxHeight: 34.4, maxSize: 10, minSize: 6, email: true, measure });
+  // fake metrics: 5 pt per character at 10 pt, so a 182 pt rule holds 36 characters at 10 pt
+
+  test('a typical address stays on one line at 10 pt', () => {
+    const r = email('milica.djordjevic@example.org');
+    expect(r.lines).toEqual(['milica.djordjevic@example.org']);
+    expect(r.size).toBe(10);
+  });
+
+  test('a long address breaks after "@" at 10 pt instead of shrinking', () => {
+    const r = email('aleksandar.jovanovic.petrovic@example-mail.com');
+    expect(r.size).toBe(10);
+    expect(r.lines).toEqual(['aleksandar.jovanovic.petrovic@', 'example-mail.com']);
+    expect(r.fits).toBe(true);
+  });
+
+  test('a local part wider than the rule breaks before a dot', () => {
+    const lines = wrapEmail('aleksandar.jovanovic.petrovic.milosevic.stamenkovic@example.com', 182, 10, measure);
+    expect(lines.length).toBeGreaterThanOrEqual(2);
+    for (const line of lines) expect(measure(line, 10)).toBeLessThanOrEqual(182);
+    expect(lines.join('')).toBe('aleksandar.jovanovic.petrovic.milosevic.stamenkovic@example.com');
+    expect(lines.slice(1).filter((l) => !l.startsWith('.') && !lines[lines.indexOf(l) - 1].endsWith('@'))).toEqual([]);
+  });
+
+  test('the 50-character worst case fits within two lines at 10 pt', () => {
+    const r = email('aleksandar.jovanovic.petrovic.milosevic@example-mail.com'.slice(0, 50));
+    expect(r.fits).toBe(true);
+    expect(r.lines.length).toBeLessThanOrEqual(2);
+    expect(r.size).toBe(10);
+  });
+
+  test('nothing exceeds its box: width, two lines, and the height above the rule', () => {
+    for (const text of ['a@b.co', 'x'.repeat(30) + '@' + 'y'.repeat(40) + '.com', 'p.'.repeat(40) + '@example-mail.com', 'z'.repeat(120) + '@m.rs']) {
+      const r = email(text);
+      expect(r.lines.length).toBeLessThanOrEqual(2);
+      if (r.fits) {
+        for (const line of r.lines) expect(measure(line, r.size)).toBeLessThanOrEqual(182);
+        expect(neededHeight(r.lines.length, r.size)).toBeLessThanOrEqual(34.4);
+        expect(r.size).toBeGreaterThanOrEqual(6);
+      }
+    }
+    // two lines at 10 pt leave clearance under the label: 23 pt needed of 34.4 available
+    expect(neededHeight(2, 10)).toBeLessThan(34.4 - 2);
+  });
+
+  test('an address that cannot fit in two lines at the floor is reported, not truncated', () => {
+    const r = email('z'.repeat(200) + '@m.rs');
+    expect(r.fits).toBe(false);
   });
 });
 
