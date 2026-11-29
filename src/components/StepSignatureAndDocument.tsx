@@ -1,6 +1,11 @@
 import React, { useRef, useEffect, useState } from 'react';
 import { useScript } from '../lib/script';
 import SignaturePad from 'signature_pad';
+import {
+  computeCanvasBacking,
+  fitStrokes,
+  type CssSize,
+} from '../lib/signatureCanvas';
 /**
  * Captures either a browser-drawn signature or the user's choice to sign after printing, plus an
  * optional document image. The resulting data URLs are handed to the wizard for PDF creation;
@@ -47,13 +52,8 @@ export const StepSignatureAndDocument: React.FC<StepSignatureAndDocumentProps> =
     if (!canvasRef.current || isWetInk) return;
 
     const canvas = canvasRef.current;
-    const ratio = Math.max(window.devicePixelRatio || 1, 1);
-    canvas.width = canvas.offsetWidth * ratio;
-    canvas.height = canvas.offsetHeight * ratio;
     const ctx = canvas.getContext('2d');
-    if (ctx) {
-      ctx.scale(ratio, ratio);
-    }
+    if (!ctx) return;
 
     const pad = new SignaturePad(canvas, {
       minWidth: 1.2,
@@ -69,10 +69,46 @@ export const StepSignatureAndDocument: React.FC<StepSignatureAndDocumentProps> =
     pad.addEventListener('afterUpdateStroke', updateHasSignature);
     pad.addEventListener('endStroke', updateHasSignature);
 
+    // The backing store must always match the displayed size: assigning canvas.width clears the
+    // canvas, and a stale size makes the browser stretch it, so ink drifts away from the finger.
+    // Keep it in sync on mount, rotation, resize and zoom, carrying any drawn signature along.
+    let cssSize: CssSize | null = null;
+    let applied: { css: CssSize; key: string } | null = null;
+    const syncCanvasSize = () => {
+      if (!cssSize) return;
+      const backing = computeCanvasBacking(cssSize, window.devicePixelRatio);
+      if (!backing) return;
+      const key = `${cssSize.width}x${cssSize.height}@${backing.width}x${backing.height}`;
+      if (applied?.key === key) return;
+
+      const strokes = pad.isEmpty() ? [] : pad.toData();
+      canvas.width = backing.width;
+      canvas.height = backing.height;
+      ctx.setTransform(backing.scaleX, 0, 0, backing.scaleY, 0, 0);
+      if (strokes.length > 0 && applied) {
+        pad.fromData(fitStrokes(strokes, applied.css, cssSize));
+      } else {
+        pad.clear();
+      }
+      applied = { css: cssSize, key };
+      setHasSignature(!pad.isEmpty());
+    };
+
+    const observer = new ResizeObserver((entries) => {
+      const { width, height } = entries[entries.length - 1].contentRect;
+      cssSize = { width, height };
+      syncCanvasSize();
+    });
+    observer.observe(canvas);
+    // Browser zoom changes devicePixelRatio without necessarily changing the CSS size.
+    window.addEventListener('resize', syncCanvasSize);
+
     signaturePadRef.current = pad;
     setHasSignature(!pad.isEmpty());
 
     return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', syncCanvasSize);
       if (signaturePadRef.current === pad) {
         signaturePadRef.current = null;
       }
