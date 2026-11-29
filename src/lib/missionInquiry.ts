@@ -1,5 +1,5 @@
 import type { PollingStation } from '../data/missions';
-import { CURRENT_ELECTION_ID } from './deadline';
+import { CURRENT_ELECTION_ID, MDULS_NOTICE_URL } from './deadline';
 import { translateStaticText, type Script } from './script';
 import { getWebmailLinks } from './share';
 import { validateEmail } from './validators';
@@ -14,8 +14,8 @@ import { validateEmail } from './validators';
 //   that an announcement is already published on the mission website and asks whether the
 //   general contact accepts requests or if another submission method is designated.
 // - When no notice exists (red state), the inquiry asks when instructions will be published.
-// - The message body avoids embedding untranslated raw URLs or emails inline so that
-//   Cyrillic mode maintains 100% script purity without triggering opposite-script test failures.
+// - The body contains the MDULS notice URL (the only Latin text in the Cyrillic variant) and no
+//   mission or applicant addresses.
 export function buildMissionInquiryUrl(
   station: Pick<PollingStation, 'email' | 'electionContactApproval' | 'electionNotice'>,
   countryName: string,
@@ -45,6 +45,9 @@ export function buildMissionInquiryUrl(
           t('Kada i gde će biti objavljeno uputstvo za prijavu za glasanje na predsedničkim izborima 27. decembra 2026. godine? Na koju i-mejl adresu mogu da pošaljem potpisan zahtev i priloge? Ako je uputstvo već objavljeno, molim vas za link.'),
           t('Prema obaveštenju MDULS, na osnovu člana 16. Zakona o jedinstvenom biračkom spisku, rok za podnošenje zahteva je 5. decembar 2026. u ponoć po vremenu u Srbiji. Molim vas za uputstvo kako da podnesem zahtev u tom roku.'),
         ]),
+    // The official MDULS notice, so the mission can see the rule the voter relies on. The URL is
+    // the only Latin text allowed inside the Cyrillic variant.
+    `${t('Obaveštenje MDULS:')} ${MDULS_NOTICE_URL}`,
     t('Hvala i srdačan pozdrav.'),
   ].join('\r\n\r\n');
   return getWebmailLinks({ toEmail: email, subject, body }).mailto;

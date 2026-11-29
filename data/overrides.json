@@ -5046,8 +5046,8 @@
       }
     },
     "st-kw-emb-main": {
-      "email": "embrskw@gmail.com",
-      "_correctionNote": "The MFA directory prints two addresses back to back (embrskw@gmail.com and serbkonzkw@gmail.com) and the scrape fused them into the invalid embrskw@gmail.comserbkonzkw. The first printed address is used as the general contact; the second is serbkonzkw@gmail.com. This does not approve a recipient."
+      "email": "serbkonzkw@gmail.com",
+      "_correctionNote": "The MFA directory prints two addresses back to back (embrskw@gmail.com and serbkonzkw@gmail.com) and the scrape fused them into the invalid embrskw@gmail.comserbkonzkw. serbkonzkw@gmail.com is the consular address printed in the MFA directory, and the maintainer chose it as the general contact on 2026-11-29. This does not approve a recipient."
     }
   },
   "countryOverrides": {}

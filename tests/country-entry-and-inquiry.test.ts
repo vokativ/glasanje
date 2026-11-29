@@ -1,4 +1,4 @@
-import { CURRENT_ELECTION_ID } from '../src/lib/deadline';
+import { CURRENT_ELECTION_ID, MDULS_NOTICE_URL } from '../src/lib/deadline';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, test } from 'bun:test';
@@ -87,7 +87,10 @@ describe('Mission inquiry drafts', () => {
           const body = url.searchParams.get('body')!;
           expect(body).toContain(`${script === 'latin' ? 'Država u kojoj boravim:' : 'Држава у којој боравим:'} ${label}.`);
           expect(body.startsWith(script === 'latin' ? 'Poštovani,' : 'Поштовани,')).toBe(true);
-          expect(script === 'latin' ? /[\u0400-\u04ff]/u.test(body) : /[A-Za-z]/u.test(body)).toBe(false);
+          // The MDULS notice URL is the one deliberate Latin string in the Cyrillic variant.
+          expect(body).toContain(MDULS_NOTICE_URL);
+          const prose = body.replace(MDULS_NOTICE_URL, '');
+          expect(script === 'latin' ? /[\u0400-\u04ff]/u.test(prose) : /[A-Za-z]/u.test(prose)).toBe(false);
         }
       }
     }
@@ -164,6 +167,8 @@ describe('Mission inquiry drafts', () => {
         expect(text).toContain(script === 'latin' ? 'predsedničk' : 'председничк');
         expect(/oktob|октоб|parlament|парламент|25\. ?okt|народн/i.test(text)).toBe(false);
         expect(text).not.toContain('izbori@mission.example');
+        expect(text).toContain(MDULS_NOTICE_URL);
+        expect(MDULS_NOTICE_URL).toContain('27-12-2026');
       }
     }
   });

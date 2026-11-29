@@ -7,7 +7,7 @@ import {
 } from '../src/lib/stationElectionStatus';
 import { buildRecipientPayloads } from '../src/lib/share';
 import { buildMissionInquiryUrl } from '../src/lib/missionInquiry';
-import { CURRENT_ELECTION_ID } from '../src/lib/deadline';
+import { CURRENT_ELECTION_ID, MDULS_NOTICE_URL } from '../src/lib/deadline';
 
 describe('Station Election Status (Yellow State)', () => {
   test('isElectionRecipientApproved returns true only for source-confirmed and operator-approved', () => {
@@ -126,7 +126,9 @@ describe('Station Election Status (Yellow State)', () => {
     expect(cyrillicBody).not.toContain('Када и где ће бити објављено упутство');
 
     // Cyrillic purity check: no Latin letters in body
-    expect(/[A-Za-z]/u.test(cyrillicBody)).toBe(false);
+    // Only the MDULS notice URL may be Latin.
+    expect(/[A-Za-z]/u.test(cyrillicBody.replace(MDULS_NOTICE_URL, ''))).toBe(false);
+    expect(cyrillicBody).toContain(MDULS_NOTICE_URL);
   });
 
   test('getApprovedRecipientBasis separates current-election notices from carried-over approvals', () => {
