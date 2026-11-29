@@ -38,10 +38,16 @@ test('the static list exposes every country and distinguishes partial mission co
   // Notices of the earlier (parliamentary) election are not current notices.
   expect(summary('LK')).toContain('coverage-status--unconfirmed');
   expect(summary('BA')).toContain('coverage-status--confirmed');
-  const montenegro = COUNTRIES.find(country => country.countryCode === 'ME')!;
-  const confirmed = montenegro.stations.filter(station => station.electionContactApproval !== 'unconfirmed').length;
-  expect(summary('ME')).toContain(`Delimično · ${confirmed}/${montenegro.stations.length}`);
-  expect(summary('ME')).toContain('coverage-status--partial');
+  // Montenegro's two missions are both approved; any country that is only partly approved
+  // shows its approved/total count.
+  expect(summary('ME')).toContain('coverage-status--confirmed');
+  for (const country of COUNTRIES) {
+    const approved = country.stations.filter(station => station.electionContactApproval !== 'unconfirmed').length;
+    if (approved > 0 && approved < country.stations.length) {
+      expect(summary(country.countryCode)).toContain(`Delimično · ${approved}/${country.stations.length}`);
+      expect(summary(country.countryCode)).toContain('coverage-status--partial');
+    }
+  }
   for (const country of COUNTRIES) {
     expect(summary(country.countryCode)).toContain(country.label.replaceAll('&', '&amp;'));
     const flag = `/assets/flags/${country.countryCode.toLowerCase()}.svg`;

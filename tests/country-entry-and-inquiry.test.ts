@@ -109,8 +109,9 @@ describe('Mission inquiry drafts', () => {
     expect(body).not.toContain('JMBG');
   });
 
-  test('keeps a consulate’s own recipient and safely encodes Cyrillic and punctuation', () => {
-    const hercegNovi = COUNTRY_BY_CODE.get('ME')!.stations.find(station => station.id.includes('hercegnovi'))!;
+  test('keeps a mission’s own recipient and safely encodes Cyrillic and punctuation', () => {
+    // Bahrain's embassy is resident and still unconfirmed, so it offers an inquiry to its own contact.
+    const hercegNovi = COUNTRY_BY_CODE.get('BH')!.stations.find(station => station.id === 'st-bh-emb-main')!;
     expect(hercegNovi).toBeDefined();
     const countryName = 'Црна Гора & пример + Čačak';
     const url = new URL(buildMissionInquiryUrl(hercegNovi, countryName, 'cyrillic')!);

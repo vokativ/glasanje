@@ -2865,6 +2865,33 @@
       "snapshotSha256": "e259644a652e2ec238c4db924e71d3ae6fff3929222903aaa57ef6eba67ac032",
       "waybackUrl": "https://web.archive.org/web/20261129030358/https://www.mfa.gov.rs/sites/default/files/inline-files/Zahtev-za-glasanje.doc",
       "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-dz-emb-main",
+      "url": "https://alger.mfa.gov.rs/mediji/aktivnosti/izbori-za-predsednika-republike-srbije-bice-odrzani-27-decembra-2026",
+      "title": "Избори за председника Републике Србије биће одржани 27. децембра 2026.",
+      "observedAt": "2026-11-29T09:15:09Z",
+      "snapshotFetchedAt": "2026-11-29T09:15:09Z",
+      "publicationDate": "2026-11-29",
+      "submissionSentences": [
+        "1. електронским путем искључиво на имејл: consulat@ambserbie-alger.com захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату као прилог имејла"
+      ],
+      "visibleEmails": [
+        "consulat@ambserbie-alger.com"
+      ],
+      "mailtoTargets": [
+        "consulat@ambserbie-alger.com"
+      ],
+      "snapshot": "snapshots/st-dz-emb-main.html",
+      "snapshotSha256": "38021203fd7838a98b69d1e28b5f845e8ea28fe1e28e4965c99b9ccf795d229f",
+      "finalEmails": [
+        "consulat@ambserbie-alger.com"
+      ],
+      "finalNote": "Added later the same day than the survey; fetched directly.",
+      "snapshotStored": true,
+      "waybackStatus": "not-requested",
+      "reviewedOperativeSentence": "1. електронским путем искључиво на имејл: consulat@ambserbie-alger.com захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату као прилог имејла",
+      "submissionSentencesReviewed": true
     }
   ],
   "submissionSentencesNote": "submissionSentences are extracted heuristically (verbatim lines with an email or send verb). They are not reviewed. Use reviewedOperativeSentence for the reviewed submission line."

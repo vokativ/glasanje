@@ -165,7 +165,18 @@ export const COUNTRIES: VotingCountry[] = [
         "isElectionContactConfirmed": true,
         "website": "https://alger.mfa.gov.rs",
         "address": "42, rue des Frères Benali Abdellah (ex rue Parmentier)B.P.366, HYDRAАЛЖИР",
-        "isResident": true
+        "isResident": true,
+        "electionNotice": {
+          "url": "https://alger.mfa.gov.rs/mediji/aktivnosti/izbori-za-predsednika-republike-srbije-bice-odrzani-27-decembra-2026",
+          "title": "Избори за председника Републике Србије биће одржани 27. децембра 2026.",
+          "electionId": "2026-presidential",
+          "electionYear": "2026",
+          "observedAt": "2026-11-29T09:15:09Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "consulat@ambserbie-alger.com"
+          ]
+        }
       }
     ],
     "aliases": [
@@ -925,7 +936,7 @@ export const COUNTRIES: VotingCountry[] = [
         "embassy": "Ambasada Republike Srbije (Brazil)",
         "embassyCyr": "Амбасада Републике Србије (Бразил)",
         "email": "embaixadaservia@terra.com.br",
-        "electionContactApproval": "unconfirmed",
+        "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://brasilia.mfa.gov.rs",
         "address": "SES Avenida das Nacoes, Qd. 803, Lote 15CEP 70409-900 БРАЗИЛИЈАБРАЗИЛ",
@@ -1432,7 +1443,18 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "42, rue des Frères Benali Abdellah (ex rue Parmentier)B.P.366, HYDRAАЛЖИР",
         "isResident": false,
         "coverageSourceEmail": "ambasada@ambserbie-alger.com",
-        "coveringStationId": "st-dz-emb-main"
+        "coveringStationId": "st-dz-emb-main",
+        "electionNotice": {
+          "url": "https://alger.mfa.gov.rs/mediji/aktivnosti/izbori-za-predsednika-republike-srbije-bice-odrzani-27-decembra-2026",
+          "title": "Избори за председника Републике Србије биће одржани 27. децембра 2026.",
+          "electionId": "2026-presidential",
+          "electionYear": "2026",
+          "observedAt": "2026-11-29T09:15:09Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "consulat@ambserbie-alger.com"
+          ]
+        }
       }
     ],
     "aliases": [
@@ -1460,7 +1482,18 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "42, rue des Frères Benali Abdellah (ex rue Parmentier)B.P.366, HYDRAАЛЖИР",
         "isResident": false,
         "coverageSourceEmail": "ambasada@ambserbie-alger.com",
-        "coveringStationId": "st-dz-emb-main"
+        "coveringStationId": "st-dz-emb-main",
+        "electionNotice": {
+          "url": "https://alger.mfa.gov.rs/mediji/aktivnosti/izbori-za-predsednika-republike-srbije-bice-odrzani-27-decembra-2026",
+          "title": "Избори за председника Републике Србије биће одржани 27. децембра 2026.",
+          "electionId": "2026-presidential",
+          "electionYear": "2026",
+          "observedAt": "2026-11-29T09:15:09Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "consulat@ambserbie-alger.com"
+          ]
+        }
       }
     ],
     "aliases": [
@@ -3766,7 +3799,18 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "42, rue des Frères Benali Abdellah (ex rue Parmentier)B.P.366, HYDRAАЛЖИР",
         "isResident": false,
         "coverageSourceEmail": "ambasada@ambserbie-alger.com",
-        "coveringStationId": "st-dz-emb-main"
+        "coveringStationId": "st-dz-emb-main",
+        "electionNotice": {
+          "url": "https://alger.mfa.gov.rs/mediji/aktivnosti/izbori-za-predsednika-republike-srbije-bice-odrzani-27-decembra-2026",
+          "title": "Избори за председника Републике Србије биће одржани 27. децембра 2026.",
+          "electionId": "2026-presidential",
+          "electionYear": "2026",
+          "observedAt": "2026-11-29T09:15:09Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "consulat@ambserbie-alger.com"
+          ]
+        }
       }
     ],
     "aliases": [
@@ -6404,7 +6448,7 @@ export const COUNTRIES: VotingCountry[] = [
         "embassy": "Generalni konzulat Republike Srbije (Istanbul)",
         "embassyCyr": "Генерални конзулат Републике Србије (Истанбул)",
         "email": "konzulat.istanbul@mfa.rs",
-        "electionContactApproval": "unconfirmed",
+        "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://istanbul.mfa.gov.rs",
         "address": "Sümbül Sk. No: 2,Levent Mah. Besiktas,34330 Istanbul, Turkey",
@@ -7093,7 +7137,7 @@ export const COUNTRIES: VotingCountry[] = [
         "embassy": "Generalni konzulat Republike Srbije (Herceg Novi)",
         "embassyCyr": "Генерални конзулат Републике Србије (Херцег Нови)",
         "email": "gkh.novi@mfa.rs",
-        "electionContactApproval": "unconfirmed",
+        "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://hercegnovi.mfa.gov.rs",
         "address": "Trg Hercega Stjepana (Belavista) 1585340 ХЕРЦЕГ НОВИЦРНА ГОРА",

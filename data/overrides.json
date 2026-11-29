@@ -157,7 +157,6 @@
         "electionYear": "2026",
         "emailStatus": "email-extracted"
       },
-      "_electionNoticeNote": "The notice's visible submission address is correct, but its mailto link points to izbori.njujork@mfa.rs; the visible address is recorded and the broken target is not used.",
       "_previousElectionRecipient": {
         "electionEmail": "consulate.strasbourg@mfa.rs",
         "_electionContactProvenance": {
@@ -172,7 +171,8 @@
           "observedAt": "2026-09-14T13:12:20Z"
         },
         "_operatorNote": "Maintainer pre-approved newly found recipients that are explicitly connected to voter registration on working official pages. See docs/recipient-decisions.md."
-      }
+      },
+      "_electionNoticeNote": "The notice's visible submission address is correct, but its mailto link points to izbori.njujork@mfa.rs; the visible address is recorded and the broken target is not used."
     },
     "st-gr-cons-solun": {
       "electionNotice": {
@@ -704,13 +704,25 @@
         "promotedAt": "2026-09-11T05:08:13Z"
       },
       "electionNotice": {
+        "url": "https://alger.mfa.gov.rs/mediji/aktivnosti/izbori-za-predsednika-republike-srbije-bice-odrzani-27-decembra-2026",
+        "title": "Избори за председника Републике Србије биће одржани 27. децембра 2026.",
+        "electionId": "2026-presidential",
+        "electionYear": "2026",
+        "observedAt": "2026-11-29T09:15:09Z",
+        "emailStatus": "email-extracted",
+        "emails": [
+          "consulat@ambserbie-alger.com"
+        ]
+      },
+      "_previousElectionNotice": {
         "electionId": "2026-parliamentary",
         "url": "https://alger.mfa.gov.rs/mediji/aktivnosti/prijavljivanje-za-glasanje-na-izborima-25-oktobra-2026-godine",
         "title": "ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ НА ИЗБОРИМА 25. ОКТОБРА 2026. ГОДИНЕ",
         "electionYear": "2026",
         "observedAt": "2026-09-12T12:37:58Z",
         "emailStatus": "email-extracted"
-      }
+      },
+      "_electionNoticeNote": "Notice for the presidential election of 27 December 2026; submission only electronically to consulat@ambserbie-alger.com. Added by the maintainer's instruction and fetched directly; the recipient and approval are unchanged."
     },
     "st-nonres-ee": {
       "electionEmail": "info@serbianembassy.fi",
@@ -3860,7 +3872,6 @@
         "observedAt": "2026-09-14T22:51:41Z",
         "emailStatus": "email-extracted"
       },
-      "_electionNoticeNote": "Shared Bosnia and Herzegovina notice listing five submission addresses (Sarajevo, Banja Luka, Mostar, Drvar, Trebinje) without mapping them to offices; recorded as published. This link does not change the recipient.",
       "_previousElectionRecipient": {
         "electionEmail": "gk.mostar@mfa.rs",
         "_electionContactProvenance": {
@@ -3875,7 +3886,8 @@
           "observedAt": "2026-09-14T22:51:41Z"
         },
         "_operatorNote": "Maintainer confirmed on 2026-09-15 that a shared election mailbox counts when the official page establishes it. The MFA lists Drvar as the consular office of the General Consulate in Mostar and assigns it the Mostar website; the 2026 notice directs Serbian citizens residing in Bosnia and Herzegovina to submit to gk.mostar@mfa.rs."
-      }
+      },
+      "_electionNoticeNote": "Shared Bosnia and Herzegovina notice listing five submission addresses (Sarajevo, Banja Luka, Mostar, Drvar, Trebinje) without mapping them to offices; recorded as published. This link does not change the recipient."
     },
     "st-ba-cons-mostar": {
       "electionNotice": {
@@ -3935,7 +3947,20 @@
         "electionYear": "2026",
         "observedAt": "2026-09-12T19:24:37Z",
         "emailStatus": "no-email-extracted"
-      }
+      },
+      "electionEmail": "embaixadaservia@terra.com.br",
+      "_electionContactProvenance": {
+        "schemaVersion": 2,
+        "authorization": {
+          "type": "operator"
+        },
+        "electionId": "2026-presidential",
+        "electionYear": "2026",
+        "sourceUrl": "https://brasilia.mfa.gov.rs/mediji/aktivnosti/izbori-za-predsednika-republike-27-decembar-2026",
+        "title": "Избори за председника Републике – 27. децембар 2026.",
+        "observedAt": "2026-11-29T01:41:30Z"
+      },
+      "_operatorNote": "Maintainer explicitly approved on 2026-11-29 first approval of the submission address printed in the presidential notice https://brasilia.mfa.gov.rs/mediji/aktivnosti/izbori-za-predsednika-republike-27-decembar-2026."
     },
     "st-bg-emb-main": {
       "electionNotice": {
@@ -4401,7 +4426,20 @@
         "electionYear": "2026",
         "observedAt": "2026-09-12T19:24:40Z",
         "emailStatus": "no-email-extracted"
-      }
+      },
+      "electionEmail": "konzulat.istanbul@mfa.rs",
+      "_electionContactProvenance": {
+        "schemaVersion": 2,
+        "authorization": {
+          "type": "operator"
+        },
+        "electionId": "2026-presidential",
+        "electionYear": "2026",
+        "sourceUrl": "https://istanbul.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+        "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+        "observedAt": "2026-11-29T01:42:33Z"
+      },
+      "_operatorNote": "Maintainer explicitly approved on 2026-11-29 first approval of the submission address printed in the presidential notice https://istanbul.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu."
     },
     "st-hr-emb-main": {
       "electionNotice": {
@@ -4951,7 +4989,20 @@
         "electionYear": "2026",
         "observedAt": "2026-09-16T01:00:00Z",
         "emailStatus": "no-email-extracted"
-      }
+      },
+      "electionEmail": "gkh.novi@mfa.rs",
+      "_electionContactProvenance": {
+        "schemaVersion": 2,
+        "authorization": {
+          "type": "operator"
+        },
+        "electionId": "2026-presidential",
+        "electionYear": "2026",
+        "sourceUrl": "https://hercegnovi.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-u-srbiji-prijavljivanje-za-glasanje",
+        "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ У СРБИЈИ - ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ",
+        "observedAt": "2026-11-29T01:42:21Z"
+      },
+      "_operatorNote": "Maintainer explicitly approved on 2026-11-29 first approval of the submission address printed in the presidential notice https://hercegnovi.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-u-srbiji-prijavljivanje-za-glasanje."
     },
     "st-ir-emb-main": {
       "electionNotice": {
