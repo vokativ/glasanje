@@ -197,7 +197,25 @@ def derive_election_year(election_id: str) -> str | None:
     return years.pop() if years else None
 
 
+# A year alone cannot separate two elections held in the same year (2026 had a
+# parliamentary election on 25 October and a presidential one on 27 December). For
+# an election ID that names a kind listed here, the notice text must also name
+# that kind (searchable text is lowercase Latin, so Cyrillic is covered); a 2026
+# parliamentary page is therefore not accepted as a presidential notice. Add an
+# entry only when two elections share a year.
+ELECTION_KIND_MARKERS = {
+    "presidential": re.compile(r"predsedni|prezident|27\.\s*12\.|27\.\s*decemb(?:ar|ra)"),
+}
+target_election_kind: str | None = None
+
+
+def derive_election_kind(election_id: str) -> str | None:
+    return next((kind for kind in ELECTION_KIND_MARKERS if kind in election_id.lower()), None)
+
+
 def has_target_election_context(text: str, election_year: str) -> bool:
+    if target_election_kind is not None and not ELECTION_KIND_MARKERS[target_election_kind].search(searchable_text(text)):
+        return False
     return (
         has_election_context(text)
         and has_election_year(text, election_year)
@@ -1011,6 +1029,8 @@ def parse_args() -> argparse.Namespace:
     if derived_year is not None and args.election_year is not None and args.election_year != derived_year:
         parser.error("--election-year must match the year in --election-id")
     args.election_year = args.election_year or derived_year
+    global target_election_kind
+    target_election_kind = derive_election_kind(args.election_id)
     if args.election_year is None:
         parser.error("--election-year is required when --election-id has no unambiguous year")
     output_paths = (args.output, args.report)

@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { latinToCyrillic, type Script, useScript } from '../lib/script';
 import { COUNTRY_BY_CODE, COUNTRIES, type VotingCountry } from '../data/missions';
-import { getStationElectionStatus } from '../lib/stationElectionStatus';
+import { getApprovedRecipientBasis, getStationElectionStatus } from '../lib/stationElectionStatus';
 import { CountryFlag } from './CountryFlag';
 import { ElectionNoticeLink } from './ElectionNoticeLink';
 import { MissionInquiryLink } from './MissionInquiryLink';
@@ -15,7 +15,6 @@ import { MissionInquiryLink } from './MissionInquiryLink';
 export interface VotingDestinationData {
   countryCode: string;
   stationId: string | null;
-  foreignAddress: string;
   desiredLocation: string;
 }
 
@@ -157,11 +156,9 @@ export const StepVotingDestination: React.FC<StepVotingDestinationProps> = ({
     )
   );
   const { script, t } = useScript();
-  const [foreignAddress, setForeignAddress] = useState<string>(initialData?.foreignAddress ?? '');
   const [desiredLocation, setDesiredLocation] = useState<string>(initialData?.desiredLocation ?? '');
   const [searchFilter, setSearchFilter] = useState<string>('');
   const [activeCountryIndex, setActiveCountryIndex] = useState(-1);
-  const [touched, setTouched] = useState<Record<string, boolean>>({});
 
   // Both values are looked up from the bundled data again rather than trusting restored IDs.
   const currentCountry = useMemo(
@@ -215,20 +212,17 @@ export const StepVotingDestination: React.FC<StepVotingDestinationProps> = ({
     }
   };
 
-  // Advancement requires a published station and a non-blank foreign address. Whether the shown
-  // contact is confirmed is an advisory warning handled in the display and export steps, not a gate.
-  const isForeignAddressValid = foreignAddress.trim().length > 0;
-  const isFormValid = Boolean(currentCountry && currentStation && isForeignAddressValid);
+  // Advancement requires a published station. Whether the shown contact is confirmed is an
+  // advisory warning handled in the display and export steps, not a gate.
+  const isFormValid = Boolean(currentCountry && currentStation);
 
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setTouched({ foreignAddress: true });
     if (isFormValid && currentStation) {
       onNext({
         countryCode: selection.countryCode,
         stationId: currentStation.id,
-        foreignAddress: foreignAddress.trim(),
         desiredLocation: desiredLocation.trim(),
       });
     }
@@ -415,6 +409,7 @@ export const StepVotingDestination: React.FC<StepVotingDestinationProps> = ({
 
         {currentCountry && currentStation && (() => {
           const stationStatus = getStationElectionStatus(currentStation);
+          const approvedBasis = getApprovedRecipientBasis(currentStation);
           return (
             <div
               className={`mission-card${
@@ -460,9 +455,15 @@ export const StepVotingDestination: React.FC<StepVotingDestinationProps> = ({
                 </span>
               </div>
               {stationStatus === 'approved' ? (
-                <p className="form-hint" style={{ color: 'var(--color-success)', fontWeight: 700 }}>
-                  {t('✓ Kontakt za prijavu za glasanje je potvrđen.')}
-                </p>
+                approvedBasis === 'current-notice' ? (
+                  <p className="form-hint" style={{ color: 'var(--color-success)', fontWeight: 700 }}>
+                    {t('✓ Kontakt za prijavu za glasanje je potvrđen. Misija je objavila obaveštenje za predsedničke izbore (veza ispod).')}
+                  </p>
+                ) : (
+                  <p className="form-hint" style={{ fontWeight: 700 }}>
+                    {t('Ova adresa je korišćena za izbore u oktobru 2026. Proverite aktuelno obaveštenje misije za predsedničke izbore i u poruci zatražite potvrdu prijema.')}
+                  </p>
+                )
               ) : stationStatus === 'notice-no-email' ? (
                 <div className="mission-warning mission-warning--notice-no-email" role="region" aria-label={t('Status izborne adrese')}>
                   <p style={{ margin: 0, fontWeight: 700 }}>
@@ -470,14 +471,14 @@ export const StepVotingDestination: React.FC<StepVotingDestinationProps> = ({
                   </p>
                   <p style={{ margin: '0.35rem 0 0', fontSize: '0.85rem' }}>
                     {t(
-                      'Misija je objavila izborno obaveštenje za 2026, ali u tekstu nema posebne i-mejl adrese za prijavu. Zahtev možete pokušati da pošaljete na opšti kontakt misije, ali prihvatanje prijave na ovu adresu nije zvanično potvrđeno. Pre slanja proverite obaveštenje i priloge na zvaničnom sajtu misije ili pošaljite upit misiji.'
+                      'Misija je objavila obaveštenje za predsedničke izbore, ali u tekstu nema posebne i-mejl adrese za prijavu. Zahtev možete pokušati da pošaljete na opšti kontakt misije, ali prihvatanje prijave na ovu adresu nije zvanično potvrđeno. Pre slanja proverite obaveštenje i priloge na zvaničnom sajtu misije ili pošaljite upit misiji.'
                     )}
                   </p>
                 </div>
               ) : (
                 <p className="mission-warning" role="alert">
                   {t(
-                    'Kontakt je objavila misija/MSP. Za ovo predstavništvo još nema potvrđene adrese za izbore 2026. Pre slanja proverite sajt misije ispod. '
+                    'Kontakt je objavila misija/MSP. Za ovo predstavništvo još nema potvrđene adrese za predsedničke izbore. Pre slanja proverite sajt misije ispod. '
                   )}
                   <strong>{t('Prihvatanje zahteva na ovu adresu nije potvrđeno.')}</strong>
                 </p>
@@ -486,7 +487,6 @@ export const StepVotingDestination: React.FC<StepVotingDestinationProps> = ({
               <ElectionNoticeLink
                 notice={currentStation.electionNotice}
                 status={currentStation.electionNoticeStatus}
-                showMissing={stationStatus === 'approved'}
               />
               <MissionInquiryLink
                 station={currentStation}
@@ -510,32 +510,6 @@ export const StepVotingDestination: React.FC<StepVotingDestinationProps> = ({
         })()}
 
         <div className="form-group" style={{ marginTop: '1.25rem' }}>
-          <label className="form-label" htmlFor="foreignAddress">
-            {t('Adresa boravka u inostranstvu *')}
-          </label>
-          <input
-            id="foreignAddress"
-            name="foreignAddress"
-            type="text"
-            autoComplete="section-foreign street-address"
-            className={`form-control ${
-              touched.foreignAddress && !isForeignAddressValid ? 'is-invalid' : ''
-            }`}
-            placeholder={t('Ulica, broj, grad i država')}
-            value={foreignAddress}
-            onChange={(e) => setForeignAddress(e.target.value)}
-            onBlur={() => setTouched((prev) => ({ ...prev, foreignAddress: true }))}
-            required
-          />
-          <span className="form-hint">
-            {t('Unesite vašu tačnu adresu u inostranstvu (ulica, broj, poštanski broj, grad, država)')}
-          </span>
-          {touched.foreignAddress && !isForeignAddressValid && (
-            <span className="form-error">{t('Adresa u inostranstvu je obavezna')}</span>
-          )}
-        </div>
-
-        <div className="form-group">
           <label className="form-label" htmlFor="desiredLocation">
             {t('Željeno mesto glasanja (opciono)')}
           </label>

@@ -12,7 +12,7 @@ import {
   shareInvitation,
 } from '../lib/share';
 import { PollingStation } from '../data/missions';
-import { getStationElectionStatus } from '../lib/stationElectionStatus';
+import { getApprovedRecipientBasis, getStationElectionStatus } from '../lib/stationElectionStatus';
 import { useScript } from '../lib/script';
 import { ElectionNoticeLink } from './ElectionNoticeLink';
 import { MissionInquiryLink } from './MissionInquiryLink';
@@ -89,6 +89,7 @@ export const StepExportAndSubmit: React.FC<StepExportAndSubmitProps> = ({
   // Recipient text reflects the selected approval status; it does not prove a mission will
   // accept the message.
   const stationStatus = getStationElectionStatus(station);
+  const approvedBasis = getApprovedRecipientBasis(station);
 
   // Recipient text reflects the selected approval status; it does not prove a mission will
   // accept the message.
@@ -242,7 +243,7 @@ export const StepExportAndSubmit: React.FC<StepExportAndSubmitProps> = ({
           </div>
           <p style={{ margin: '0 0 0.5rem', fontSize: '0.9rem' }}>
             {t(
-              'Misija je objavila obaveštenje za izbore 2026, ali u njemu nije navedena posebna i-mejl adresa za prijem zahteva. Zahtev možete pokušati da pošaljete na opšti kontakt misije. Obavezno zatražite potvrdu prijema i pošaljite zahtev pre 3. oktobra 2026. u ponoć po vremenu u Srbiji.'
+              'Misija je objavila obaveštenje za izbore 2026, ali u njemu nije navedena posebna i-mejl adresa za prijem zahteva. Zahtev možete pokušati da pošaljete na opšti kontakt misije. Obavezno zatražite potvrdu prijema i pošaljite zahtev pre 5. decembra 2026. u ponoć po vremenu u Srbiji.'
             )}
           </p>
           <ElectionNoticeLink notice={station.electionNotice} status={station.electionNoticeStatus} />
@@ -514,16 +515,18 @@ export const StepExportAndSubmit: React.FC<StepExportAndSubmitProps> = ({
           }}
         >
           {stationStatus === 'approved'
-            ? t('✓ Potvrđena adresa za izbore 2026.')
+            ? approvedBasis === 'current-notice'
+              ? t('✓ Potvrđena adresa za prijavu. Misija je objavila obaveštenje za predsedničke izbore (veza ispod); proverite ga pre slanja.')
+              : t('Ova adresa je korišćena za izbore u oktobru 2026. Proverite aktuelno obaveštenje misije za predsedničke izbore i u poruci zatražite potvrdu prijema.')
             : stationStatus === 'notice-no-email'
             ? t('⚠️ Obaveštenje bez posebne i-mejl adrese — ponuđen je opšti kontakt misije.')
             : t('Nije potvrđena adresa za izbore — ovo je samo opšti kontakt misije.')}
         </p>
-        <ElectionNoticeLink notice={station.electionNotice} status={station.electionNoticeStatus} showMissing={stationStatus === 'approved'} />
+        <ElectionNoticeLink notice={station.electionNotice} status={station.electionNoticeStatus} />
         <MissionInquiryLink station={station} countryName={selectedCountryName} />
         {stationStatus === 'notice-no-email' && (
           <p style={{ fontSize: '0.85rem', color: 'var(--color-text-muted)', margin: '0.25rem 0 0.5rem' }}>
-            {t('Preporučujemo da u poruci zatražite potvrdu prijema i proverite status na birackispisak.gov.rs pre 3. oktobra 2026.')}
+            {t('Preporučujemo da u poruci zatražite potvrdu prijema i proverite status na birackispisak.gov.rs pre 5. decembra 2026.')}
           </p>
         )}
         {stationStatus === 'unconfirmed' && (

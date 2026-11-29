@@ -34,9 +34,9 @@ test('the static list exposes every country and distinguishes partial mission co
   const summary = (code: string) => markup.split(`id="coverage-country-${code}"`)[1].split('</summary>')[0];
   expect(summary('AT')).toContain('coverage-status--confirmed');
   expect(summary('SG')).toContain('coverage-status--confirmed');
-  expect(summary('AF')).toContain('coverage-status--unconfirmed');
-  expect(summary('TR')).toContain('coverage-status--notice');
-  expect(summary('TR')).toContain('Obaveštenje objavljeno');
+  expect(summary('NP')).toContain('coverage-status--unconfirmed');
+  // Notices of the earlier (parliamentary) election are not current notices.
+  expect(summary('LK')).toContain('coverage-status--unconfirmed');
   expect(summary('BA')).toContain('coverage-status--confirmed');
   const montenegro = COUNTRIES.find(country => country.countryCode === 'ME')!;
   const confirmed = montenegro.stations.filter(station => station.electionContactApproval !== 'unconfirmed').length;

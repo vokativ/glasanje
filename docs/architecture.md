@@ -38,7 +38,7 @@ The optional post-submission follow-up capability is public static content, not 
 | Country/mission selection | `src/components/StepVotingDestination.tsx` | Resolve stable IDs within the chosen country; retain separate consulates |
 | Country decoration | `src/components/CountryFlag.tsx`, `public/assets/flags/` | Local SVGs keyed by country code; written names remain the accessible label |
 | Station election status | `src/lib/stationElectionStatus.ts` | Pure runtime helper deriving `approved`, `notice-no-email`, and `unconfirmed` presentation states without modifying stored approval data |
-| Registration deadline and admission | `src/lib/deadline.ts`, `src/lib/serverTime.ts` | Single source of truth for the target deadline (`2026-10-03T22:00:00Z`), route normalization, pure admission logic, and origin HTTP Date sampling to mitigate clock skew |
+| Registration deadline and admission | `src/lib/deadline.ts`, `src/lib/serverTime.ts` | Single source of truth for the target deadline (`2026-12-05T23:00:00Z`) and `CURRENT_ELECTION_ID` (`2026-presidential`), route normalization, pure admission logic, and origin HTTP Date sampling to mitigate clock skew |
 | Post-deadline notices | `src/components/PostDeadlineNotice.tsx` | Informative post-deadline screen with official MDULS guidance, voter registry lookup, `/status` archive, follow-up entry and repository link; non-destructive advisory banner for active drafts |
 | Evidence and inquiry links | `ElectionNoticeLink.tsx`, `MissionInquiryLink.tsx`, `src/lib/missionInquiry.ts` | Show maintained evidence or a user-initiated question without changing approval |
 | PDF assets and layout | `src/lib/pdf.ts` | Reuse public assets; generate each personal document locally |
@@ -74,7 +74,11 @@ The final page always offers a registry reminder, including when a country link 
 
 ## Registration deadline lifecycle and post-deadline cutoff
 
-The official diaspora registration deadline for the October 25, 2026 elections is **October 3, 2026 at 24:00 (midnight) Belgrade time** (`2026-10-03T22:00:00Z`).
+The official diaspora registration deadline for the presidential election of December 27, 2026 is **December 5, 2026 at 24:00 (end of that day) Belgrade time** (`2026-12-05T23:00:00Z`, CET), per the MDULS wording "до 5.12.2026. године у поноћ".
+
+`CURRENT_ELECTION_ID` (`src/lib/deadline.ts`, mirrored by `CURRENT_ELECTION_ID` in `scripts/election_contact_common.py`; a test keeps them equal) names the election the build serves. Notice metadata (`electionNotice.electionId`) and `electionNoticeStatus` decisions (`electionNoticeElectionId`) are published and used for the yellow state only when they carry this ID; a year match is not enough because 2026 had two elections. Recipients and their approval are not election-scoped in the public data: an approved recipient stays published with its original provenance `electionId` until deliberately replaced.
+
+The PDF template (`public/assets/Zahtev-za-glasanje-u-inostranstvu-2026-11-26.pdf`, loaded by `src/lib/pdf.ts` and precached by `public/sw.js`) is page 1 of the official MFA form `Zahtev-za-glasanje.doc` as published on 26 November 2026. That form has five numbered fields (no residence-abroad address); the footnote that does not fit page 1 is drawn by `pdf.ts`.
 
 To avoid requiring manual midnight deployments, DNS flips, or fragile scheduled jobs, the application manages the deadline lifecycle autonomously in the browser:
 
@@ -168,16 +172,16 @@ Discovery schedules by host but preserves country/station-specific tasks and MFA
 Coverage summaries count **station records**, including already resolved non-resident entries. Approved counts strictly use positive `isElectionRecipientApproved` membership (`source-confirmed` or `operator-approved`); derive totals from the current public dataset, and compare them with the verified deployed baseline rather than pinning a quota in prose. The country-level summary on `/status` uses four distinct statuses:
 - `✓ Potvrđeno` (`coverage-status--confirmed`): all listed missions have confirmed election recipients.
 - `◐ Delimično · X/Y` (`coverage-status--partial`): some missions have confirmed recipients, others do not.
-- `⚠️ Obaveštenje objavljeno` (`coverage-status--notice`): no confirmed recipients, but mission(s) published an official 2026 election announcement without a dedicated email (`notice-no-email`).
+- `⚠️ Obaveštenje objavljeno` (`coverage-status--notice`): no confirmed recipients, but mission(s) published an official announcement for the current election without a dedicated email (`notice-no-email`).
 - `✕ Nije potvrđeno` (`coverage-status--unconfirmed`): no confirmed recipients and no election notice published.
 
 Station cards within a country reflect three distinct visual and semantic states:
-- **Approved** (green): confirmed election address with green checkmark and verification hint.
-- **Notice without dedicated email** (amber/yellow): amber card (`mission-card--notice-no-email`) and warning callout (`mission-warning--notice-no-email`) offering the general contact as an unguaranteed fallback attempt, with explicit instructions to request confirmation of receipt and verify the voter roll before the 3 October statutory deadline.
+- **Approved** (green checkmark only when the station or its resolved covering mission has a notice with `electionId` equal to `CURRENT_ELECTION_ID` **and** the published recipient is among that notice's `emails`, the visible submission addresses it carries; the notice is linked beside the address. A current notice that names a different address, or none, leaves the recipient in the neutral state so a notice can never endorse a recipient it does not name). Otherwise the same approved recipient is shown neutrally (no checkmark, no warning styling): the address was used for the October 2026 elections and the voter should check the mission's current notice and ask for receipt confirmation. `getApprovedRecipientBasis` (`src/lib/stationElectionStatus.ts`, `current-notice` / `previous-election`) derives this at runtime on `/status`, in the destination step and on the submission screen. It is presentation only, like `notice-no-email`: `electionContactApproval`, the counts and the deployment gate are unchanged. The country-level `✓ Potvrđeno` summary keeps its meaning (all stations approved); `/status` states that approvals date from the October 2026 elections.
+- **Notice without dedicated email** (amber/yellow): amber card (`mission-card--notice-no-email`) and warning callout (`mission-warning--notice-no-email`) offering the general contact as an unguaranteed fallback attempt, with explicit instructions to request confirmation of receipt and verify the voter roll before the statutory deadline (`TARGET_DEADLINE_MS`).
 - **Unconfirmed** (red): red error card (`mission-card--unconfirmed`) and red warning banner (`mission-warning`) indicating no confirmed election recipient or notice.
 
 An inquiry link is offered for unconfirmed and yellow missions with a syntactically valid published email and a country name. Its text adapts dynamically to notice presence:
-- For missions with a published 2026 announcement (`notice-no-email`), the inquiry draft acknowledges the notice on the mission website and asks whether requests are accepted at the general contact or if another mailbox is designated.
+- For missions with a published announcement for the current election (`notice-no-email`), the inquiry draft acknowledges the notice on the mission website and asks whether requests are accepted at the general contact or if another mailbox is designated.
 - For missions without a notice, it asks when instructions and recipients will be published.
 - Both variants maintain 100% script purity in Cyrillic and Latin by referencing "your website" and "this address" rather than embedding untranslated raw URLs or emails inline.
 

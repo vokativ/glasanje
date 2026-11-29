@@ -110,12 +110,27 @@ class ElectionContactPipelineTests(unittest.TestCase):
         canonical = {"countries": [{"stations": [{"id": "sydney"}]}]}
         notice = {
             "url": "https://canberra.mfa.gov.rs/notice", "title": "Joint election notice",
-            "electionYear": "2026", "observedAt": "2026-09-01T00:00:00Z",
-            "emailStatus": "email-extracted", "electionContactApproval": "source-confirmed",
+            "electionId": COMMON.CURRENT_ELECTION_ID, "electionYear": "2026", "observedAt": "2026-09-01T00:00:00Z",
+            "emailStatus": "email-extracted", "emails": ["izbori.sydney@mfa.rs"],
+            "electionContactApproval": "source-confirmed",
         }
         result = COMMON.maintained_election_notices({"sydney": {"electionNotice": notice}}, canonical)
         self.assertEqual(result["sydney"]["url"], notice["url"])
         self.assertNotIn("electionContactApproval", result["sydney"])
+        self.assertEqual(result["sydney"]["emails"], ["izbori.sydney@mfa.rs"])
+        # Current-election notices need their visible submission addresses exactly when an email was extracted.
+        for invalid in (
+            {k: v for k, v in notice.items() if k != "emails"},
+            {**notice, "emails": []},
+            {**notice, "emails": ["not an address"]},
+            {**notice, "emails": ["a@mfa.rs", "A@MFA.RS"]},
+            {**notice, "emails": "izbori@mfa.rs"},
+            {**notice, "emailStatus": "no-email-extracted"},
+        ):
+            with self.subTest(invalid=invalid), self.assertRaises(COMMON.ValidationError):
+                COMMON.maintained_election_notices({"sydney": {"electionNotice": invalid}}, canonical)
+        no_email = {**notice, "emailStatus": "no-email-extracted", "emails": []}
+        self.assertEqual(COMMON.maintained_election_notices({"sydney": {"electionNotice": no_email}}, canonical)["sydney"]["emails"], [])
         for field, value in [
             ("url", "javascript:alert(1)"), ("url", "https://user:password@example.org/notice"),
             ("title", ""), ("electionYear", "current"), ("observedAt", "2099-01-01T00:00:00Z"),
@@ -125,6 +140,13 @@ class ElectionContactPipelineTests(unittest.TestCase):
                 COMMON.maintained_election_notices({"sydney": {"electionNotice": {**notice, field: value}}}, canonical)
         with self.assertRaises(COMMON.ValidationError):
             COMMON.maintained_election_notices({"unknown": {"electionNotice": notice}}, canonical)
+        # Same-year notice of another election is valid history but never public;
+        # a notice without an election ID, or with a year that contradicts it, is invalid.
+        parliamentary = {**notice, "electionId": "2026-parliamentary"}
+        self.assertEqual(COMMON.maintained_election_notices({"sydney": {"electionNotice": parliamentary}}, canonical), {})
+        for invalid in ({k: v for k, v in notice.items() if k != "electionId"}, {**notice, "electionId": "2025-presidential"}):
+            with self.assertRaises(COMMON.ValidationError):
+                COMMON.maintained_election_notices({"sydney": {"electionNotice": invalid}}, canonical)
 
     def test_build_retains_maintained_notices_without_archive_and_resolves_covering_missions(self) -> None:
         # Exercise the actual build with a disposable copy, including the no-archive path.
@@ -137,8 +159,24 @@ class ElectionContactPipelineTests(unittest.TestCase):
             def build():
                 subprocess.run([sys.executable, str(REPOSITORY_ROOT / "scripts/build_canonical_dataset.py")], cwd=root, check=True, capture_output=True)
                 return {s["id"]: s for c in json.loads((root / "data/missions_canonical.json").read_text())["countries"] for s in c["stations"]}
+            # Maintained notices of the earlier parliamentary election are not published; give the
+            # disposable copy current-election notices for the stations this test inspects.
+            path = root / "data/overrides.json"
+            overrides = json.loads(path.read_text())
+            current_notice = {
+                "url": "https://canberra.mfa.gov.rs/notice", "title": "Predsednički izbori",
+                "electionId": COMMON.CURRENT_ELECTION_ID, "electionYear": "2026",
+                "observedAt": "2026-11-27T00:00:00Z", "emailStatus": "email-extracted",
+                "emails": ["izbori.canberra@mfa.rs"],
+            }
+            for station_id in ("st-au-emb-main", "st-se-emb-main"):
+                overrides["missionOverrides"].setdefault(station_id, {})["electionNotice"] = current_notice
+            path.write_text(json.dumps(overrides))
             original = json.loads((root / "data/missions_canonical.json").read_text())
             built = build()
+            # Luanda's published notice is the presidential one; its parliamentary notice is history only.
+            self.assertEqual(built["st-ao-emb-main"]["electionNotice"]["electionId"], COMMON.CURRENT_ELECTION_ID)
+            self.assertNotIn("electionNoticeStatus", built["st-am-emb-main"])
             maintained = json.loads((root / "data/overrides.json").read_text())["missionOverrides"]
             excluded = {
                 station_id
@@ -163,7 +201,7 @@ class ElectionContactPipelineTests(unittest.TestCase):
             )
             self.assertEqual(
                 built["st-nonres-mc-paris-mfa-gov-rs"]["email"],
-                "izbori.pariz@mfa.rs",
+                "predsednicki.izbori-pariz@mfa.rs",
             )
             self.assertEqual(built["st-nonres-nz"]["electionNotice"], built["st-au-emb-main"]["electionNotice"])
             self.assertEqual(built["st-mt-emb-main"]["email"], "srb.office.valletta@mfa.rs")
@@ -181,7 +219,6 @@ class ElectionContactPipelineTests(unittest.TestCase):
             # A maintained station notice takes precedence over a crawled one and
             # over its covering mission, without altering the selected recipient.
             shutil.copyfile(REPOSITORY_ROOT / "data/election_candidates.json", root / "data/election_candidates.json")
-            path = root / "data/overrides.json"
             overrides = json.loads(path.read_text())
             for station_id in ("st-cy-emb-main", "st-nonres-nz"):
                 overrides["missionOverrides"].setdefault(station_id, {})["electionNotice"] = {
@@ -211,9 +248,9 @@ class ElectionContactPipelineTests(unittest.TestCase):
         self.assertEqual(payload["notices"][0]["emailStatus"], "email-extracted")
 
     def test_notice_without_email_is_retained_as_public_evidence_not_a_recipient(self) -> None:
-        payload = self._run_discovery_fixture("2026-parliamentary", '''
-            <html><body><main><h1>Raspisivanje izbora</h1>
-            <p>Za izbore 2026 birači mogu podneti zahtev za glasanje u inostranstvu.</p>
+        payload = self._run_discovery_fixture("2026-presidential", '''
+            <html><body><main><h1>Raspisivanje predsedničkih izbora</h1>
+            <p>Za predsedničke izbore 2026 birači mogu podneti zahtev za glasanje u inostranstvu.</p>
             <footer>Kontakt: footer@example.org</footer></main></body></html>
         ''')
         self.assertEqual(payload["candidates"], [])
@@ -226,11 +263,42 @@ class ElectionContactPipelineTests(unittest.TestCase):
         }]}]}
         public = COMMON.public_election_notices(payload, canonical)["embassy-vienna"]
         self.assertEqual(public["url"], notice["sourceUrl"])
-        self.assertNotIn("emails", public)
+        self.assertEqual(public["emails"], [])
         self.assertNotIn("electionContactApproval", public)
+        self.assertEqual(public["electionId"], "2026-presidential")
         payload["sources"][notice["sourceId"]]["text"] += ' injected text'
         with self.assertRaises(COMMON.ValidationError):
             COMMON.public_election_notices(payload, canonical)
+
+    def test_crawled_public_notice_carries_its_visible_submission_addresses(self) -> None:
+        payload = self._run_discovery_fixture("2026-presidential", '''
+            <html><body><main><h1>Prijava za glasanje na predsedničkim izborima</h1>
+            <p>Za predsedničke izbore 2026 zahtev se šalje na izbori.vienna@example.org.</p>
+            </main></body></html>
+        ''')
+        canonical = {"countries": [{"countryCode": "AT", "stations": [{
+            "id": "embassy-vienna", "website": "https://vienna.mfa.gov.rs", "isResident": True,
+        }]}]}
+        public = COMMON.public_election_notices(payload, canonical)["embassy-vienna"]
+        self.assertEqual(public["emailStatus"], "email-extracted")
+        self.assertEqual(public["emails"], ["izbori.vienna@example.org"])
+
+    def test_same_year_parliamentary_page_is_not_a_presidential_notice(self) -> None:
+        body = '''
+            <html><body><main><h1>Izbori za narodne poslanike</h1>
+            <p>Za izbore 2026 koji će se održati 25. oktobra 2026. zahtev se šalje na izbori@example.org.</p>
+            </main></body></html>
+        '''
+        parliamentary = self._run_discovery_fixture("2026-parliamentary", body)
+        self.assertEqual(len(parliamentary["candidates"]), 1)
+        presidential = self._run_discovery_fixture("2026-presidential", body)
+        self.assertEqual(presidential["notices"], [])
+        self.assertEqual(presidential["candidates"], [])
+        # An already archived parliamentary artifact never yields current public notices.
+        canonical = {"countries": [{"countryCode": "AT", "stations": [{
+            "id": "embassy-vienna", "website": "https://vienna.mfa.gov.rs", "isResident": True,
+        }]}]}
+        self.assertEqual(COMMON.public_election_notices(parliamentary, canonical), {})
 
     def test_notice_detection_excludes_listing_competition_and_old_election(self) -> None:
         for body in (

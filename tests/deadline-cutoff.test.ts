@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, test } from 'bun:test';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -12,6 +13,7 @@ import {
   MDULS_NOTICE_URL,
   MDULS_VOTER_REGISTRY_URL,
   GITHUB_REPO_URL,
+  CURRENT_ELECTION_ID,
 } from '../src/lib/deadline';
 import { StepPersonalInfo } from '../src/components/StepPersonalInfo';
 import {
@@ -25,9 +27,16 @@ import { RegistrationEmailStatusPage } from '../src/components/RegistrationEmail
 import { ScriptProvider } from '../src/lib/script';
 
 describe('Deadline calculation and boundary rules', () => {
-  test('TARGET_DEADLINE_MS corresponds exactly to 2026-10-03T22:00:00Z', () => {
+  test('current election ID matches the data tooling and the MDULS notice names its date', () => {
+    const common = readFileSync(new URL('../scripts/election_contact_common.py', import.meta.url), 'utf8');
+    expect(common).toContain(`CURRENT_ELECTION_ID = "${CURRENT_ELECTION_ID}"`);
+    expect(CURRENT_ELECTION_ID).toBe('2026-presidential');
+    expect(MDULS_NOTICE_URL).toContain('27-12-2026');
+  });
+
+  test('TARGET_DEADLINE_MS corresponds exactly to 2026-12-05T23:00:00Z', () => {
     const isoString = new Date(TARGET_DEADLINE_MS).toISOString();
-    expect(isoString).toBe('2026-10-03T22:00:00.000Z');
+    expect(isoString).toBe('2026-12-05T23:00:00.000Z');
   });
 
   test('isDeadlinePassed boundary conditions (T-1ms, T, T+1ms)', () => {
@@ -235,8 +244,8 @@ describe('Admission decision pure logic (decideAdmission)', () => {
 
 describe('Server time synchronization and clock skew handling', () => {
   test('synchronizeServerTime parses valid HTTP Date header and computes offset', async () => {
-    const mockServerEpoch = Date.parse('2026-10-03T21:55:00Z');
-    const mockClientWall = Date.parse('2026-10-03T21:50:00Z'); // client is 5 minutes behind
+    const mockServerEpoch = Date.parse('2026-12-05T22:55:00Z');
+    const mockClientWall = Date.parse('2026-12-05T22:50:00Z'); // client is 5 minutes behind
     const mockMonotonic = 12345.6;
 
     const mockFetch = async () =>
@@ -337,7 +346,7 @@ describe('PostDeadlineNotice presentation component', () => {
 
     expect(html).toContain('Rok za prijavu za glasanje iz inostranstva je istekao');
     expect(html).toContain('/status?script=latin');
-    expect(html).toContain('3. oktobar 2026. u 24:00 (ponoć po vremenu u Srbiji)');
+    expect(html).toContain('5. decembar 2026. u 24:00 (ponoć po vremenu u Srbiji)');
   });
 
   test('variant="advisory" renders static live-region banner without ticker noise', () => {
@@ -380,7 +389,7 @@ describe('RegistrationEmailStatusPage archive mode', () => {
     expect(html).toContain('coverage-list');
   });
 
-  test('isArchive=true preserves unconfirmed mission emails (e.g. Afghanistan / Tehran)', () => {
+  test('isArchive=true preserves unconfirmed mission emails (e.g. Nepal / New Delhi)', () => {
     const html = renderToStaticMarkup(
       React.createElement(
         ScriptProvider,
@@ -390,11 +399,11 @@ describe('RegistrationEmailStatusPage archive mode', () => {
     );
 
     // Unconfirmed covering mission email must be visible as public contact
-    expect(html).toContain('konzularno@serbiatehran.com');
+    expect(html).toContain('embassyofserbiadelhi@hotmail.com');
     expect(html).toContain('Javni kontakt misije:');
     // Pre-composed inquiry composer link and CTA must be omitted in archive mode
     expect(html).not.toContain('Pitajte misiju za uputstvo');
-    expect(html).not.toContain('mailto:konzularno@serbiatehran.com');
+    expect(html).not.toContain('mailto:embassyofserbiadelhi@hotmail.com');
   });
 
   test('isArchive=false renders active registration view with registration CTAs', () => {
@@ -409,7 +418,7 @@ describe('RegistrationEmailStatusPage archive mode', () => {
     expect(html).toContain('Potvrđene izborne i-mejl adrese');
     expect(html).toContain('Nazad na prijavu za glasanje');
     expect(html).toContain('Započnite prijavu za ovu državu');
-    expect(html).toContain('mailto:konzularno@serbiatehran.com');
+    expect(html).toContain('mailto:embassyofserbiadelhi@hotmail.com');
   });
 });
 

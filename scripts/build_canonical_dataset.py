@@ -9,7 +9,7 @@ import os
 import re
 import unicodedata
 from urllib.parse import urlsplit
-from election_contact_common import maintained_election_notices, public_election_notices, validate_covering_recipient_approvals
+from election_contact_common import CURRENT_ELECTION_ID, maintained_election_notices, public_election_notices, validate_covering_recipient_approvals
 
 # Treat the scraper artifact as external-source input, not as a canonical dataset:
 # missing or malformed source fields must be rejected or normalized before publication.
@@ -562,7 +562,7 @@ def apply_non_election_override(station, patch):
     for key, value in patch.items():
         if (
             not key.startswith("_")
-            and key not in {"electionEmail", "electionNotice", "electionNoticeStatus", "coverageSourceEmail", "coveringStationId"}
+            and key not in {"electionEmail", "electionNotice", "electionNoticeStatus", "electionNoticeElectionId", "coverageSourceEmail", "coveringStationId"}
             and value is not None
         ):
             station[key] = value
@@ -771,7 +771,12 @@ for station_id, patch in mission_overrides.items():
     if isinstance(patch, dict) and "electionNoticeStatus" in patch:
         if station_id not in station_id_locations or patch["electionNoticeStatus"] != "not-published":
             raise ValueError(f"Invalid maintained election notice status for {station_id}")
-        notice_statuses[station_id] = patch["electionNoticeStatus"]
+        # A recorded absence describes one election only; it never carries over.
+        status_election_id = patch.get("electionNoticeElectionId")
+        if not isinstance(status_election_id, str) or not status_election_id:
+            raise ValueError(f"Maintained election notice status for {station_id} requires electionNoticeElectionId")
+        if status_election_id == CURRENT_ELECTION_ID:
+            notice_statuses[station_id] = patch["electionNoticeStatus"]
 for country in countries_list:
     for station in country["stations"]:
         notice = notice_links.get(station["id"]) or notice_links.get(station.get("coveringStationId"))
@@ -805,9 +810,12 @@ ts_code = f"""/**
 export interface ElectionNotice {{
   url: string;
   title: string;
+  electionId: string;
   electionYear: string;
   observedAt: string;
   emailStatus: 'email-extracted' | 'no-email-extracted';
+  /** Submission addresses visibly printed in the notice; never mailto targets. */
+  emails: string[];
 }}
 
 export interface PollingStation {{

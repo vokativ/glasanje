@@ -53,7 +53,7 @@ export const PostDeadlineNotice: React.FC<PostDeadlineNoticeProps> = (props) => 
       </h2>
       <p className="card-subtitle post-deadline-lead">
         {t(
-          'Rok za podnošenje zahteva za upis u birački spisak za glasanje u inostranstvu na izborima raspisanim za 25. oktobar 2026. godine istekao je:',
+          'Rok za podnošenje zahteva za upis u birački spisak za glasanje u inostranstvu na predsedničkim izborima raspisanim za 27. decembar 2026. godine istekao je:',
         )}{' '}
         <strong>{deadlineText}</strong>.
       </p>

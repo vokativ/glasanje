@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import { COUNTRIES, type VotingCountry } from '../data/missions';
-import { getStationElectionStatus, isElectionRecipientApproved } from '../lib/stationElectionStatus';
+import { getApprovedRecipientBasis, getStationElectionStatus, isElectionRecipientApproved } from '../lib/stationElectionStatus';
 import { useScript, type Script } from '../lib/script';
 import { CountryFlag } from './CountryFlag';
 import { ElectionNoticeLink } from './ElectionNoticeLink';
@@ -87,7 +87,10 @@ export const RegistrationEmailStatusPage: React.FC<RegistrationEmailStatusPagePr
           <span className="coverage-status coverage-status--unconfirmed">✕ {t('Bez potvrđene adrese')}</span>
         </div>
         <p className="form-hint" style={{ marginTop: '0.5rem' }}>
-          {t('Delimično znači da neka predstavništva imaju potvrđenu adresu, a druga još nemaju. Žuta oznaka označava da je misija objavila izborno obaveštenje za 2026. godinu, ali bez posebne adrese za prijavu (ponuđen je opšti kontakt).')}
+          {t('Delimično znači da neka predstavništva imaju potvrđenu adresu, a druga još nemaju. Žuta oznaka označava da je misija objavila obaveštenje za predsedničke izbore, ali bez posebne adrese za prijavu (ponuđen je opšti kontakt).')}
+        </p>
+        <p className="form-hint">
+          {t('Potvrđene adrese odobrene su za izbore u oktobru 2026. Uz svako predstavništvo piše da li je misija objavila obaveštenje za predsedničke izbore 27. decembra 2026; ako nije, proverite aktuelno obaveštenje na sajtu misije i zatražite potvrdu prijema.')}
         </p>
         {/* Include /status explicitly: the document's base URL is /, so a bare
             fragment would navigate to the form. Preserve script on every link. */}
@@ -110,7 +113,7 @@ export const RegistrationEmailStatusPage: React.FC<RegistrationEmailStatusPagePr
                 // Country-level presentation status reflects:
                 // - 'confirmed' (green ✓): all listed missions have confirmed election recipients
                 // - 'partial' (amber ◐): some missions have confirmed recipients, others do not
-                // - 'notice' (yellow ⚠️): no confirmed recipients, but mission(s) published a 2026 election notice
+                // - 'notice' (yellow ⚠️): no confirmed recipients, but mission(s) published a current-election notice
                 // - 'unconfirmed' (red ✕): no confirmed recipients and no election notice published
                 const hasNoticeNoEmail = country.stations.some(
                   (station) => getStationElectionStatus(station) === 'notice-no-email'
@@ -179,10 +182,16 @@ export const RegistrationEmailStatusPage: React.FC<RegistrationEmailStatusPagePr
                             )}
                             {stationStatus === 'approved' ? (
                               <>
-                                <p className="form-hint" style={{ color: 'var(--color-success)', fontWeight: 700 }}>
-                                  {t('✓ Izborna i-mejl adresa je potvrđena.')}
-                                </p>
-                                <ElectionNoticeLink notice={station.electionNotice} status={station.electionNoticeStatus} showMissing />
+                                {getApprovedRecipientBasis(station) === 'current-notice' ? (
+                                  <p className="form-hint" style={{ color: 'var(--color-success)', fontWeight: 700 }}>
+                                    {t('✓ Izborna i-mejl adresa je potvrđena. Misija je objavila obaveštenje za predsedničke izbore.')}
+                                  </p>
+                                ) : (
+                                  <p className="form-hint" style={{ fontWeight: 700 }}>
+                                    {t('Ova adresa je korišćena za izbore u oktobru 2026. Proverite aktuelno obaveštenje misije za predsedničke izbore i u poruci zatražite potvrdu prijema.')}
+                                  </p>
+                                )}
+                                <ElectionNoticeLink notice={station.electionNotice} status={station.electionNoticeStatus} />
                                 <div className="mission-detail">
                                   <strong>{t('Adresa za prijavu:')}</strong>
                                   <span style={{ fontWeight: 700, color: 'var(--color-accent)' }}>{station.email}</span>

@@ -3,20 +3,26 @@
  * and routing normalization utilities.
  */
 
-// Published official deadline for registering to vote from abroad:
-// October 3, 2026 at 24:00 (midnight) Belgrade time (UTC+2 / CEST).
-// Stored as UTC instant (22:00:00Z) so calculations remain timezone-independent.
-export const TARGET_DEADLINE_MS = Date.parse('2026-10-03T22:00:00Z');
+// Election this build serves. Notice metadata for any other election (including the
+// October 2026 parliamentary one) must never be presented as current. Keep in sync
+// with CURRENT_ELECTION_ID in scripts/election_contact_common.py (a test enforces this).
+export const CURRENT_ELECTION_ID = '2026-presidential';
+
+// Published official deadline for registering to vote from abroad for the
+// presidential election of 27 December 2026: "до 5.12.2026. године у поноћ",
+// i.e. the end of 5 December 2026, 24:00 Belgrade time (UTC+1 / CET) = 00:00 on 6 December.
+// Stored as UTC instant (23:00:00Z) so calculations remain timezone-independent.
+export const TARGET_DEADLINE_MS = Date.parse('2026-12-05T23:00:00Z');
 
 // Official election notices and resources
 export const MDULS_NOTICE_URL =
-  'https://mduls.gov.rs/obavestenja/obavestava-birace-koji-imaju-boraviste-u-inostranstvu-o-ostvarivanju-birackog-prava-na-izborima-koji-ce-biti-odrzani-25-oktobra-2026-godine/';
+  'https://mduls.gov.rs/obavestenja/obavestavaju-se-biraci-koji-imaju-boraviste-u-inostranstvu-o-ostvarivanju-birackog-prava-na-izborima-koji-ce-biti-odrzani-27-12-2026-godine/';
 export const MDULS_VOTER_REGISTRY_URL = 'https://upit.birackispisak.gov.rs/';
 export const GITHUB_REPO_URL = 'https://github.com/vokativ/glasanje';
 
 // Display representation of the deadline in Serbian
-export const DEADLINE_DISPLAY_SR_CYR = '3. октобар 2026. у 24:00 (поноћ по времену у Србији)';
-export const DEADLINE_DISPLAY_SR_LAT = '3. oktobar 2026. u 24:00 (ponoć po vremenu u Srbiji)';
+export const DEADLINE_DISPLAY_SR_CYR = '5. децембар 2026. у 24:00 (поноћ по времену у Србији)';
+export const DEADLINE_DISPLAY_SR_LAT = '5. decembar 2026. u 24:00 (ponoć po vremenu u Srbiji)';
 
 export interface TimeRemaining {
   days: number;

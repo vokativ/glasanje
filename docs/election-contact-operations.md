@@ -16,13 +16,15 @@ Za ručno pregledana izborna obaveštenja nije potrebno prvo pokretati crawler i
 "electionNotice": {
   "url": "<actual HTTPS notice URL>",
   "title": "<actual notice title>",
+  "electionId": "<election ID, e.g. 2026-presidential>",
   "electionYear": "<election year>",
   "observedAt": "<actual ISO-8601 UTC observation time>",
-  "emailStatus": "email-extracted"
+  "emailStatus": "email-extracted",
+  "emails": ["<submission address(es) visibly printed in the notice>"]
 }
 ```
 
-Ovo je samo veza ka objavi: ne menja `electionEmail` niti `_electionContactProvenance`. `emailStatus` opisuje izdvajanje iz teksta, a ne odobrenje primaoca. Održavana veza ima prednost nad automatski pronađenom za istu stanicu; sopstvena veza ima prednost nad vezom već razrešene pokrivajuće misije. Graditelj proverava oblik metapodataka, HTTPS URL i identitet stanice, ali ta provera nije dokaz autoriteta ili sadržaja izvora. Ne menjati godinu ili vreme pregleda bez stvarnog pregleda. Nedostajuća veza ne povlači postojeće odobrenje. Aktuelne veze čitati iz održavanih podataka; [odluke o primaocima](recipient-decisions.md) objašnjavaju izuzetke. Interna arhiva ručno pročitanih objava ostaje moguća buduća dopuna, nije uslov za čuvanje veze.
+`emails` sadrži samo adrese za slanje zahteva koje su vidljivo ispisane u obaveštenju (nikada odredišta `mailto:` veza; kod pokvarene veze upisati vidljivu adresu i razliku zabeležiti u `_operatorNote`). Za aktuelne izbore `emails` je obavezan tačno kada je `emailStatus` `email-extracted` (inače mora biti prazan ili izostavljen); graditelj proverava ispravnost adresa. Crawler popunjava isto polje iz izdvojenih adresa obaveštenja. Javna oznaka „potvrđena adresa“ uz obaveštenje prikazuje se samo kada objavljeni primalac stanice stoji među `emails`; obaveštenje sa drugom adresom ne potvrđuje postojećeg primaoca, a promena primaoca ide isključivo kroz odobrenje opisano u nastavku. Ovo je samo veza ka objavi: ne menja `electionEmail` niti `_electionContactProvenance`. `emailStatus` opisuje izdvajanje iz teksta, a ne odobrenje primaoca. Održavana veza ima prednost nad automatski pronađenom za istu stanicu; sopstvena veza ima prednost nad vezom već razrešene pokrivajuće misije. Graditelj proverava oblik metapodataka, HTTPS URL i identitet stanice, ali ta provera nije dokaz autoriteta ili sadržaja izvora. Ne menjati godinu ili vreme pregleda bez stvarnog pregleda. Nedostajuća veza ne povlači postojeće odobrenje. Aktuelne veze čitati iz održavanih podataka; [odluke o primaocima](recipient-decisions.md) objašnjavaju izuzetke. Interna arhiva ručno pročitanih objava ostaje moguća buduća dopuna, nije uslov za čuvanje veze.
 
 Pokrenite samo ograničeno inkrementalno otkrivanje, izvoz paketa i proveru spremnosti:
 
@@ -47,7 +49,7 @@ Crawler čuva `notices` u trajnom `data/election_candidates.json`, nezavisno od 
 
 Prepoznavanje obaveštenja traži izborni naslov same stranice i kontekst ciljne godine. Lista vesti sa vezom ka izborima nije sama po sebi izborno obaveštenje. Navigacija, bočni sadržaj i podnožje ne daju adresu obaveštenja. Dugačak članak zadržava kontekst godine i kada je ona daleko iznad uputstva za slanje. Usputne veze ka slikama ne preuzimaju se kao HTML stranice; izričito zadat nepodržani `--notice-url` i dalje prijavljuje neuspeh.
 
-`bun run build:data` proverava poreklo, hash teksta i vezu ka kanonskoj misiji preko postojećeg validatora izvora, pa dodaje javni `electionNotice` sa URL-om, naslovom, godinom, datumom opažanja i statusom izdvajanja. Bira najnovije opažanje, uz prednost varijante bez `/lat/` kada su datumi isti. Sopstveno obaveštenje stanice ima prednost; inače stanica sa već razrešenim `coveringStationId` može prikazati obaveštenje pokrivajuće misije. Sirove kandidat-adrese ne prenose se ovim putem u javni izbor primaoca.
+`bun run build:data` proverava poreklo, hash teksta i vezu ka kanonskoj misiji preko postojećeg validatora izvora, pa dodaje javni `electionNotice` sa URL-om, naslovom, `electionId`, godinom, datumom opažanja, statusom izdvajanja i vidljivim adresama `emails` (izdvojene iz teksta obaveštenja). Objavljuju se samo obaveštenja čiji `electionId` odgovara `CURRENT_ELECTION_ID` (`scripts/election_contact_common.py`); starija obaveštenja iste godine (npr. parlamentarni izbori 2026) ostaju u podacima kao istorija. Održavani `electionNotice` u `data/overrides.json` mora imati `electionId`, a `electionNoticeStatus: "not-published"` mora imati `electionNoticeElectionId`; bez njih izgradnja ne uspeva. Za izbore koji dele godinu sa drugim izborima (`ELECTION_KIND_MARKERS` u `scripts/discover_election_contacts.py`) tekst obaveštenja mora izričito navesti vrstu izbora (npr. predsedničke). Bira najnovije opažanje, uz prednost varijante bez `/lat/` kada su datumi isti. Sopstveno obaveštenje stanice ima prednost; inače stanica sa već razrešenim `coveringStationId` može prikazati obaveštenje pokrivajuće misije. Sirove kandidat-adrese ne prenose se ovim putem u javni izbor primaoca.
 
 Veza je vidljiva pri izboru predstavništva i na stranici statusa adresa. Postojeća oznaka odobrenja ostaje nepromenjena. Promena izbora zahteva usklađivanje aplikacije i izborno vezanih artefakata; staro obaveštenje ne preimenovati u obaveštenje za nove izbore.
 

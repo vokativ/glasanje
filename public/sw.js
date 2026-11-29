@@ -15,7 +15,7 @@ const ASSETS_TO_PRECACHE = [
   '/favicon.ico',
   '/assets/rotunda-serbica-envelope.webp',
   '/assets/Roboto-Regular.ttf',
-  '/assets/Zahtev-za-glasanje-u-inostranstvu-2026-09-10.pdf',
+  '/assets/Zahtev-za-glasanje-u-inostranstvu-2026-11-26.pdf',
 ];
 
 self.addEventListener('install', (event) => {

@@ -69,8 +69,8 @@ export const Countdown: React.FC<CountdownProps> = ({ nowMs, timeSource }) => {
 
       <div className="countdown-note">
         📢 <strong>{t('Zvanični rok za prijavu:')}</strong>{' '}
-        {t('3. oktobar 2026. godine u 24:00 (ponoć po vremenu u Srbiji).')}{' '}
-        {t('Izbori su raspisani za 25. oktobar 2026. godine. Zahtev za glasanje u inostranstvu podnosi se najkasnije 5 dana pre zaključenja biračkog spiska (član 16. Zakona). Preporučujemo da prijavu pošaljete što pre kako bi nadležna ambasada stigla da je obradi.')}
+        {t('5. decembar 2026. godine u 24:00 (ponoć po vremenu u Srbiji).')}{' '}
+        {t('Predsednički izbori su raspisani za 27. decembar 2026. godine. Zahtev za glasanje u inostranstvu podnosi se najkasnije 5 dana pre zaključenja biračkog spiska (član 16. Zakona). Preporučujemo da prijavu pošaljete što pre kako bi nadležna ambasada stigla da je obradi.')}
       </div>
     </div>
   );

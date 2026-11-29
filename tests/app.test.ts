@@ -3,6 +3,8 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, test, expect } from 'bun:test';
 import { validateJmbg, validateEmail, formatSerbianDate } from '../src/lib/validators';
 import { COUNTRIES, COUNTRY_BY_CODE } from '../src/data/missions';
+import { CURRENT_ELECTION_ID } from '../src/lib/deadline';
+import { getApprovedRecipientBasis } from '../src/lib/stationElectionStatus';
 import {
   filterCountries,
   getCountryTypeaheadResults,
@@ -445,7 +447,6 @@ describe('Missions and Coverage Dataset', () => {
     expect(canadaMarkup).toContain('За ову државу има више представништава');
     expect(canadaMarkup).toContain('Амбасада Републике Србије (Канада)');
     expect(canadaMarkup).not.toContain('Џакарта');
-    expect(canadaMarkup).toContain('placeholder="Улица, број, град и држава"');
     expect(canadaMarkup).toContain('placeholder="нпр. Сан Франциско"');
     expect(singaporeMarkup).not.toContain('За ову државу има више представништава');
   });
@@ -456,7 +457,7 @@ describe('Missions and Coverage Dataset', () => {
         ScriptProvider,
         null,
         React.createElement(StepVotingDestination, {
-          initialData: { countryCode: 'AF' },
+          initialData: { countryCode: 'NP' },
           onBack: () => undefined,
           onNext: () => undefined,
         }),
@@ -510,7 +511,8 @@ describe('Missions and Coverage Dataset', () => {
     );
     expect(station.embassyCyr).toContain('Индонезија');
     expect(station.embassyCyr).toContain('Сингапур');
-    expect(station.electionNotice?.url).toBe('https://jakarta.mfa.gov.rs/mediji/aktuelnosti');
+    // Jakarta's own parliamentary notice is history; only the presidential notice is published.
+    expect(station.electionNotice?.electionId).toBe(CURRENT_ELECTION_ID);
   });
 
   test('Ireland is covered by London embassy with correct email', () => {
@@ -546,24 +548,24 @@ describe('Missions and Coverage Dataset', () => {
     expect(station).toMatchObject({
       coverageSourceEmail: 'info@serbiaembusa.org',
       coveringStationId: 'st-us-emb-main',
-      email: 'izbori@serbiaembusa.org',
-      electionContactApproval: 'source-confirmed',
-      isElectionContactConfirmed: true,
+      email: 'izbori.washington@mfa.rs',
+      electionContactApproval: 'operator-approved',
+      isElectionContactConfirmed: false,
     });
   });
 
   test('projects every official Ministry coverage relationship with its declared recipient', () => {
     const expectedRelationships = [
-      ['st-nonres-mc-paris-mfa-gov-rs', 'st-fr-emb-main-paris-mfa-gov-rs', 'izbori.pariz@mfa.rs'],
-      ['st-nonres-km', 'st-ke-emb-main', 'srb.emb.kenya@mfa.rs'],
-      ['st-nonres-dj', 'st-ke-emb-main', 'srb.emb.kenya@mfa.rs'],
-      ['st-nonres-er', 'st-ke-emb-main', 'srb.emb.kenya@mfa.rs'],
-      ['st-nonres-ss', 'st-ke-emb-main', 'srb.emb.kenya@mfa.rs'],
-      ['st-nonres-bi', 'st-ke-emb-main', 'srb.emb.kenya@mfa.rs'],
-      ['st-nonres-ug', 'st-ke-emb-main', 'srb.emb.kenya@mfa.rs'],
-      ['st-nonres-so', 'st-ke-emb-main', 'srb.emb.kenya@mfa.rs'],
-      ['st-nonres-sc', 'st-ke-emb-main', 'srb.emb.kenya@mfa.rs'],
-      ['st-nonres-rw', 'st-ke-emb-main', 'srb.emb.kenya@mfa.rs'],
+      ['st-nonres-mc-paris-mfa-gov-rs', 'st-fr-emb-main-paris-mfa-gov-rs', 'predsednicki.izbori-pariz@mfa.rs'],
+      ['st-nonres-km', 'st-ke-emb-main', 'srb.consular.kenya@mfa.rs'],
+      ['st-nonres-dj', 'st-ke-emb-main', 'srb.consular.kenya@mfa.rs'],
+      ['st-nonres-er', 'st-ke-emb-main', 'srb.consular.kenya@mfa.rs'],
+      ['st-nonres-ss', 'st-ke-emb-main', 'srb.consular.kenya@mfa.rs'],
+      ['st-nonres-bi', 'st-ke-emb-main', 'srb.consular.kenya@mfa.rs'],
+      ['st-nonres-ug', 'st-ke-emb-main', 'srb.consular.kenya@mfa.rs'],
+      ['st-nonres-so', 'st-ke-emb-main', 'srb.consular.kenya@mfa.rs'],
+      ['st-nonres-sc', 'st-ke-emb-main', 'srb.consular.kenya@mfa.rs'],
+      ['st-nonres-rw', 'st-ke-emb-main', 'srb.consular.kenya@mfa.rs'],
     ] as const;
     const stations = COUNTRIES.flatMap((country) => country.stations);
 
@@ -600,7 +602,7 @@ describe('Missions and Coverage Dataset', () => {
       isResident: false,
       coverageSourceEmail: 'srb.emb.kenya@mfa.rs',
       coveringStationId: 'st-ke-emb-main',
-      email: 'srb.emb.kenya@mfa.rs',
+      email: 'srb.consular.kenya@mfa.rs',
       electionContactApproval: 'operator-approved',
       isElectionContactConfirmed: false,
       website: kenya.website,
@@ -648,7 +650,7 @@ describe('Missions and Coverage Dataset', () => {
       isResident: false,
       coverageSourceEmail: 'ambassade.paris@mfa.rs',
       coveringStationId: 'st-fr-emb-main-paris-mfa-gov-rs',
-      email: 'izbori.pariz@mfa.rs',
+      email: 'predsednicki.izbori-pariz@mfa.rs',
       electionContactApproval: 'operator-approved',
       isElectionContactConfirmed: false,
       website: paris.website,
@@ -674,8 +676,8 @@ describe('Missions and Coverage Dataset', () => {
     expect(emails).toContain('izbori@botschaft-serbien.de');
     expect(emails).toContain('izbori.stuttgart@mfa.rs');
     expect(emails).toContain('izbori@gksrbfra.de');
-    expect(emails).toContain('gk.muenchen@mfa.rs');
-    expect(emails).toContain('izbori.diseldorf@mfa.rs');
+    expect(emails).toContain('izbori.minhen@mfa.rs');
+    expect(emails).toContain('pr.izbori.diseldorf@mfa.rs');
     expect(emails).toContain('izbori@gkrshamburg.de');
   });
 
@@ -721,7 +723,7 @@ describe('Missions and Coverage Dataset', () => {
   });
 
   test('exposes election-contact approval as station metadata', () => {
-    const station = COUNTRY_BY_CODE.get('AF')!.stations[0];
+    const station = COUNTRY_BY_CODE.get('NP')!.stations[0];
 
     expect(station.electionContactApproval).toBe('unconfirmed');
     expect(station.isElectionContactConfirmed).toBe(false);
@@ -767,7 +769,8 @@ describe('Registration Email Status', () => {
         React.createElement(ScriptProvider, { initialScript: 'latin' },
           React.createElement(ElectionNoticeLink, { notice: {
             url: 'https://nicosia.mfa.gov.rs/mediji/election-notice',
-            title: 'Izbori 2026', electionYear: '2026', observedAt: '2026-09-12T00:00:00Z', emailStatus,
+            title: 'Izbori 2026', electionId: CURRENT_ELECTION_ID, electionYear: '2026', observedAt: '2026-09-12T00:00:00Z', emailStatus,
+            emails: emailStatus === 'email-extracted' ? ['izbori@nicosia.example'] : [],
           } }),
         ),
       );
@@ -797,27 +800,26 @@ describe('Registration Email Status', () => {
       ));
     expect(render()).toContain('Misija nije objavila izborno obaveštenje.');
     expect(render()).not.toContain('još nije dodat');
-    const notice = COUNTRY_BY_CODE.get('AT')!.stations[0].electionNotice!;
+    const notice = {
+      url: 'https://vienna.example/izbori', title: 'Predsednički izbori', electionId: CURRENT_ELECTION_ID,
+      electionYear: '2026', observedAt: '2026-11-27T00:00:00Z', emailStatus: 'email-extracted' as const,
+      emails: ['izbori@vienna.example'],
+    };
     expect(render(notice)).toContain(`href="${notice.url}"`);
     expect(render(notice)).not.toContain('nije objavila');
-    for (const code of ['AM', 'GE']) {
-      const country = COUNTRY_BY_CODE.get(code)!;
-      const affected = country.stations.filter(station =>
-        ['st-am-emb-main'].includes(station.coveringStationId || station.id));
-      expect(affected.length).toBeGreaterThan(0);
-      for (const station of affected) {
-        expect(station.electionNoticeStatus).toBe('not-published');
-        expect(station.electionNotice).toBeUndefined();
+  });
+
+  test('never surfaces notice metadata or absence decisions of an earlier election', () => {
+    // The parliamentary-election notices and "not-published" decisions stay in the
+    // maintained data as history; only the current election's metadata is published.
+    for (const station of COUNTRIES.flatMap((country) => country.stations)) {
+      if (station.electionNotice) {
+        expect(station.electionNotice.electionId).toBe(CURRENT_ELECTION_ID);
       }
     }
-    for (const code of ['FR', 'KE', 'MC', 'BI', 'DJ', 'ER', 'KM', 'RW', 'SC', 'SO', 'SS', 'UG']) {
-      const country = COUNTRY_BY_CODE.get(code)!;
-      const affected = country.stations.filter(station =>
-        ['st-fr-emb-main-paris-mfa-gov-rs', 'st-ke-emb-main'].includes(station.coveringStationId || station.id));
-      expect(affected.length).toBeGreaterThan(0);
-      for (const station of affected) {
+    for (const code of ['AM', 'GE']) {
+      for (const station of COUNTRY_BY_CODE.get(code)!.stations) {
         expect(station.electionNoticeStatus).toBeUndefined();
-        expect(station.electionNotice?.emailStatus).toBe('email-extracted');
       }
     }
   });
@@ -892,7 +894,6 @@ describe('Registration Email Status', () => {
           initialData: {
             countryCode: operatorCountry.countryCode,
             stationId: station.id,
-            foreignAddress: 'Primer adrese',
             desiredLocation: 'Primer mesta',
           },
           onBack: () => undefined,
@@ -902,16 +903,88 @@ describe('Registration Email Status', () => {
     );
 
     expect(markup).toContain(station.email);
-    expect(markup).toContain('Контакт за пријаву за гласање је потврђен.');
-    expect(markup).toContain(`href="${station.electionNotice!.url}"`);
+    const positive = getApprovedRecipientBasis(station) === 'current-notice';
+    expect(markup.includes('✓ Контакт за пријаву за гласање је потврђен.')).toBe(positive);
+    expect(markup.includes('Ова адреса је коришћена за изборе у октобру 2026.')).toBe(!positive);
     expect(markup).not.toContain('од стране оператера');
     expect(markup).not.toContain('mission-card--unconfirmed');
     expect(markup).not.toContain('role="alert"');
   });
 
 
+  test('an approved recipient without a current-election notice is not presented as confirmed for it', () => {
+    const base = { ...COUNTRY_BY_CODE.get('AT')!.stations[0], electionNotice: undefined };
+    expect(base.electionContactApproval).not.toBe('unconfirmed');
+    const render = (station: typeof base) => renderToStaticMarkup(
+      React.createElement(ScriptProvider, null,
+        React.createElement(StepExportAndSubmit, {
+          formData: {
+            fullName: 'Петар Петровић', parentName: 'Милош', jmbg: '0101990710006', serbianAddress: 'Београд',
+            stationName: station.embassyCyr, desiredLocation: 'Беч', signingDate: '10.09.2026.',
+            phone: '+381601234567', email: 'petar@example.com', signaturePngDataUrl: '',
+          },
+          station,
+          countryName: 'Austrija',
+          countryNameCyr: 'Аустрија',
+          isWetInkSignature: false,
+          onBack: () => undefined,
+          onReset: () => undefined,
+        }),
+      ));
+    const markup = render(base);
+    expect(markup).toContain('Ова адреса је коришћена за изборе у октобру 2026.');
+    expect(markup).toContain('затражите потврду пријема');
+    expect(markup).not.toContain('✓ Потврђена адреса');
+    expect(markup).not.toContain('role="alert"');
+    // A notice of the earlier election does not make it current either.
+    const old = render({ ...base, electionNotice: {
+      url: 'https://vienna.example/old', title: 'Izbori', electionId: '2026-parliamentary',
+      electionYear: '2026', observedAt: '2026-09-12T00:00:00Z', emailStatus: 'email-extracted' as const,
+      emails: [base.email],
+    } });
+    expect(old).toContain('Ова адреса је коришћена за изборе у октобру 2026.');
+    // Presentation only: approval and the public coverage count are untouched.
+    expect(base.electionContactApproval).toBe(COUNTRY_BY_CODE.get('AT')!.stations[0].electionContactApproval);
+  });
+
+  test('a current notice naming a different address does not endorse the published recipient', () => {
+    const base = COUNTRY_BY_CODE.get('AT')!.stations[0];
+    const notice = (emails: string[]) => ({
+      url: 'https://vienna.example/izbori', title: 'Predsednički izbori', electionId: CURRENT_ELECTION_ID,
+      electionYear: '2026', observedAt: '2026-11-27T00:00:00Z',
+      emailStatus: emails.length ? 'email-extracted' as const : 'no-email-extracted' as const, emails,
+    });
+    const render = (station: typeof base) => renderToStaticMarkup(
+      React.createElement(ScriptProvider, null,
+        React.createElement(StepExportAndSubmit, {
+          formData: {
+            fullName: 'Петар Петровић', parentName: 'Милош', jmbg: '0101990710006', serbianAddress: 'Београд',
+            stationName: station.embassyCyr, desiredLocation: 'Беч', signingDate: '10.09.2026.',
+            phone: '+381601234567', email: 'petar@example.com', signaturePngDataUrl: '',
+          },
+          station, countryName: 'Austrija', countryNameCyr: 'Аустрија',
+          isWetInkSignature: false, onBack: () => undefined, onReset: () => undefined,
+        }),
+      ));
+    for (const emails of [['izbori.other@mfa.rs'], []]) {
+      const markup = render({ ...base, electionNotice: notice(emails) });
+      expect(markup).toContain('href="https://vienna.example/izbori"');
+      expect(markup).toContain('Ова адреса је коришћена за изборе у октобру 2026.');
+      expect(markup).not.toContain('✓ Потврђена адреса');
+    }
+    // Case-insensitive match of the visible address keeps the positive label.
+    expect(render({ ...base, electionNotice: notice([base.email.toUpperCase()]) })).toContain('✓ Потврђена адреса за пријаву.');
+  });
+
   test('puts the announcement link beside the confirmed recipient on the submission screen', () => {
-    const station = COUNTRY_BY_CODE.get('AT')!.stations[0];
+    const station = {
+      ...COUNTRY_BY_CODE.get('AT')!.stations[0],
+      electionNotice: {
+        url: 'https://vienna.example/izbori', title: 'Predsednički izbori', electionId: CURRENT_ELECTION_ID,
+        electionYear: '2026', observedAt: '2026-11-27T00:00:00Z', emailStatus: 'email-extracted' as const,
+        emails: [COUNTRY_BY_CODE.get('AT')!.stations[0].email],
+      },
+    };
     const markup = renderToStaticMarkup(
       React.createElement(
         ScriptProvider,
@@ -922,7 +995,6 @@ describe('Registration Email Status', () => {
             parentName: 'Милош',
             jmbg: '0101990710006',
             serbianAddress: 'Београд',
-            foreignAddress: 'Singapore',
             stationName: station.embassyCyr,
             desiredLocation: 'Singapur',
             signingDate: '10.09.2026.',
@@ -940,7 +1012,8 @@ describe('Registration Email Status', () => {
       ),
     );
 
-    expect(markup).toContain('✓ Потврђена адреса за изборе 2026.');
+    expect(markup).toContain('✓ Потврђена адреса за пријаву. Мисија је објавила обавештење за председничке изборе');
+    expect(markup).not.toContain('октобру 2026');
     expect(markup).toContain(`href="${station.electionNotice!.url}"`);
     expect(markup).not.toContain('role="alert"');
     expect(markup).toContain('Не заборавите проверу бирачког списка');
@@ -949,7 +1022,7 @@ describe('Registration Email Status', () => {
   });
 
   test('marks an unconfirmed recipient explicitly while preserving Latin product brands in Cyrillic', () => {
-    const station = COUNTRY_BY_CODE.get('AF')!.stations[0];
+    const station = COUNTRY_BY_CODE.get('NP')!.stations[0];
     // Exercise the mobile-only heading with browser file-sharing support.
     const windowDescriptor = Object.getOwnPropertyDescriptor(globalThis, 'window');
     Object.defineProperty(globalThis, 'window', { configurable: true, value: { isSecureContext: true } });
@@ -967,7 +1040,6 @@ describe('Registration Email Status', () => {
             parentName: 'Милош',
             jmbg: '0101990710006',
             serbianAddress: 'Београд',
-            foreignAddress: 'Kabul',
             stationName: station.embassyCyr,
             desiredLocation: 'Kabul',
             signingDate: '10.09.2026.',
@@ -976,7 +1048,7 @@ describe('Registration Email Status', () => {
             signaturePngDataUrl: '',
           },
           station,
-          countryName: 'Avganistan',
+          countryName: 'Nepal',
           countryNameCyr: 'Авганистан',
           isWetInkSignature: false,
           onBack: () => undefined,
@@ -1033,7 +1105,6 @@ describe('PDF Generator', () => {
       parentName: 'Милорад',
       jmbg: '1207985710055',
       serbianAddress: 'Немањина 11, Београд',
-      foreignAddress: '7500E Beach Road, Singapore 199595',
       stationName: 'Амбасада Републике Србије (Индонезија) (покрива Сингапур)',
       desiredLocation: '',
       signingDate: '09.09.2026.',
@@ -1057,7 +1128,6 @@ describe('PDF Generator', () => {
       parentName: 'Милорад',
       jmbg: '1207985710055',
       serbianAddress: 'Немањина 11, Београд',
-      foreignAddress: '7500E Beach Road, Singapore 199595',
       stationName: 'Амбасада Републике Србије (Индонезија) (покрива Сингапур)',
       desiredLocation: '',
       signingDate: '09.09.2026.',
@@ -1093,7 +1163,6 @@ describe('PDF Generator', () => {
               parentName: 'Милорад',
               jmbg: '1207985710055',
               serbianAddress: 'Немањина 11, Београд',
-              foreignAddress: '7500E Beach Road, Singapore 199595',
               stationName: station.embassyCyr,
               desiredLocation: country.labelCyr,
               signingDate: '09.09.2026.',
@@ -1115,8 +1184,8 @@ describe('PDF Generator', () => {
 // The deadline is user-facing and time-zone-sensitive, so both its instant and its script-specific
 // wording must remain unambiguous without presenting it as an expected or provisional date.
 describe('Registration countdown', () => {
-  test('targets official deadline: 3 October 2026 at 24:00 Belgrade time (22:00 UTC)', () => {
-    const expectedIso = '2026-10-03T22:00:00.000Z';
+  test('targets official deadline: 5 December 2026 at 24:00 Belgrade time (23:00 UTC)', () => {
+    const expectedIso = '2026-12-05T23:00:00.000Z';
     expect(new Date(TARGET_DEADLINE_MS).toISOString()).toBe(expectedIso);
   });
 
@@ -1147,7 +1216,7 @@ describe('Registration countdown', () => {
 
     expect(markup).toContain('Rok za prijavu za glasanje iz inostranstva');
     expect(markup).not.toContain('(očekivano)');
-    expect(markup).toContain('3. oktobar 2026. u 24:00 (ponoć po vremenu u Srbiji)');
+    expect(markup).toContain('5. decembar 2026. u 24:00 (ponoć po vremenu u Srbiji)');
     expect(markup).toContain('Zvanični rok za prijavu:');
   });
 
@@ -1162,7 +1231,7 @@ describe('Registration countdown', () => {
 
     expect(markup).toContain('Рок за пријаву за гласање из иностранства');
     expect(markup).not.toContain('(очекивано)');
-    expect(markup).toContain('3. октобар 2026. у 24:00 (поноћ по времену у Србији)');
+    expect(markup).toContain('5. децембар 2026. у 24:00 (поноћ по времену у Србији)');
     expect(markup).toContain('Званични рок за пријаву:');
   });
 });

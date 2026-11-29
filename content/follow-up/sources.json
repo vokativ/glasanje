@@ -77,25 +77,25 @@
     },
     {
       "id": "RIK-2026-OVERSEAS-PLACES",
-      "title": "RIK 2026 overseas polling-place decision",
+      "title": "RIK previous-election (parliamentary, 2026-10-25) overseas polling-place decision",
       "url": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/715/680/%D0%9E%D0%94%D0%9B%D0%A3%D0%9A%D0%90%20%D0%9E%20%D0%9E%D0%94%D0%A0%D0%95%D0%82%D0%98%D0%92%D0%90%D0%8A%D0%A3%20%D0%91%D0%98%D0%A0%D0%90%D0%A7%D0%9A%D0%98%D0%A5%20%D0%9C%D0%95%D0%A1%D0%A2%D0%90%20%D0%A3%20%D0%98%D0%9D%D0%9E%D0%A1%D0%A2%D0%A0%D0%90%D0%9D%D0%A1%D0%A2%D0%92%D0%A3.pdf",
-      "scope": "Published 2026-10-05, decision 013-319/26-3, for parliamentary elections on 2026-10-25. Public overseas polling places, not individual assignment or mission-coverage mapping. Read with RIK-2026-OVERSEAS-AMENDMENT and check later amendments; visually inspect scanned pages.",
+      "scope": "Published 2026-10-05, decision 013-319/26-3, for the PREVIOUS parliamentary elections on 2026-10-25, not the presidential election of 2026-12-27. Public overseas polling places, not individual assignment or mission-coverage mapping. Read with RIK-2026-OVERSEAS-AMENDMENT and check later amendments; visually inspect scanned pages.",
       "classification": "election_reference",
       "reverify_at_use": true
     },
     {
       "id": "RIK-2026-OVERSEAS-HOURS",
-      "title": "RIK 2026 overseas voting-hours decision",
+      "title": "RIK previous-election (parliamentary, 2026-10-25) overseas voting-hours decision",
       "url": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/715/683/%D0%9E%D0%94%D0%9B%D0%A3%D0%9A%D0%90%20%D0%9E%20%D0%9E%D0%94%D0%A0%D0%95%D0%82%D0%98%D0%92%D0%90%D0%8A%D0%A3%20%D0%92%D0%A0%D0%95%D0%9C%D0%95%D0%9D%D0%90%20%D0%9F%D0%9E%D0%A7%D0%95%D0%A2%D0%9A%D0%90%20%D0%98%20%D0%97%D0%90%D0%92%D0%A0%D0%A8%D0%95%D0%A2%D0%9A%D0%90%20%D0%93%D0%9B%D0%90%D0%A1%D0%90%D0%8A%D0%90%20%D0%A3%20%D0%98%D0%9D%D0%9E%D0%A1%D0%A2%D0%A0%D0%90%D0%9D%D0%A1%D0%A2%D0%92%D0%A3.pdf",
-      "scope": "Published 2026-10-05, decision 013-411/26, for parliamentary elections on 2026-10-25. Country table gives local start AND end dates/times, potentially crossing midnight; not a single-date or Belgrade-time assumption. Visually inspect scanned table and check later changes.",
+      "scope": "Published 2026-10-05, decision 013-411/26, for the PREVIOUS parliamentary elections on 2026-10-25, not the presidential election of 2026-12-27. Country table gives local start AND end dates/times, potentially crossing midnight; not a single-date or Belgrade-time assumption. Visually inspect scanned table and check later changes.",
       "classification": "election_reference",
       "reverify_at_use": true
     },
     {
       "id": "RIK-2026-OVERSEAS-AMENDMENT",
-      "title": "RIK 2026 overseas polling-place amendment",
+      "title": "RIK previous-election (parliamentary, 2026-10-25) overseas polling-place amendment",
       "url": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/718/125/%D0%9E%D0%94%D0%9B%D0%A3%D0%9A%D0%90%20%D0%9E%20%D0%98%D0%97%D0%9C%D0%95%D0%9D%D0%90%D0%9C%D0%90%20%D0%9E%D0%94%D0%9B%D0%A3%D0%9A%D0%95%20%D0%9E%20%D0%9E%D0%94%D0%A0%D0%95%D0%82%D0%98%D0%92%D0%90%D0%8A%D0%A3%20%D0%91%D0%98%D0%A0%D0%90%D0%A7%D0%9A%D0%98%D0%A5%20%D0%9C%D0%95%D0%A1%D0%A2%D0%90%20%D0%A3%20%D0%98%D0%9D%D0%9E%D0%A1%D0%A2%D0%A0%D0%90%D0%9D%D0%A1%D0%A2%D0%92%D0%A3.pdf",
-      "scope": "Published 2026-10-07, decision 013-319/26-7, for parliamentary elections on 2026-10-25. Amendments to RIK-2026-OVERSEAS-PLACES, not a standalone complete list or individual assignment. Read both together, visually inspect scanned pages and check later amendments.",
+      "scope": "Published 2026-10-07, decision 013-319/26-7, for the PREVIOUS parliamentary elections on 2026-10-25, not the presidential election of 2026-12-27. Amendments to RIK-2026-OVERSEAS-PLACES, not a standalone complete list or individual assignment. Read both together, visually inspect scanned pages and check later amendments.",
       "classification": "election_reference",
       "reverify_at_use": true
     },
@@ -120,6 +120,14 @@
       "title": "2026 amendments to the Law on the Election of Members of Parliament",
       "url": "https://www.rik.parlament.gov.rs/extfile/sr/679013/ZAKON%20O%20IZMENAMA%20I%20DOPUNAMA%20ZAKONA%20O%20IZBORU%20NARODNIH%20POSLANIKA.pdf",
       "scope": "2026 amendment to RIK-MP-LAW; articles 85–86 are unchanged. Read with the base law and check later amendments; no extension of parliamentary invitation rules to other elections without checking their applicable law.",
+      "classification": "law_reference",
+      "reverify_at_use": true
+    },
+    {
+      "id": "RIK-PRES-LAW",
+      "title": "Law on the Election of the President of the Republic",
+      "url": "https://pravno-informacioni-sistem.rs/eli/rep/sgrs/skupstina/zakon/2022/14/1/reg",
+      "scope": "Presidential elections (Sl. glasnik RS 14/2022 and 47/2026). Article 8: provisions of the law on the election of members of parliament apply mutatis mutandis to matters this law does not specially regulate. Article 30 (voting invitation) covers only the case where presidential and parliamentary elections are held on the same day. No presidential-specific rule on overseas polling places or the invitation was identified; do not assume how the MP-law rules apply to a given question, check the current text and RIK decisions.",
       "classification": "law_reference",
       "reverify_at_use": true
     },
@@ -172,5 +180,5 @@
       "reverify_at_use": true
     }
   ],
-  "source_scope": "General follow-up research catalogue with labelled official references for parliamentary elections on 2026-10-25; not an active election calendar, polling-place directory, individual case or verified case-specific routing. Original 0.1 reference review date and meaning retained; added references do not establish a fresh global legal review. Reverify official content at use."
+  "source_scope": "General follow-up research catalogue with labelled official references for the previous parliamentary elections of 2026-10-25 (RIK decisions are historical examples, not current) plus the presidential election law; no RIK decision for the presidential election of 2026-12-27 is included; not an active election calendar, polling-place directory, individual case or verified case-specific routing. Original 0.1 reference review date and meaning retained; added references do not establish a fresh global legal review. Reverify official content at use."
 }

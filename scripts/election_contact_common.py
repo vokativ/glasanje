@@ -28,6 +28,11 @@ MAILBOX_RE = re.compile(rf"^(?=.{{3,254}}$)(?=.{{1,64}}@){MAILBOX_LOCAL_RE}@{MAI
 MAILBOX_TOKEN_RE = re.compile(
     rf"(?<![A-Za-z0-9._%+-])({MAILBOX_LOCAL_RE}@{MAILBOX_DOMAIN_RE})(?![\w-]|\.[\w-])"
 )
+# The election the public site currently serves. Notice metadata and "not-published"
+# decisions carry the election they describe and surface only for this ID; a year
+# is not enough (2026 held both parliamentary and presidential elections). Keep in
+# sync with CURRENT_ELECTION_ID in src/lib/deadline.ts (a test enforces this).
+CURRENT_ELECTION_ID = "2026-presidential"
 ELECTION_YEAR_RE = re.compile(r"(?<!\d)((?:19|20)\d{2})(?!\d)")
 REGISTRATION_PURPOSE_RE = re.compile(
     r"(?:apply|application|register|registration|submit|submission|enrol|enroll|"
@@ -90,7 +95,7 @@ def maintained_election_notices(overrides: Mapping[str, Any], canonical: Mapping
     Cross-mission publications are allowed (e.g. Canberra's notice also names Sydney).
     """
     station_ids = {station["id"] for country in canonical["countries"] for station in country["stations"]}
-    fields = ("url", "title", "electionYear", "observedAt", "emailStatus")
+    fields = ("url", "title", "electionId", "electionYear", "observedAt", "emailStatus")
     notices = {}
     for station_id, patch in overrides.items():
         if not isinstance(patch, dict) or "electionNotice" not in patch:
@@ -105,6 +110,7 @@ def maintained_election_notices(overrides: Mapping[str, Any], canonical: Mapping
             url.scheme != "https" or not url.hostname or url.username or url.password
             or any(character.isspace() for character in notice["url"])
             or not ELECTION_YEAR_RE.fullmatch(notice["electionYear"])
+            or election_year_for(notice["electionId"], "Maintained notice electionId") != notice["electionYear"]
             or notice["emailStatus"] not in {"email-extracted", "no-email-extracted"}
         ):
             raise ValidationError(f"Invalid maintained election notice link/metadata for {station_id}")
@@ -114,7 +120,24 @@ def maintained_election_notices(overrides: Mapping[str, Any], canonical: Mapping
                 raise ValueError("Observation must be a non-future timestamp with timezone")
         except ValueError as error:
             raise ValidationError(f"Invalid maintained election notice observation for {station_id}") from error
-        notices[station_id] = {field: notice[field] for field in fields}
+        # `emails` lists the submission addresses visibly printed in the notice (never mailto
+        # targets). It is optional history for older elections; the current election needs it
+        # exactly when the notice states it extracted an email.
+        emails = notice.get("emails", [])
+        if (
+            not isinstance(emails, list)
+            or any(not isinstance(email, str) or not MAILBOX_RE.fullmatch(email) or ".." in email for email in emails)
+            or len({email.lower() for email in emails}) != len(emails)
+        ):
+            raise ValidationError(f"Invalid maintained election notice addresses for {station_id}")
+        # Notices about another election stay in the data as history but are not public.
+        if notice["electionId"] == CURRENT_ELECTION_ID:
+            if bool(emails) != (notice["emailStatus"] == "email-extracted"):
+                raise ValidationError(
+                    f"Maintained election notice for {station_id} must list its visible submission addresses in "
+                    "`emails` exactly when emailStatus is email-extracted"
+                )
+            notices[station_id] = {**{field: notice[field] for field in fields}, "emails": emails}
     return notices
 
 
@@ -604,6 +627,8 @@ def public_election_notices(payload: Any, canonical_payload: Any) -> dict[str, d
     if not records:
         return {}
     election_id = require_string(payload, "electionId", "Notices")
+    if election_id != CURRENT_ELECTION_ID:
+        return {}
     election_year = election_year_for(election_id, "Notices electionId")
     if payload.get("electionYear") != election_year:
         fail("Notices electionYear does not match electionId")
@@ -643,9 +668,9 @@ def public_election_notices(payload: Any, canonical_payload: Any) -> dict[str, d
         if record.get("emailStatus") != status:
             fail(f"Notice {station_id} has inconsistent email status")
         public = {
-            "url": source["finalUrl"], "title": title,
+            "url": source["finalUrl"], "title": title, "electionId": election_id,
             "electionYear": election_year, "observedAt": observed_at,
-            "emailStatus": status,
+            "emailStatus": status, "emails": list(emails),
         }
         # Prefer the latest observation, then the non-/lat/ notice variant.
         prior = result.get(station_id)

@@ -15,91 +15,181 @@
     {
       "coveredStationId": "st-nonres-mc-paris-mfa-gov-rs",
       "coveringStationId": "st-fr-emb-main-paris-mfa-gov-rs",
-      "electionEmail": "izbori.pariz@mfa.rs",
+      "electionEmail": "predsednicki.izbori-pariz@mfa.rs",
       "approval": "operator-approved",
       "provenance": {
         "kind": "ministry-coverage"
+      },
+      "_previousElectionEmail": "izbori.pariz@mfa.rs",
+      "_approvalNote": "Covering-mission decision of 2026-11-29: this station is covered by st-fr-emb-main-paris-mfa-gov-rs (MFA coverage relationship: https://www.mfa.gov.rs/predstavnistva/predstavnistva-srbije-u-svetu/drzave-pokrivene-na-nerezidencijalnoj-osnovi); it uses the covering mission's recipient and presidential notice https://paris.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu. Maintainer approval in conversation.",
+      "_recipientSource": {
+        "coveringStationId": "st-fr-emb-main-paris-mfa-gov-rs",
+        "noticeUrl": "https://paris.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+        "noticeTitle": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+        "noticeObservedAt": "2026-11-29T01:40:07Z",
+        "coverageRelationshipSource": "https://www.mfa.gov.rs/predstavnistva/predstavnistva-srbije-u-svetu/drzave-pokrivene-na-nerezidencijalnoj-osnovi"
       }
     },
     {
       "coveredStationId": "st-nonres-km",
       "coveringStationId": "st-ke-emb-main",
-      "electionEmail": "srb.emb.kenya@mfa.rs",
+      "electionEmail": "srb.consular.kenya@mfa.rs",
       "approval": "operator-approved",
       "provenance": {
         "kind": "ministry-coverage"
+      },
+      "_previousElectionEmail": "srb.emb.kenya@mfa.rs",
+      "_approvalNote": "Covering-mission decision of 2026-11-29: this station is covered by st-ke-emb-main (MFA coverage relationship: https://www.mfa.gov.rs/predstavnistva/predstavnistva-srbije-u-svetu/drzave-pokrivene-na-nerezidencijalnoj-osnovi); it uses the covering mission's recipient and presidential notice https://nairobi.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu. Maintainer approval in conversation.",
+      "_recipientSource": {
+        "coveringStationId": "st-ke-emb-main",
+        "noticeUrl": "https://nairobi.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+        "noticeTitle": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+        "noticeObservedAt": "2026-11-29T01:43:16Z",
+        "coverageRelationshipSource": "https://www.mfa.gov.rs/predstavnistva/predstavnistva-srbije-u-svetu/drzave-pokrivene-na-nerezidencijalnoj-osnovi"
       }
     },
     {
       "coveredStationId": "st-nonres-dj",
       "coveringStationId": "st-ke-emb-main",
-      "electionEmail": "srb.emb.kenya@mfa.rs",
+      "electionEmail": "srb.consular.kenya@mfa.rs",
       "approval": "operator-approved",
       "provenance": {
         "kind": "ministry-coverage"
+      },
+      "_previousElectionEmail": "srb.emb.kenya@mfa.rs",
+      "_approvalNote": "Covering-mission decision of 2026-11-29: this station is covered by st-ke-emb-main (MFA coverage relationship: https://www.mfa.gov.rs/predstavnistva/predstavnistva-srbije-u-svetu/drzave-pokrivene-na-nerezidencijalnoj-osnovi); it uses the covering mission's recipient and presidential notice https://nairobi.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu. Maintainer approval in conversation.",
+      "_recipientSource": {
+        "coveringStationId": "st-ke-emb-main",
+        "noticeUrl": "https://nairobi.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+        "noticeTitle": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+        "noticeObservedAt": "2026-11-29T01:43:16Z",
+        "coverageRelationshipSource": "https://www.mfa.gov.rs/predstavnistva/predstavnistva-srbije-u-svetu/drzave-pokrivene-na-nerezidencijalnoj-osnovi"
       }
     },
     {
       "coveredStationId": "st-nonres-er",
       "coveringStationId": "st-ke-emb-main",
-      "electionEmail": "srb.emb.kenya@mfa.rs",
+      "electionEmail": "srb.consular.kenya@mfa.rs",
       "approval": "operator-approved",
       "provenance": {
         "kind": "ministry-coverage"
+      },
+      "_previousElectionEmail": "srb.emb.kenya@mfa.rs",
+      "_approvalNote": "Covering-mission decision of 2026-11-29: this station is covered by st-ke-emb-main (MFA coverage relationship: https://www.mfa.gov.rs/predstavnistva/predstavnistva-srbije-u-svetu/drzave-pokrivene-na-nerezidencijalnoj-osnovi); it uses the covering mission's recipient and presidential notice https://nairobi.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu. Maintainer approval in conversation.",
+      "_recipientSource": {
+        "coveringStationId": "st-ke-emb-main",
+        "noticeUrl": "https://nairobi.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+        "noticeTitle": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+        "noticeObservedAt": "2026-11-29T01:43:16Z",
+        "coverageRelationshipSource": "https://www.mfa.gov.rs/predstavnistva/predstavnistva-srbije-u-svetu/drzave-pokrivene-na-nerezidencijalnoj-osnovi"
       }
     },
     {
       "coveredStationId": "st-nonres-ss",
       "coveringStationId": "st-ke-emb-main",
-      "electionEmail": "srb.emb.kenya@mfa.rs",
+      "electionEmail": "srb.consular.kenya@mfa.rs",
       "approval": "operator-approved",
       "provenance": {
         "kind": "ministry-coverage"
+      },
+      "_previousElectionEmail": "srb.emb.kenya@mfa.rs",
+      "_approvalNote": "Covering-mission decision of 2026-11-29: this station is covered by st-ke-emb-main (MFA coverage relationship: https://www.mfa.gov.rs/predstavnistva/predstavnistva-srbije-u-svetu/drzave-pokrivene-na-nerezidencijalnoj-osnovi); it uses the covering mission's recipient and presidential notice https://nairobi.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu. Maintainer approval in conversation.",
+      "_recipientSource": {
+        "coveringStationId": "st-ke-emb-main",
+        "noticeUrl": "https://nairobi.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+        "noticeTitle": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+        "noticeObservedAt": "2026-11-29T01:43:16Z",
+        "coverageRelationshipSource": "https://www.mfa.gov.rs/predstavnistva/predstavnistva-srbije-u-svetu/drzave-pokrivene-na-nerezidencijalnoj-osnovi"
       }
     },
     {
       "coveredStationId": "st-nonres-bi",
       "coveringStationId": "st-ke-emb-main",
-      "electionEmail": "srb.emb.kenya@mfa.rs",
+      "electionEmail": "srb.consular.kenya@mfa.rs",
       "approval": "operator-approved",
       "provenance": {
         "kind": "ministry-coverage"
+      },
+      "_previousElectionEmail": "srb.emb.kenya@mfa.rs",
+      "_approvalNote": "Covering-mission decision of 2026-11-29: this station is covered by st-ke-emb-main (MFA coverage relationship: https://www.mfa.gov.rs/predstavnistva/predstavnistva-srbije-u-svetu/drzave-pokrivene-na-nerezidencijalnoj-osnovi); it uses the covering mission's recipient and presidential notice https://nairobi.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu. Maintainer approval in conversation.",
+      "_recipientSource": {
+        "coveringStationId": "st-ke-emb-main",
+        "noticeUrl": "https://nairobi.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+        "noticeTitle": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+        "noticeObservedAt": "2026-11-29T01:43:16Z",
+        "coverageRelationshipSource": "https://www.mfa.gov.rs/predstavnistva/predstavnistva-srbije-u-svetu/drzave-pokrivene-na-nerezidencijalnoj-osnovi"
       }
     },
     {
       "coveredStationId": "st-nonres-ug",
       "coveringStationId": "st-ke-emb-main",
-      "electionEmail": "srb.emb.kenya@mfa.rs",
+      "electionEmail": "srb.consular.kenya@mfa.rs",
       "approval": "operator-approved",
       "provenance": {
         "kind": "ministry-coverage"
+      },
+      "_previousElectionEmail": "srb.emb.kenya@mfa.rs",
+      "_approvalNote": "Covering-mission decision of 2026-11-29: this station is covered by st-ke-emb-main (MFA coverage relationship: https://www.mfa.gov.rs/predstavnistva/predstavnistva-srbije-u-svetu/drzave-pokrivene-na-nerezidencijalnoj-osnovi); it uses the covering mission's recipient and presidential notice https://nairobi.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu. Maintainer approval in conversation.",
+      "_recipientSource": {
+        "coveringStationId": "st-ke-emb-main",
+        "noticeUrl": "https://nairobi.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+        "noticeTitle": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+        "noticeObservedAt": "2026-11-29T01:43:16Z",
+        "coverageRelationshipSource": "https://www.mfa.gov.rs/predstavnistva/predstavnistva-srbije-u-svetu/drzave-pokrivene-na-nerezidencijalnoj-osnovi"
       }
     },
     {
       "coveredStationId": "st-nonres-so",
       "coveringStationId": "st-ke-emb-main",
-      "electionEmail": "srb.emb.kenya@mfa.rs",
+      "electionEmail": "srb.consular.kenya@mfa.rs",
       "approval": "operator-approved",
       "provenance": {
         "kind": "ministry-coverage"
+      },
+      "_previousElectionEmail": "srb.emb.kenya@mfa.rs",
+      "_approvalNote": "Covering-mission decision of 2026-11-29: this station is covered by st-ke-emb-main (MFA coverage relationship: https://www.mfa.gov.rs/predstavnistva/predstavnistva-srbije-u-svetu/drzave-pokrivene-na-nerezidencijalnoj-osnovi); it uses the covering mission's recipient and presidential notice https://nairobi.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu. Maintainer approval in conversation.",
+      "_recipientSource": {
+        "coveringStationId": "st-ke-emb-main",
+        "noticeUrl": "https://nairobi.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+        "noticeTitle": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+        "noticeObservedAt": "2026-11-29T01:43:16Z",
+        "coverageRelationshipSource": "https://www.mfa.gov.rs/predstavnistva/predstavnistva-srbije-u-svetu/drzave-pokrivene-na-nerezidencijalnoj-osnovi"
       }
     },
     {
       "coveredStationId": "st-nonres-sc",
       "coveringStationId": "st-ke-emb-main",
-      "electionEmail": "srb.emb.kenya@mfa.rs",
+      "electionEmail": "srb.consular.kenya@mfa.rs",
       "approval": "operator-approved",
       "provenance": {
         "kind": "ministry-coverage"
+      },
+      "_previousElectionEmail": "srb.emb.kenya@mfa.rs",
+      "_approvalNote": "Covering-mission decision of 2026-11-29: this station is covered by st-ke-emb-main (MFA coverage relationship: https://www.mfa.gov.rs/predstavnistva/predstavnistva-srbije-u-svetu/drzave-pokrivene-na-nerezidencijalnoj-osnovi); it uses the covering mission's recipient and presidential notice https://nairobi.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu. Maintainer approval in conversation.",
+      "_recipientSource": {
+        "coveringStationId": "st-ke-emb-main",
+        "noticeUrl": "https://nairobi.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+        "noticeTitle": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+        "noticeObservedAt": "2026-11-29T01:43:16Z",
+        "coverageRelationshipSource": "https://www.mfa.gov.rs/predstavnistva/predstavnistva-srbije-u-svetu/drzave-pokrivene-na-nerezidencijalnoj-osnovi"
       }
     },
     {
       "coveredStationId": "st-nonres-rw",
       "coveringStationId": "st-ke-emb-main",
-      "electionEmail": "srb.emb.kenya@mfa.rs",
+      "electionEmail": "srb.consular.kenya@mfa.rs",
       "approval": "operator-approved",
       "provenance": {
         "kind": "ministry-coverage"
+      },
+      "_previousElectionEmail": "srb.emb.kenya@mfa.rs",
+      "_approvalNote": "Covering-mission decision of 2026-11-29: this station is covered by st-ke-emb-main (MFA coverage relationship: https://www.mfa.gov.rs/predstavnistva/predstavnistva-srbije-u-svetu/drzave-pokrivene-na-nerezidencijalnoj-osnovi); it uses the covering mission's recipient and presidential notice https://nairobi.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu. Maintainer approval in conversation.",
+      "_recipientSource": {
+        "coveringStationId": "st-ke-emb-main",
+        "noticeUrl": "https://nairobi.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+        "noticeTitle": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+        "noticeObservedAt": "2026-11-29T01:43:16Z",
+        "coverageRelationshipSource": "https://www.mfa.gov.rs/predstavnistva/predstavnistva-srbije-u-svetu/drzave-pokrivene-na-nerezidencijalnoj-osnovi"
       }
     },
     {

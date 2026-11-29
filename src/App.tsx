@@ -124,7 +124,6 @@ const AppContent: React.FC = () => {
   const [votingDestination, setVotingDestination] = useState<VotingDestinationData>(() => ({
     countryCode: initialCountryCode,
     stationId: null,
-    foreignAddress: '',
     desiredLocation: getInitialDesiredLocationFromUrl(),
   }));
 
@@ -319,8 +318,7 @@ const AppContent: React.FC = () => {
       setVotingDestination({
         countryCode: '',
         stationId: null,
-        foreignAddress: '',
-        desiredLocation: '',
+            desiredLocation: '',
       });
     }
   };
@@ -342,7 +340,6 @@ const AppContent: React.FC = () => {
       parentName: personalInfo.parentName,
       jmbg: personalInfo.jmbg,
       serbianAddress: personalInfo.serbianAddress,
-      foreignAddress: votingDestination.foreignAddress,
       stationName: currentStation?.embassyCyr ?? '',
       desiredLocation: votingDestination.desiredLocation,
       signingDate: formatSerbianDate(),
@@ -358,7 +355,6 @@ const AppContent: React.FC = () => {
       personalInfo.serbianAddress,
       personalInfo.phone,
       personalInfo.email,
-      votingDestination.foreignAddress,
       votingDestination.desiredLocation,
       currentStation?.embassyCyr,
       signatureAndDoc.signaturePngDataUrl,

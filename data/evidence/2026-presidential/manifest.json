@@ -1,0 +1,2871 @@
+{
+  "generatedAt": "2026-11-29",
+  "snapshotNote": "snapshots are the bytes exactly as fetched; sha256 over those bytes",
+  "entries": [
+    {
+      "stationId": "st-az-emb-main",
+      "url": "https://baku.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ - ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+      "observedAt": "2026-11-29T01:41:05Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-27",
+      "submissionSentences": [
+        "Попуните образац Захтева за упис у бирачки списак податка да ће бирач гласати у иностранству, својеручно потпишите и заједно са копијом важећег пасоша или важеће личне карте Републике Србије доставите Амбасади (пожељно да лична карта буде очитана).",
+        "Уколико нисте уписани у Јединствени бирачки списак, истовремено попуните и потпишите образац Захтева за упис у бирачки списак и доставите га заједно са претходно попуњеним захтевом за гласање у иностранству и копијом идентификационог документа.",
+        "Пријава се доставља на следећи начин:",
+        "- електронским путем на имејл:",
+        "serbianembassy.consular.baku@gmail.com",
+        "захтев са копијом идентификационог документа се доставља",
+        "у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу",
+        "У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+        "По пријему решења, Амбасада ће иста доставити подносиоцима захтева."
+      ],
+      "visibleEmails": [
+        "serbianembassy.consular.baku@gmail.com"
+      ],
+      "mailtoTargets": [
+        "consular.canberra@mfa.rs"
+      ],
+      "snapshot": "snapshots/st-az-emb-main.html",
+      "snapshotSha256": "f9f420bed71f3fcfbf4d7da6d53a4c0fa1615c0667e57b1ab91f2a5faa9acbbf",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_baku_mfa_gov_rs_mediji_aktivnosti_predsednicki_izbori_prijavljivanje_za_glasanje_u_inostranstvu.html",
+      "finalEmails": [
+        "serbianembassy.consular.baku@gmail.com"
+      ],
+      "finalNote": "The notice's visible submission address is correct, but its mailto link points to consular.canberra@mfa.rs; the visible address is recorded and the broken target is not used.",
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129021249/https://baku.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-al-emb-main",
+      "url": "https://tirana.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+      "observedAt": "2026-11-29T01:44:45Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-27",
+      "submissionSentences": [
+        "Попуните образац Захтева за упис у бирачки списак податка да ће бирач гласати у иностранству, својеручно потпишите и заједно са копијом важећег пасоша или важеће личне карте Републике Србије доставите Амбасади (пожељно да лична карта буде очитана).",
+        "Уколико нисте уписани у Јединствени бирачки списак, истовремено попуните и потпишите образац Захтева за упис у бирачки списак и доставите га заједно са претходно попуњеним захтевом за гласање у иностранство и копијом идентификационог документа.",
+        "Пријава се доставља на следећи начин:",
+        "на имејл:",
+        "srb.emb.albania@mfa.rs",
+        "(захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу.",
+        "У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+        "По пријему решења, Амбасада ће иста доставити подносиоцима захтева."
+      ],
+      "visibleEmails": [
+        "srb.emb.albania@mfa.rs"
+      ],
+      "mailtoTargets": [
+        "srb.emb.albania@mfa.rs"
+      ],
+      "snapshot": "snapshots/st-al-emb-main.html",
+      "snapshotSha256": "d9787c7b90d4cd3e531adf8825ef2afe13c233a6f835575f7cf13e620612fae9",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_tirana_mfa_gov_rs_mediji_aktivnosti_predsednicki_izbori_prijavljivanje_za_glasanje_u_inostranstvu.html",
+      "finalEmails": [
+        "srb.emb.albania@mfa.rs"
+      ],
+      "finalNote": null,
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129021327/https://tirana.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-ao-emb-main",
+      "url": "https://luanda.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+      "observedAt": "2026-11-29T01:42:50Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-27",
+      "submissionSentences": [
+        "Попуните образац Захтева за упис у бирачки списак податка да ће бирач гласати у иностранству, својеручно потпишите и заједно са копијом важећег пасоша или важеће личне карте Републике Србије доставите Амбасади (пожељно да лична карта буде очитана).",
+        "Уколико нисте уписани у Јединствени бирачки списак, истовремено попуните и потпишите образац Захтева за упис у бирачки списак и доставите га заједно са претходно попуњеним захтевом за гласање у иностранство и копијом идентификационог документа.",
+        "Пријава се доставља на следећи начин:",
+        "- електронским путем на имејл:",
+        "srb.emb.angola@mfa.rs",
+        "(захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу.",
+        "У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+        "По пријему решења, Амбасада ће иста доставити подносиоцима захтева."
+      ],
+      "visibleEmails": [
+        "srb.emb.angola@mfa.rs"
+      ],
+      "mailtoTargets": [
+        "srb.emb.angola@mfa.rs"
+      ],
+      "snapshot": "snapshots/st-ao-emb-main.html",
+      "snapshotSha256": "3c53ee1216da7ae87655c7b690a3529c2bc9ddd16b4e647c76922e2deab7c5fe",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_luanda_mfa_gov_rs_mediji_aktivnosti_predsednicki_izbori_prijavljivanje_za_glasanje_u_inostranstvu.html",
+      "finalEmails": [
+        "srb.emb.angola@mfa.rs"
+      ],
+      "finalNote": null,
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129021416/https://luanda.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-ar-emb-main",
+      "url": "https://buenosaires.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "title": "Председнички избори: пријављивање за гласање у иностранству",
+      "observedAt": "2026-11-29T01:41:35Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-26",
+      "submissionSentences": [
+        "Попуните образац Захтева за упис у бирачки списак податка да ће бирач гласати у иностранству, својеручно потпишите и заједно са копијом важећег пасоша или важеће личне карте Републике Србије доставите Амбасади (пожељно да лична карта буде очитана).",
+        "Уколико нисте уписани у Јединствени бирачки списак, истовремено попуните и потпишите образац Захтева за упис у бирачки списак и доставите га заједно са претходно попуњеним захтевом за гласање у иностранство и копијом идентификационог документа.",
+        "Пријава се доставља на следећи начин:",
+        "- електронским путем на имејл:",
+        "(захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу.",
+        "У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+        "По пријему решења, Амбасада ће иста доставити подносиоцима захтева."
+      ],
+      "visibleEmails": [],
+      "mailtoTargets": [
+        "consulado.argentina@mfa.rs"
+      ],
+      "snapshot": "snapshots/st-ar-emb-main.html",
+      "snapshotSha256": "b7ce2eebeac5fc077ab5cc2dfd57ae58bb68413c3ddf6b782018c0039fc0e923",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_buenosaires_mfa_gov_rs_mediji_aktivnosti_predsednicki_izbori_prijavljivanje_za_glasanje_u_inostranstvu.html",
+      "finalEmails": [
+        "consulado.argentina@mfa.rs"
+      ],
+      "finalNote": "The notice's visible text has a stray space (\"consulado.argentina @mfa.rs\"); the address is recorded normalized, and its mailto link points to consulado.argentina@mfa.rs.",
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129021509/https://buenosaires.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-au-emb-main",
+      "url": "https://canberra.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+      "observedAt": "2026-11-29T01:41:47Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-27",
+      "submissionSentences": [
+        "Попуните образац Захтева за упис у бирачки списак податка да ће бирач гласати у иностранству, својеручно потпишите и заједно са копијом важећег пасоша или важеће личне карте Републике Србије доставите Амбасади или Генералном конзулату (пожељно да лична карта буде очитана).",
+        "Уколико нисте уписани у Јединствени бирачки списак, истовремено попуните и потпишите образац Захтева за упис у бирачки списак и доставите га заједно са претходно попуњеним захтевом за гласање у иностранству и копијом идентификационог документа.",
+        "Пријава се доставља на следећи начин:",
+        "- електронским путем на имејл:",
+        "consular.canberra@mfa.rs",
+        "srb.cons.sydney@mfa.rs",
+        "захтев са копијом идентификационог документа се доставља",
+        "у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу",
+        "У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+        "По пријему решења, Амбасада или Генерални конзулат ће иста доставити подносиоцима захтева."
+      ],
+      "visibleEmails": [
+        "consular.canberra@mfa.rs",
+        "srb.cons.sydney@mfa.rs"
+      ],
+      "mailtoTargets": [
+        "consular.canberra@mfa.rs",
+        "srb.cons.sydney@mfa.rs"
+      ],
+      "snapshot": "snapshots/st-au-emb-main.html",
+      "snapshotSha256": "e86032adce287101b38e0cb4f4a5e52e361f3c122de443bf93f83cd12e23fae2",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_canberra_mfa_gov_rs_mediji_najave_i_obavestenja_predsednicki_izbori_prijavljivanje_za_glasanje_u_inostranstvu.html",
+      "finalEmails": [
+        "consular.canberra@mfa.rs",
+        "srb.cons.sydney@mfa.rs"
+      ],
+      "finalNote": null,
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129021618/https://canberra.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-au-cons-sidnej",
+      "url": "https://sydney.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+      "observedAt": "2026-11-29T01:40:13Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-27",
+      "submissionSentences": [
+        "Попуните образац Захтева за упис у бирачки списак податка да ће бирач гласати у иностранству, својеручно потпишите и заједно са копијом важећег пасоша или важеће личне карте Републике Србије доставите Генералном конзулату Републике Србије у Сиднеју.",
+        "Уколико нисте уписани у Јединствени бирачки списак, истовремено попуните и потпишите образац Захтева за упис у бирачки списак и доставите га заједно са претходно попуњеним захтевом за гласање у иностранству и копијом идентификационог документа.",
+        "Пријава се доставља на следећи начин:",
+        "електронским путем на имејл:",
+        "srb.cons.sydney@mfa.rs",
+        "захтев са копијом идентификационог документа се доставља",
+        "у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу",
+        "У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+        "По пријему решења,Генерални конзулат Републике Србије у Сиднеју ће иста доставити подносиоцима захтева."
+      ],
+      "visibleEmails": [
+        "srb.cons.sydney@mfa.rs"
+      ],
+      "mailtoTargets": [
+        "srb.cons.sydney@mfa.rs"
+      ],
+      "snapshot": "snapshots/st-au-cons-sidnej.html",
+      "snapshotSha256": "b2d97d3a33abf6701cea3f70c20de3aab33c9afd8083fede6db7eac786bb8207",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_sydney_mfa_gov_rs_mediji_aktivnosti_predsednicki_izbori_prijavljivanje_za_glasanje_u_inostranstvu.html",
+      "finalEmails": [
+        "srb.cons.sydney@mfa.rs"
+      ],
+      "finalNote": null,
+      "snapshotStored": true,
+      "waybackStatus": "HTTP none, no Location/Content-Location",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-be-emb-main",
+      "url": "https://brussels.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "title": "Председнички избори - Пријављивање за гласање у иностранству",
+      "observedAt": "2026-11-29T01:41:34Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-27",
+      "submissionSentences": [
+        "Попуните образац Захтева за упис у бирачки списак податка да ће бирач гласати у иностранству, својеручно потпишите и заједно са копијом важећег пасоша или важеће личне карте Републике Србије доставите Амбасади (пожељно да лична карта буде очитана).",
+        "Уколико нисте уписани у Јединствени бирачки списак, истовремено попуните и потпишите образац Захтева за упис у бирачки списак и доставите га заједно са претходно попуњеним захтевом за гласање у иностранство и копијом идентификационог документа.",
+        "Пријава се доставља на следећи начин:",
+        "- електронским путем на e-mail адресу:",
+        "izbori.brisel@mfa.rs",
+        "(захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу.",
+        "У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+        "По пријему решења, Амбасада ће иста доставити подносиоцима захтева."
+      ],
+      "visibleEmails": [
+        "izbori.brisel@mfa.rs"
+      ],
+      "mailtoTargets": [
+        "izbori.brisel@mfa.rs"
+      ],
+      "snapshot": "snapshots/st-be-emb-main.html",
+      "snapshotSha256": "3ba29166391c2febd11f591019731f5fd05fff952aa63444ab778dd77640aaad",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_brussels_mfa_gov_rs_mediji_najave_i_obavestenja_predsednicki_izbori_prijavljivanje_za_glasanje_u_inostranstvu.html",
+      "finalEmails": [
+        "izbori.brisel@mfa.rs"
+      ],
+      "finalNote": null,
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129021807/https://brussels.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-by-emb-main",
+      "url": "https://minsk.mfa.gov.rs/lat/mediji/aktivnosti/izbori-za-predsednika-republike-srbije-27-decembar-2026-godine",
+      "title": "IZBORI ZA PREDSEDNIKA REPUBLIKE SRBIJE 27. DECEMBAR 2026. GODINE",
+      "observedAt": "2026-11-29T01:43:10Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-27",
+      "submissionSentences": [
+        "Popunite obrazac Zahteva za upis u birački spisak podatka da će birač glasati u inostranstvu, svojeručno potpišite i zajedno sa kopijom važećeg pasoša ili važeće lične karte Republike Srbije dostavite Ambasadi (poželjno je da lična karta bude očitana).",
+        "Ukoliko niste upisani u Jedinstveni birački spisak, istovremeno popunite i potpišite obrazac Zahteva za upis u birački spisak i dostavite ga zajedno sa prethodno popunjenim zahtevom za glasanje u inostranstvo i kopijom identifikacionog dokumenta.",
+        "Prijava se dostavlja na sledeći način:",
+        "Popunjen i potpisan obrazac Zahteva, sa kopijom važećeg ličnog dokumenta (pasoša ili lične karte Republike Srbije) Ambasadi Republike Srbije u Minsku može se dostaviti na jedan od sledećih načina:",
+        "embassy.minsk@mfa.rs",
+        "(zahtev sa kopijom identifikacionog dokumenta se dostavlja u jednom fajlu u PDF formatu; sa jedne imejl adrese se može podneti više prijava za različite lica, ali svaka prijava mora biti poslata zasebno, u posebnom imejlu.",
+        "U naslovu imejl poruke obavezno navesti ime i prezime lica na koje se prijava odnosi)",
+        "Po prijemu rešenja, Ambasada će ista dostaviti podnosiocima zahteva."
+      ],
+      "visibleEmails": [
+        "embassy.minsk@mfa.rs"
+      ],
+      "mailtoTargets": [
+        "embassy.minsk@mfa.rs"
+      ],
+      "snapshot": "snapshots/st-by-emb-main.html",
+      "snapshotSha256": "b2beabf11a18fa0f4a94448dd906feb6fb554e510fc9433507fec95c47286c7b",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_minsk_mfa_gov_rs_lat_mediji_aktivnosti_izbori_za_predsednika_republike_srbije_27_decembar_2026_godine.html",
+      "finalEmails": [
+        "embassy.minsk@mfa.rs"
+      ],
+      "finalNote": null,
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129021841/https://minsk.mfa.gov.rs/lat/mediji/aktivnosti/izbori-za-predsednika-republike-srbije-27-decembar-2026-godine",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-ba-emb-main",
+      "url": "https://sarajevo.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu-0",
+      "title": "Председнички избори: пријављивање за гласање у иностранству",
+      "observedAt": "2026-11-29T01:43:57Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-26",
+      "submissionSentences": [
+        "Попуњен и својеручно потписан захтев, заједно са копијом важећег пасоша или личне карте Републике Србије са јасно видним ЈМБГ (јединственим матичним бројем грађанина), односно очитаном личном картом са чипом, потребно је доставити најближем дипломатско-конзуларном представништву Републике Србије на следећи начин:",
+        "• Електронским путем, на e-mail адресе:",
+        "sarajevo2026@mfa.rs",
+        "banjaluka2026@mfa.rs",
+        "gk.mostar@mfa.rs",
+        "kktrebinje2026@mfa.rs",
+        "kk.rs-drvar@teol.net",
+        "Уколико се одлучите да пријаву за гласање у иностранству поднесете електронским путем, молимо да комплетну документацију доставите у облику једног скенираног документа, у PDF формату, као прилог електронске поруке (attachment), ради лакше и квалитетније обраде документације."
+      ],
+      "visibleEmails": [
+        "banjaluka2026@mfa.rs",
+        "gk.mostar@mfa.rs",
+        "kk.rs-drvar@teol.net",
+        "kktrebinje2026@mfa.rs",
+        "sarajevo2026@mfa.rs"
+      ],
+      "mailtoTargets": [
+        "banjaluka2026@mfa.rs",
+        "gk.mostar@mfa.rs",
+        "kk.rs-drvar@teol.net",
+        "kktrebinje2026@mfa.rs",
+        "sarajevo2026@mfa.rs"
+      ],
+      "snapshot": "snapshots/st-ba-emb-main.html",
+      "snapshotSha256": "27cc12a9d3657308c4223160daafdb7f346b446287b60454a5ac85547eb0b18b",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_sarajevo_mfa_gov_rs_mediji_najave_i_obavestenja_predsednicki_izbori_prijavljivanje_za_glasanje_u_inostranstvu_0.html",
+      "finalEmails": [
+        "banjaluka2026@mfa.rs",
+        "gk.mostar@mfa.rs",
+        "kk.rs-drvar@teol.net",
+        "kktrebinje2026@mfa.rs",
+        "sarajevo2026@mfa.rs"
+      ],
+      "finalNote": "Shared Bosnia and Herzegovina notice listing five submission addresses (Sarajevo, Banja Luka, Mostar, Drvar, Trebinje) without mapping them to offices; recorded as published. This link does not change the recipient.",
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129021907/https://sarajevo.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu-0",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-ba-cons-drvar",
+      "url": "https://mostar.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "title": "Председнички избори - Пријављивање за гласање у иностранству",
+      "observedAt": "2026-11-29T01:43:10Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-26",
+      "submissionSentences": [
+        "Попуњен и својеручно потписан захтев, заједно са копијом важећег пасоша или личне карте Републике Србије са јасно видним ЈМБГ (јединственим матичним бројем грађанина), односно очитаном личном картом са чипом, потребно је доставити најближем дипломатско-конзуларном представништву Републике Србије на следећи начин:",
+        "• Електронским путем, на e-mail адресе:",
+        "sarajevo2026@mfa.rs",
+        "banjaluka2026@mfa.rs",
+        "gk.mostar@mfa.rs",
+        "kktrebinje2026@mfa.rs",
+        "kk.rs-drvar@teol.net",
+        "Уколико се одлучите да пријаву за гласање у иностранству поднесете електронским путем, молимо да комплетну документацију доставите у облику једног скенираног документа, у PDF формату, као прилог електронске поруке (attachment), ради лакше и квалитетније обраде документације."
+      ],
+      "visibleEmails": [
+        "banjaluka2026@mfa.rs",
+        "gk.mostar@mfa.rs",
+        "kk.rs-drvar@teol.net",
+        "kktrebinje2026@mfa.rs",
+        "sarajevo2026@mfa.rs"
+      ],
+      "mailtoTargets": [
+        "banjaluka2026@mfa.rs",
+        "gk.mostar@mfa.rs",
+        "kk.rs-drvar@teol.net",
+        "kktrebinje2026@mfa.rs",
+        "sarajevo2026@mfa.rs"
+      ],
+      "snapshot": "snapshots/st-ba-cons-drvar.html",
+      "snapshotSha256": "220e829c413965b6829231244deba99aeccbbd804749f36eea49e0a98669370b",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_mostar_mfa_gov_rs_mediji_najave_i_obavestenja_predsednicki_izbori_prijavljivanje_za_glasanje_u_inostranstvu.html",
+      "finalEmails": [
+        "banjaluka2026@mfa.rs",
+        "gk.mostar@mfa.rs",
+        "kk.rs-drvar@teol.net",
+        "kktrebinje2026@mfa.rs",
+        "sarajevo2026@mfa.rs"
+      ],
+      "finalNote": "Shared Bosnia and Herzegovina notice listing five submission addresses (Sarajevo, Banja Luka, Mostar, Drvar, Trebinje) without mapping them to offices; recorded as published. This link does not change the recipient.",
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129021938/https://mostar.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "reviewedOperativeSentence": "sarajevo2026@mfa.rs",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-ba-cons-mostar",
+      "url": "https://mostar.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "title": "Председнички избори - Пријављивање за гласање у иностранству",
+      "observedAt": "2026-11-29T01:43:10Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-26",
+      "submissionSentences": [
+        "Попуњен и својеручно потписан захтев, заједно са копијом важећег пасоша или личне карте Републике Србије са јасно видним ЈМБГ (јединственим матичним бројем грађанина), односно очитаном личном картом са чипом, потребно је доставити најближем дипломатско-конзуларном представништву Републике Србије на следећи начин:",
+        "• Електронским путем, на e-mail адресе:",
+        "sarajevo2026@mfa.rs",
+        "banjaluka2026@mfa.rs",
+        "gk.mostar@mfa.rs",
+        "kktrebinje2026@mfa.rs",
+        "kk.rs-drvar@teol.net",
+        "Уколико се одлучите да пријаву за гласање у иностранству поднесете електронским путем, молимо да комплетну документацију доставите у облику једног скенираног документа, у PDF формату, као прилог електронске поруке (attachment), ради лакше и квалитетније обраде документације."
+      ],
+      "visibleEmails": [
+        "banjaluka2026@mfa.rs",
+        "gk.mostar@mfa.rs",
+        "kk.rs-drvar@teol.net",
+        "kktrebinje2026@mfa.rs",
+        "sarajevo2026@mfa.rs"
+      ],
+      "mailtoTargets": [
+        "banjaluka2026@mfa.rs",
+        "gk.mostar@mfa.rs",
+        "kk.rs-drvar@teol.net",
+        "kktrebinje2026@mfa.rs",
+        "sarajevo2026@mfa.rs"
+      ],
+      "snapshot": "snapshots/st-ba-cons-drvar.html",
+      "snapshotSha256": "220e829c413965b6829231244deba99aeccbbd804749f36eea49e0a98669370b",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_mostar_mfa_gov_rs_mediji_najave_i_obavestenja_predsednicki_izbori_prijavljivanje_za_glasanje_u_inostranstvu.html",
+      "finalEmails": [
+        "banjaluka2026@mfa.rs",
+        "gk.mostar@mfa.rs",
+        "kk.rs-drvar@teol.net",
+        "kktrebinje2026@mfa.rs",
+        "sarajevo2026@mfa.rs"
+      ],
+      "finalNote": "Shared Bosnia and Herzegovina notice listing five submission addresses (Sarajevo, Banja Luka, Mostar, Drvar, Trebinje) without mapping them to offices; recorded as published. This link does not change the recipient.",
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129021938/https://mostar.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "reviewedOperativeSentence": "sarajevo2026@mfa.rs",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-br-emb-main",
+      "url": "https://brasilia.mfa.gov.rs/mediji/aktivnosti/izbori-za-predsednika-republike-27-decembar-2026",
+      "title": "Избори за председника Републике – 27. децембар 2026.",
+      "observedAt": "2026-11-29T01:41:30Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-26",
+      "submissionSentences": [
+        ", својеручно га потпишите и заједно са копијом важећег пасоша или важеће личне карте Републике Србије доставите га Амбасади (пожељно да лична карта буде очитана).",
+        "и доставите га заједно са претходно попуњеним захтевом за гласање у иностранство и копијом идентификационог документа.",
+        "Пријава се доставља на следећи начин:",
+        "- електронским путем на имејл:",
+        "embaixadaservia@terra.com.br",
+        "(захтев са копијом идентификационог документа се доставља",
+        "; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу.",
+        "У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+        "По пријему решења, Амбасада ће их доставити подносиоцима захтева."
+      ],
+      "visibleEmails": [
+        "embaixadaservia@terra.com.br"
+      ],
+      "mailtoTargets": [
+        "embaixadaservia@terra.com.br"
+      ],
+      "snapshot": "snapshots/st-br-emb-main.html",
+      "snapshotSha256": "5326fc89e8712c9bb3bb6633a40f858da6f1f80567bdf04407f113719c34dcf4",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_brasilia_mfa_gov_rs_mediji_aktivnosti_izbori_za_predsednika_republike_27_decembar_2026.html",
+      "finalEmails": [
+        "embaixadaservia@terra.com.br"
+      ],
+      "finalNote": null,
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129022007/https://brasilia.mfa.gov.rs/mediji/aktivnosti/izbori-za-predsednika-republike-27-decembar-2026",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-bg-emb-main",
+      "url": "https://sofia.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-27-decembra-2026-godine",
+      "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ 27. ДЕЦЕМБРА 2026. ГОДИНЕ",
+      "observedAt": "2026-11-29T01:44:17Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-27",
+      "submissionSentences": [
+        "Попуњен и својеручно потписан захтев, заједно са копијом важећег пасоша или личне карте Републике Србије са јасно видљивим ЈМБГ (јединственим матичним бројем грађанина), односно очитаном личном картом са чипом, потребно је доставити Амбасади Републике Србије у Софији на следећи начин:",
+        "• Електронским путем, на e-mail:",
+        "izbori.sofija@mfa.rs",
+        "Уколико се одлучите да пријаву за гласање у иностранству поднесете електронским путем, молимо да комплетну документацију доставите у облику једног скенираног документа, у PDF формату, као прилог електронске поруке (attachment), ради лакше и квалитетније обраде документације."
+      ],
+      "visibleEmails": [
+        "izbori.sofija@mfa.rs"
+      ],
+      "mailtoTargets": [
+        "izbori.washington@mfa.rs"
+      ],
+      "snapshot": "snapshots/st-bg-emb-main.html",
+      "snapshotSha256": "21f39856e3698cb81e1fbbb64cc7c3f12c0ec0f97c6b69abea1294ac25f0c303",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_sofia_mfa_gov_rs_mediji_aktivnosti_predsednicki_izbori_27_decembra_2026_godine.html",
+      "finalEmails": [
+        "izbori.sofija@mfa.rs"
+      ],
+      "finalNote": "The notice's visible submission address is correct, but its mailto link points to izbori.washington@mfa.rs; the visible address is recorded and the broken target is not used.",
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129022052/https://sofia.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-27-decembra-2026-godine",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-gr-emb-main",
+      "url": "https://athens.mfa.gov.rs/mediji/najave-i-obavestenja/izbori-za-predsednika-republike-srbije-prijava-za-glasanje",
+      "title": "ИЗБОРИ ЗА ПРЕДСЕДНИКА РЕПУБЛИКЕ СРБИЈЕ - Пријава за гласање",
+      "observedAt": "2026-11-29T01:41:04Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-27",
+      "submissionSentences": [
+        "Попуњен и својеручно потписан захтев, заједно са копијом важећег пасоша или личне карте Републике Србије, односно очитаном личном картом са чипом, потребно је доставити Амбасади Републике Србије у Атини на следећи начин:",
+        "• Електронски путем, на e-mail:",
+        "atina.predsednicki-izbori@mfa.rs",
+        "те га заједно са копијом важећег идентификационог документа доставити на горе наведени мејл.",
+        "Уколико се одлучите да пријаву за гласање у иностранству поднесете електронским путем, потребно је да комплетну документацију доставите као",
+        "са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу",
+        "У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);"
+      ],
+      "visibleEmails": [
+        "atina.predsednicki-izbori@mfa.rs"
+      ],
+      "mailtoTargets": [
+        "atina.predsednicki-izbori@mfa.rs"
+      ],
+      "snapshot": "snapshots/st-gr-emb-main.html",
+      "snapshotSha256": "b21872607fef4e1972180ec036548b989c76cfa28f9ea054dda3a7bccae77a40",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_athens_mfa_gov_rs_mediji_najave_i_obavestenja_izbori_za_predsednika_republike_srbije_prijava_za_glasanje.html",
+      "finalEmails": [
+        "atina.predsednicki-izbori@mfa.rs"
+      ],
+      "finalNote": null,
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129022125/https://athens.mfa.gov.rs/mediji/najave-i-obavestenja/izbori-za-predsednika-republike-srbije-prijava-za-glasanje",
+      "reviewedOperativeSentence": "• Електронски путем, на e-mail: atina.predsednicki-izbori@mfa.rs",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-gr-cons-solun",
+      "url": "https://thessaloniki.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+      "observedAt": "2026-11-29T01:40:23Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-27",
+      "submissionSentences": [
+        "Попуните образац Захтева за упис у бирачки списак податка да ће бирач гласати у иностранству, својеручно потпишите и заједно са копијом важећег пасоша или важеће личне карте Републике Србије доставите Генералном конзулату (пожељно да лична карта буде очитана).",
+        "Уколико нисте уписани у Јединствени бирачки списак, истовремено попуните и потпишите образац Захтева за упис у бирачки списак и доставите га заједно са претходно попуњеним захтевом за гласање у иностранству и копијом идентификационог документа.",
+        "Пријава се доставља на следећи начин:",
+        "- електронским путем на имејл:",
+        "srbcons@otenet.gr",
+        "захтев са копијом идентификационог документа се доставља",
+        "у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу",
+        "У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+        "По пријему решења, Амбасада или Генерални конзулат ће иста доставити подносиоцима захтева."
+      ],
+      "visibleEmails": [
+        "srbcons@otenet.gr"
+      ],
+      "mailtoTargets": [
+        "srbcons@otenet.gr"
+      ],
+      "snapshot": "snapshots/st-gr-cons-solun.html",
+      "snapshotSha256": "d086f7b656b1eb8a8a54ea6e937d7d0668934cee6cc5657c1a1a136fc56a26a2",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_thessaloniki_mfa_gov_rs_mediji_aktivnosti_predsednicki_izbori_prijavljivanje_za_glasanje_u_inostranstvu.html",
+      "finalEmails": [
+        "srbcons@otenet.gr"
+      ],
+      "finalNote": null,
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129022153/https://thessaloniki.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-dk-emb-main",
+      "url": "https://copenhagen.mfa.gov.rs/mediji/aktivnosti/raspisani-izbori-za-predsednika-republike-srbije",
+      "title": "Расписани избори за председника Републике Србије",
+      "observedAt": "2026-11-29T01:41:53Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-27",
+      "submissionSentences": [
+        "Попуните образац Захтева за упис у бирачки списак податка да ће бирач гласати у иностранству, својеручно потпишите и заједно са копијом важећег пасоша или важеће личне карте Републике Србије доставите Амбасади (пожељно да лична карта буде очитана).",
+        "Уколико нисте уписани у Јединствени бирачки списак, истовремено попуните и потпишите образац Захтева за упис у бирачки списак и доставите га заједно са претходно попуњеним захтевом за гласање у иностранству и копијом идентификационог документа.",
+        "Пријава се доставља на следећи начин:",
+        "електронским путем на имејл:",
+        "srb.emb.denmark@mfa.rs",
+        "(захтев са копијом идентификационог документа се доставља у",
+        "; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу.",
+        "У наслову имејл поруке",
+        "По пријему решења, Амбасада ће иста доставити подносиоцима захтева."
+      ],
+      "visibleEmails": [
+        "srb.emb.denmark@mfa.rs"
+      ],
+      "mailtoTargets": [
+        "srb.emb.denmark@mfa.rs"
+      ],
+      "snapshot": "snapshots/st-dk-emb-main.html",
+      "snapshotSha256": "e25339f2c47d205e0bb09dacab9510c61ef1a411f6c721f6d059f629139f464a",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_copenhagen_mfa_gov_rs_mediji_aktivnosti_raspisani_izbori_za_predsednika_republike_srbije.html",
+      "finalEmails": [
+        "srb.emb.denmark@mfa.rs"
+      ],
+      "finalNote": null,
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129022228/https://copenhagen.mfa.gov.rs/mediji/aktivnosti/raspisani-izbori-za-predsednika-republike-srbije",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-eg-emb-main",
+      "url": "https://cairo.mfa.gov.rs/mediji/aktivnosti/poseta-delegacije-ministarstva-poljoprivrede-sumarstva-i-vodoprivrede-r-srbije-ar-egipat",
+      "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ 2026 – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+      "observedAt": "2026-11-29T01:41:41Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-27",
+      "submissionSentences": [
+        "Попуните образац Захтева за упис у бирачки списак податка да ће бирач гласати у иностранству, својеручно потпишите и заједно са копијом важећег пасоша или важеће личне карте Републике Србије доставите Амбасади (пожељно да лична карта буде очитана).",
+        "Уколико нисте уписани у Јединствени бирачки списак, истовремено попуните и потпишите образац Захтева за упис у бирачки списак и доставите га заједно са претходно попуњеним захтевом за гласање у иностранство и копијом идентификационог документа.",
+        "Пријава се доставља на следећи начин:",
+        "- електронским путем на имејл:",
+        "serbia.cairo@mfa.rs",
+        "(захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу.",
+        "У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+        "По пријему решења, Амбасада ће иста доставити подносиоцима захтева."
+      ],
+      "visibleEmails": [
+        "serbia.cairo@mfa.rs"
+      ],
+      "mailtoTargets": [
+        "serbia.cairo@mfa.rs"
+      ],
+      "snapshot": "snapshots/st-eg-emb-main.html",
+      "snapshotSha256": "ef7462b879e32320b438f764c0b25349d59463f194b85c6740a921776600fd0e",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_cairo_mfa_gov_rs_mediji_aktivnosti_poseta_delegacije_ministarstva_poljoprivrede_sumarstva_i_vodoprivrede_r_srbije_ar_egipat.html",
+      "finalEmails": [
+        "serbia.cairo@mfa.rs"
+      ],
+      "finalNote": null,
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129022304/https://cairo.mfa.gov.rs/mediji/aktivnosti/poseta-delegacije-ministarstva-poljoprivrede-sumarstva-i-vodoprivrede-r-srbije-ar-egipat",
+      "reviewedOperativeSentence": "- електронским путем на имејл: serbia.cairo@mfa.rs (захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу. У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-il-emb-main",
+      "url": "https://telaviv.mfa.gov.rs/mediji/aktivnosti/prijavljivanje-drzavljana-srbije-sa-boravistem-u-izraelu-za-glasanje-na-predsednickim-izborima",
+      "title": "ПРИЈАВЉИВАЊЕ ДРЖАВЉАНА СРБИЈЕ СА БОРАВИШТЕМ У ИЗРАЕЛУ ЗА ГЛАСАЊЕ НА ПРЕДСЕДНИЧКИМ ИЗБОРИМА",
+      "observedAt": "2026-11-29T01:44:30Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-27",
+      "submissionSentences": [
+        "Попуните образац захтева за упис у бирачки списак податка да ће бирач гласати у иностранству, својеручно потпишите и заједно са копијом важећег пасоша или важеће личне карте Републике Србије доставите Амбасади (пожељно да лична карта буде очитана).",
+        "Уколико нисте уписани у Јединствени бирачки списак (ЈБС), истовремено попуните и потпишите Захтев за упис у бирачки списак и доставите га заједно са претходно попуњеним Захтевом за гласање у иностранству и копијом идентификационог документа.",
+        "Пријава се доставља на следећи начин:",
+        "Електронским путем на имејл Амбасаде:",
+        "srb.emb.israel@mfa.rs",
+        "(захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, као посебна имејл порука.",
+        "У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+        "По пријему решења, Амбасада ће иста доставити подносиоцима захтева."
+      ],
+      "visibleEmails": [
+        "srb.emb.israel@mfa.rs"
+      ],
+      "mailtoTargets": [
+        "srb.emb.israel@mfa.rs"
+      ],
+      "snapshot": "snapshots/st-il-emb-main.html",
+      "snapshotSha256": "93712dc18bd97ef6b6d80b5247ad6b2d72a1aa854d1eb5dcaf301971e771d59e",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_telaviv_mfa_gov_rs_mediji_aktivnosti_prijavljivanje_drzavljana_srbije_sa_boravistem_u_izraelu_za_glasanje_na_predsednickim_izborima.html",
+      "finalEmails": [
+        "srb.emb.israel@mfa.rs"
+      ],
+      "finalNote": null,
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129022424/https://telaviv.mfa.gov.rs/mediji/aktivnosti/prijavljivanje-drzavljana-srbije-sa-boravistem-u-izraelu-za-glasanje-na-predsednickim-izborima",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-id-emb-main",
+      "url": "https://jakarta.mfa.gov.rs/mediji/aktivnosti/prijava-za-glasanje-u-inostranstvu-za-predsednicke-izbore-27-decembra-2026",
+      "title": "ПРИЈАВА ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ ЗА ПРЕДСЕДНИЧКЕ ИЗБОРЕ 27. ДЕЦЕМБРА 2026.",
+      "observedAt": "2026-11-29T01:42:32Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-27",
+      "submissionSentences": [
+        "године, могу поднети на мејл-адресе Амбасаде:",
+        "consular.jakarta@mfa.rs",
+        "srb.emb.indonesia@mfa.rs",
+        "embjakarta@serbian-embassy.org"
+      ],
+      "visibleEmails": [
+        "consular.jakarta@mfa.rs",
+        "embjakarta@serbian-embassy.org",
+        "srb.emb.indonesia@mfa.rs"
+      ],
+      "mailtoTargets": [
+        "consular.jakarta@mfa.rs",
+        "embjakarta@serbian-embassy.org",
+        "srb.emb.indonesia@mfa.rs"
+      ],
+      "snapshot": "snapshots/st-id-emb-main.html",
+      "snapshotSha256": "057c58e1d750d6086da94d1aa04f103270a2755fe5fe44cfaa4f1f2b5cb72fa7",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_jakarta_mfa_gov_rs_mediji_aktivnosti_prijava_za_glasanje_u_inostranstvu_za_predsednicke_izbore_27_decembra_2026.html",
+      "finalEmails": [
+        "consular.jakarta@mfa.rs",
+        "embjakarta@serbian-embassy.org",
+        "srb.emb.indonesia@mfa.rs"
+      ],
+      "finalNote": null,
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129022516/https://jakarta.mfa.gov.rs/mediji/aktivnosti/prijava-za-glasanje-u-inostranstvu-za-predsednicke-izbore-27-decembra-2026",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-ir-emb-main",
+      "url": "https://tehran.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+      "observedAt": "2026-11-29T01:44:29Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-26",
+      "submissionSentences": [
+        "Попуните образац Захтева за упис у бирачки списак податка да ће бирач гласати у иностранству, својеручно потпишите и заједно са копијом важећег пасоша или важеће личне карте Републике Србије доставите Амбасади (пожељно да лична карта буде очитана).",
+        "Уколико нисте уписани у Јединствени бирачки списак, истовремено попуните и потпишите образац Захтева за упис у бирачки списак и доставите га заједно са претходно попуњеним захтевом за гласање у иностранство и копијом идентификационог документа.",
+        "Пријава се доставља на следећи начин:",
+        "eлектронским путем на имејл:",
+        "embassy@serbiatehran.com",
+        "(захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу.",
+        "У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+        "По пријему решења, Амбасада ће иста доставити подносиоцима захтева."
+      ],
+      "visibleEmails": [
+        "embassy@serbiatehran.com"
+      ],
+      "mailtoTargets": [
+        "embassy@serbiatehran.com"
+      ],
+      "snapshot": "snapshots/st-ir-emb-main.html",
+      "snapshotSha256": "42a170d58b67e607ae573eabcf364e5c0dc40ab5a47c4a411dccea26a0579a3c",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_tehran_mfa_gov_rs_mediji_aktivnosti_predsednicki_izbori_prijavljivanje_za_glasanje_u_inostranstvu.html",
+      "finalEmails": [
+        "embassy@serbiatehran.com"
+      ],
+      "finalNote": null,
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129022547/https://tehran.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "reviewedOperativeSentence": "eлектронским путем на имејл: embassy@serbiatehran.com",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-it-emb-main",
+      "url": "https://roma.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+      "observedAt": "2026-11-29T01:43:56Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-26",
+      "submissionSentences": [
+        "Попуните образац Захтева за упис у бирачки списак податка да ће бирач гласати у иностранству, својеручно потпишите и заједно са копијом важећег пасоша или важеће личне карте Републике Србије доставите Амбасади (пожељно да лична карта буде очитана).",
+        "Уколико нисте уписани у Јединствени бирачки списак, истовремено попуните и потпишите образац Захтева за упис у бирачки списак и доставите га заједно са претходно попуњеним захтевом за гласање у иностранство и копијом идентификационог документа.",
+        "Пријава се доставља на следећи начин:",
+        "електронским путем на имејл",
+        "izbori.rim@mfa.rs",
+        "(захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу.",
+        "У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+        "попуњен и потписан образац Захтева, са копијом важећег личног документа (пасоша или личне карте Републике Србије), могу доставити",
+        "srb.office.valletta@mfa.rs",
+        "По пријему решења, Амбасада ће иста доставити подносиоцима захтева."
+      ],
+      "visibleEmails": [
+        "izbori.rim@mfa.rs",
+        "srb.office.valletta@mfa.rs"
+      ],
+      "mailtoTargets": [
+        "izbori.rim@mfa.rs",
+        "srb.office.valletta@mfa.rs"
+      ],
+      "snapshot": "snapshots/st-it-emb-main.html",
+      "snapshotSha256": "2c262bf30fdd8f0b35b7a9c8f35b31573dbde86c653ff39c25b0b7ec5b20d1d5",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_roma_mfa_gov_rs_mediji_najave_i_obavestenja_predsednicki_izbori_prijavljivanje_za_glasanje_u_inostranstvu.html",
+      "finalEmails": [
+        "izbori.rim@mfa.rs",
+        "srb.office.valletta@mfa.rs"
+      ],
+      "finalNote": null,
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129022610/https://roma.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-it-cons-trst",
+      "url": "https://trieste.mfa.gov.rs/mediji/najave-i-obavestenja/izdavanje-potvrda-studentima",
+      "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ - ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+      "observedAt": "2026-11-29T01:44:52Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-26",
+      "submissionSentences": [
+        "Попуните образац Захтева за упис у бирачки списак податка да ће бирач гласати у иностранству, својеручно потпишите и заједно са копијом важећег пасоша или важеће личне карте Републике Србије доставите Генералном конзулату (пожељно да лична карта буде очитана).",
+        "Уколико нисте уписани у Јединствени бирачки списак, истовремено попуните и потпишите образац Захтева за упис у бирачки списак и доставите га заједно са претходно попуњеним захтевом за гласање у иностранство и копијом идентификационог документа.",
+        "Пријава се доставља на следећи начин:",
+        "на имејл",
+        "izboritrst@gmail.com",
+        "(захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу.",
+        "У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+        "По пријему решења, Генерални конзулат ће иста доставити подносиоцима захтева."
+      ],
+      "visibleEmails": [
+        "izboritrst@gmail.com"
+      ],
+      "mailtoTargets": [
+        "izboritrst@gmail.com"
+      ],
+      "snapshot": "snapshots/st-it-cons-trst.html",
+      "snapshotSha256": "89961951bf50b541fe45a2d2d026db7daa2660e832278b2c8366d8b7519ba1ef",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_trieste_mfa_gov_rs_mediji_najave_i_obavestenja_izdavanje_potvrda_studentima.html",
+      "finalEmails": [
+        "izboritrst@gmail.com"
+      ],
+      "finalNote": null,
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129022703/https://trieste.mfa.gov.rs/mediji/najave-i-obavestenja/izdavanje-potvrda-studentima",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-it-cons-milano",
+      "url": "https://milano.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+      "observedAt": "2026-11-29T01:43:06Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-27",
+      "submissionSentences": [
+        "својеручно потпишите и заједно са копијом важећег пасоша или важеће личне карте Републике Србије доставите Генералном конзулату (пожељно да лична карта буде очитана).",
+        "Уколико нисте уписани у Јединствени бирачки списак, истовремено попуните и потпишите образац Захтева за упис у бирачки списак и доставите га заједно са претходно попуњеним захтевом за гласање у иностранство и копијом идентификационог документа.",
+        "Пријава се доставља на следећи начин:",
+        "на имејл:",
+        "pi@gkrsmi.it",
+        "(захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу.",
+        "У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+        "Молимо све бираче који у року од 24 часа од слања захтева за гласање у иностранству путем имејла не добију потврду о пријему од Конзулата, да нас контактирају на бр.",
+        "По пријему решења, Генерални конзулат ће иста доставити подносиоцима захтева."
+      ],
+      "visibleEmails": [
+        "pi@gkrsmi.it"
+      ],
+      "mailtoTargets": [
+        "pi@gkrsmi.it"
+      ],
+      "snapshot": "snapshots/st-it-cons-milano.html",
+      "snapshotSha256": "b23a30d7dc5e79e346c766de4b47319df18e0cdf4694e821365935acb2314cc1",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_milano_mfa_gov_rs_mediji_najave_i_obavestenja_predsednicki_izbori_prijavljivanje_za_glasanje_u_inostranstvu.html",
+      "finalEmails": [
+        "pi@gkrsmi.it"
+      ],
+      "finalNote": null,
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129022728/https://milano.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-jp-emb-main",
+      "url": "https://tokyo.mfa.gov.rs/mediji/najave-i-obavestenja/ostvarivanje-birackog-prava-na-izborima-27-decembra",
+      "title": "ОСТВАРИВАЊE БИРАЧКОГ ПРАВА НА ИЗБОРИМА 27. ДЕЦЕМБРА",
+      "observedAt": "2026-11-29T01:44:46Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-27",
+      "submissionSentences": [
+        "Попуните образац Захтева за упис у бирачки списак податка да ће бирач гласати у иностранству, својеручно потпишите и заједно са копијом важећег пасоша или важеће личне карте Републике Србије доставите Амбасади (пожељно да лична карта буде очитана).",
+        "Уколико нисте уписани у Јединствени бирачки списак (ЈБС), истовремено попуните и потпишите образац Захтева за упис у бирачки списак и доставите га заједно са претходно попуњеним захтевом за гласање у иностранство и копијом идентификационог документа.",
+        "НАЧИН ДОСТАВЉАЊА ПРИЈАВЕ",
+        "Пријава се доставља на следећи начин:",
+        "Електронским путем на имејл:",
+        "srb.emb.japan@mfa.rs",
+        "(захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату; (са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу.",
+        "У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+        "По пријему решења, Амбасада ће их доставити подносиоцима захтева."
+      ],
+      "visibleEmails": [
+        "srb.emb.japan@mfa.rs"
+      ],
+      "mailtoTargets": [
+        "srb.emb.japan@mfa.rs"
+      ],
+      "snapshot": "snapshots/st-jp-emb-main.html",
+      "snapshotSha256": "6bf628e1066b60aba0f621be8979e0c8d183730c77acbae743e17e8e6b205954",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_tokyo_mfa_gov_rs_mediji_najave_i_obavestenja_ostvarivanje_birackog_prava_na_izborima_27_decembra.html",
+      "finalEmails": [
+        "srb.emb.japan@mfa.rs"
+      ],
+      "finalNote": null,
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129022807/https://tokyo.mfa.gov.rs/mediji/najave-i-obavestenja/ostvarivanje-birackog-prava-na-izborima-27-decembra",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-za-emb-main",
+      "url": "https://pretoria.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ (АМБАСАДА Р. СРБИЈЕ У ПРЕТОРИЈИ)",
+      "observedAt": "2026-11-29T01:43:39Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-27",
+      "submissionSentences": [
+        "Попуните образац Захтева за упис у бирачки списак податка да ће бирач гласати у иностранству, својеручно потпишите и заједно са копијом важећег пасоша или важеће личне карте Републике Србије доставите Амбасади (пожељно да лична карта буде очитана).",
+        "Уколико нисте уписани у Јединствени бирачки списак, истовремено попуните и потпишите образац Захтева за упис у бирачки списак и доставите га заједно са претходно попуњеним захтевом за гласање у иностранство и копијом идентификационог документа.",
+        "Пријава се доставља на следећи начин:",
+        "- електронским путем на имејл:",
+        "konzul@srbembassy.org.za",
+        "(захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу.",
+        "У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+        "По пријему решења, Амбасада ће иста доставити подносиоцима захтева."
+      ],
+      "visibleEmails": [
+        "konzul@srbembassy.org.za"
+      ],
+      "mailtoTargets": [
+        "konzul@srbembassy.org.za"
+      ],
+      "snapshot": "snapshots/st-za-emb-main.html",
+      "snapshotSha256": "1b9e4cbb8e38a7a4155b13b3def803b7210daed2cc084d6b4b7975e90859a0a7",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_pretoria_mfa_gov_rs_mediji_aktivnosti_predsednicki_izbori_prijavljivanje_za_glasanje_u_inostranstvu.html",
+      "finalEmails": [
+        "konzul@srbembassy.org.za"
+      ],
+      "finalNote": null,
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129022914/https://pretoria.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "reviewedOperativeSentence": "- електронским путем на имејл: konzul@srbembassy.org.za (захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу. У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-kr-emb-main",
+      "url": "https://seoul.mfa.gov.rs/mediji/najave-i-obavestenja/ostvarivanje-birackog-prava-na-izborima-27-decembra-2026",
+      "title": "ОСТВАРИВАЊE БИРАЧКОГ ПРАВА НА ИЗБОРИМА 27. ДЕЦЕМБРА 2026.",
+      "observedAt": "2026-11-29T01:44:08Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-27",
+      "submissionSentences": [
+        "Попуните образац Захтева за упис у бирачки списак податка да ће бирач гласати у иностранству, својеручно потпишите и заједно са копијом важећег пасоша или важеће личне карте Републике Србије доставите Амбасади (пожељно да лична карта буде очитана).",
+        "Уколико нисте уписани у Јединствени бирачки списак (ЈБС), истовремено попуните и потпишите образац Захтева за упис у бирачки списак и доставите га заједно са претходно попуњеним захтевом за гласање у иностранство и копијом идентификационог документа.",
+        "НАЧИН ДОСТАВЉАЊА ПРИЈАВЕ",
+        "Пријава се доставља на следећи начин:",
+        "Електронским путем на имејл:",
+        "srb.emb.repkorea@mfa.rs",
+        "(захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату; (са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу.",
+        "У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+        "По пријему решења, Амбасада ће их доставити подносиоцима захтева."
+      ],
+      "visibleEmails": [
+        "srb.emb.repkorea@mfa.rs"
+      ],
+      "mailtoTargets": [
+        "srb.emb.repkorea@mfa.rs"
+      ],
+      "snapshot": "snapshots/st-kr-emb-main.html",
+      "snapshotSha256": "a0cec3d7c3fce98ba4530fdd575563962a4ff6bc227cb246178b755cec374237",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_seoul_mfa_gov_rs_mediji_najave_i_obavestenja_ostvarivanje_birackog_prava_na_izborima_27_decembra_2026.html",
+      "finalEmails": [
+        "srb.emb.repkorea@mfa.rs"
+      ],
+      "finalNote": null,
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129023050/https://seoul.mfa.gov.rs/mediji/najave-i-obavestenja/ostvarivanje-birackog-prava-na-izborima-27-decembra-2026",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-kz-emb-main",
+      "url": "https://astana.mfa.gov.rs/mediji/aktivnosti/izbori-za-predsednika-republike-srbije-27-12-2026-prijavljivanje-za-glasanje-u-inostranstvu",
+      "title": "ИЗБОРИ ЗА ПРЕДСЕДНИКА РЕПУБЛИКЕ СРБИЈЕ 27.12.2026.- ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+      "observedAt": "2026-11-29T01:40:49Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-27",
+      "submissionSentences": [
+        "Попуните образац Захтева за упис у бирачки списак податка да ће бирач гласати у иностранству, својеручно потпишите и заједно са копијом важећег пасоша или важеће личне карте Републике Србије доставите Амбасади (пожељно је да лична карта буде очитана).",
+        "Уколико нисте уписани у Јединствени бирачки списак, истовремено попуните и потпишите образац Захтева за упис у бирачки списак и доставите га заједно са претходно попуњеним захтевом за гласање у иностранство и копијом идентификационог документа.",
+        "С тим у вези, љубазно се моли да се последњег дана рока захтеви доставе Амбасади најкасније до 23.00 ч.",
+        "Попуњен и потписан образац Захтева, са копијом важећег личног документа (пасоша или личне карте Републике Србије) Амбасади Републике Србије у Астани може се доставити на један од следећих начина:",
+        "amb.astana@mail.ru"
+      ],
+      "visibleEmails": [
+        "amb.astana@mail.ru"
+      ],
+      "mailtoTargets": [
+        "amb.astana@mail.ru"
+      ],
+      "snapshot": "snapshots/st-kz-emb-main.html",
+      "snapshotSha256": "68f96f38e54013b6babfe763d996067909cac94cdce8714b9a38088b80f5be0d",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_astana_mfa_gov_rs_mediji_aktivnosti_izbori_za_predsednika_republike_srbije_27_12_2026_prijavljivanje_za_glasanje_u_inostranstvu.html",
+      "finalEmails": [
+        "amb.astana@mail.ru"
+      ],
+      "finalNote": null,
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129023125/https://astana.mfa.gov.rs/mediji/aktivnosti/izbori-za-predsednika-republike-srbije-27-12-2026-prijavljivanje-za-glasanje-u-inostranstvu",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-ca-emb-main",
+      "url": "https://ottawa.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+      "observedAt": "2026-11-29T01:43:37Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-26",
+      "submissionSentences": [
+        "Попуните образац Захтева за упис у бирачки списак податка да ће бирач гласати у иностранству, својеручно потпишите и заједно са копијом важећег пасоша или важеће личне карте Републике Србије доставите Амбасади (пожељно да лична карта буде очитана).",
+        "Уколико нисте уписани у Јединствени бирачки списак, истовремено попуните и потпишите образац Захтева за упис у бирачки списак и доставите га заједно са претходно попуњеним захтевом за гласање у иностранство и копијом идентификационог документа.",
+        "Пријава се доставља на следећи начин:",
+        "- електронским путем на имејл:",
+        "izbori.ottawa@mfa.rs",
+        "(захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу.",
+        "У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+        "По пријему решења, Амбасада ће иста доставити подносиоцима захтева."
+      ],
+      "visibleEmails": [
+        "izbori.ottawa@mfa.rs"
+      ],
+      "mailtoTargets": [
+        "izbori.ottawa@mfa.rs"
+      ],
+      "snapshot": "snapshots/st-ca-emb-main.html",
+      "snapshotSha256": "39772b0aa5a640623af9d7ed5b6eb5e199b8927345877fca6e3e431896481ddb",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_ottawa_mfa_gov_rs_mediji_najave_i_obavestenja_predsednicki_izbori_prijavljivanje_za_glasanje_u_inostranstvu.html",
+      "finalEmails": [
+        "izbori.ottawa@mfa.rs"
+      ],
+      "finalNote": null,
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129023150/https://ottawa.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "reviewedOperativeSentence": "- електронским путем на имејл: izbori.ottawa@mfa.rs (захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу. У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-ca-cons-toronto",
+      "url": "https://toronto.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "title": "Председнички избори – пријављивање за гласање у иностранству",
+      "observedAt": "2026-11-29T01:44:47Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-27",
+      "submissionSentences": [
+        "Попуните образац Захтева за упис у бирачки списак податка да ће бирач гласати у иностранству, својеручно потпишите и заједно са копијом важећег пасоша или важеће личне карте Републике Србије доставите Генералном конзулату (пожељно да лична карта буде очитана).",
+        "Уколико нисте уписани у Јединствени бирачки списак, истовремено попуните и потпишите образац Захтева за упис у бирачки списак и доставите га заједно са претходно попуњеним захтевом за гласање у иностранству и копијом идентификационог документа.",
+        "Пријава се доставља на следећи начин:",
+        "- електронским путем на имејл:",
+        "izboripredsednik2026@rogers.com",
+        "(захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу.",
+        "У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+        "По пријему решења, Генерални конзулат ће иста доставити подносиоцима захтева."
+      ],
+      "visibleEmails": [
+        "izboripredsednik2026@rogers.com"
+      ],
+      "mailtoTargets": [
+        "izboripredsednik2026@rogers.com"
+      ],
+      "snapshot": "snapshots/st-ca-cons-toronto.html",
+      "snapshotSha256": "57283daaae0c4f1fceb6f2daad8e2d82e5c6766d14259cf80d68765d8efefc1b",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_toronto_mfa_gov_rs_mediji_aktivnosti_predsednicki_izbori_prijavljivanje_za_glasanje_u_inostranstvu.html",
+      "finalEmails": [
+        "izboripredsednik2026@rogers.com"
+      ],
+      "finalNote": null,
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129023214/https://toronto.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "reviewedOperativeSentence": "- електронским путем на имејл: izboripredsednik2026@rogers.com (захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу. У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-ke-emb-main",
+      "url": "https://nairobi.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+      "observedAt": "2026-11-29T01:43:16Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-27",
+      "submissionSentences": [
+        "Попуните образац Захтев за упис у јединствени бирачки списак податка о томе да ће бирач гласати у иностранству, својеручно потпишите и заједно са копијом важећег пасоша или важеће личне карте Републике Србије доставите Амбасади (пожељно да лична карта буде очитана).",
+        "Уколико нисте уписани у Јединствени бирачки списак, истовремено попуните и потпишите образац Захтева за упис у бирачки списак и доставите га заједно са претходно попуњеним захтевом за гласање у иностранство и копијом идентификационог документа.",
+        "Пријава се доставља на следећи начин:",
+        "- електронским путем на имејл:",
+        "srb.consular.kenya@mfa.rs",
+        "(захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу.",
+        "У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+        "По пријему решења, Амбасада ће иста доставити подносиоцима захтева."
+      ],
+      "visibleEmails": [
+        "srb.consular.kenya@mfa.rs"
+      ],
+      "mailtoTargets": [
+        "srb.consular.kenya@mfa.rs"
+      ],
+      "snapshot": "snapshots/st-ke-emb-main.html",
+      "snapshotSha256": "1de76adb94dd94b642258f78ce7086ce0c6235291415f5ea14a19618bbeea22d",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_nairobi_mfa_gov_rs_mediji_najave_i_obavestenja_predsednicki_izbori_prijavljivanje_za_glasanje_u_inostranstvu.html",
+      "finalEmails": [
+        "srb.consular.kenya@mfa.rs"
+      ],
+      "finalNote": null,
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129023241/https://nairobi.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "reviewedOperativeSentence": "- електронским путем на имејл: srb.consular.kenya@mfa.rs (захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу. У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-cn-emb-main",
+      "url": "https://beijing.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+      "observedAt": "2026-11-29T01:41:11Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-27",
+      "submissionSentences": [
+        "Попуните образац Захтева за упис у бирачки списак податка да ће бирач гласати у иностранству, својеручно потпишите и заједно са копијом важећег пасоша или важеће личне карте Републике Србије доставите Амбасади (пожељно да лична карта буде очитана).",
+        "Уколико нисте уписани у Јединствени бирачки списак, истовремено попуните и потпишите образац Захтева за упис у бирачки списак и доставите га заједно са претходно попуњеним захтевом за гласање у иностранство и копијом идентификационог документа.",
+        "Такође, молимо да се обратите директно имејлом Амбасади Р.",
+        "Пријава се доставља на следећи начин:",
+        "- електронским путем на имејл:",
+        "srb.emb.china@mfa.rs",
+        "(захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу.",
+        "У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+        "По пријему решења, Амбасада ће иста доставити подносиоцима захтева."
+      ],
+      "visibleEmails": [
+        "srb.emb.china@mfa.rs"
+      ],
+      "mailtoTargets": [
+        "srb.emb.china@mfa.rs"
+      ],
+      "snapshot": "snapshots/st-cn-emb-main.html",
+      "snapshotSha256": "1131a1ca7ea2ea86b7a9f38b0ee8075acde7fc980db135799619e7c0193625c2",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_beijing_mfa_gov_rs_mediji_aktivnosti_predsednicki_izbori_prijavljivanje_za_glasanje_u_inostranstvu.html",
+      "finalEmails": [
+        "srb.emb.china@mfa.rs"
+      ],
+      "finalNote": null,
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129023316/https://beijing.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-cn-cons-angaj",
+      "url": "https://shanghai.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "title": "Председнички избори: пријављивање за гласање у иностранству",
+      "observedAt": "2026-11-29T01:44:08Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-27",
+      "submissionSentences": [
+        ", потребно је доставити Генералном Конзулату Републике Србије у Шангају на:",
+        "srb.cons.shanghai@mfa.rs"
+      ],
+      "visibleEmails": [
+        "srb.cons.shanghai@mfa.rs"
+      ],
+      "mailtoTargets": [
+        "srb.cons.shanghai@mfa.rs"
+      ],
+      "snapshot": "snapshots/st-cn-cons-angaj.html",
+      "snapshotSha256": "acfd8d2f9bbb94e97cfae1db8bf9b2f51c2b9b3eea02cf14c7de5bac66d797c0",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_shanghai_mfa_gov_rs_mediji_najave_i_obavestenja_predsednicki_izbori_prijavljivanje_za_glasanje_u_inostranstvu.html",
+      "finalEmails": [
+        "srb.cons.shanghai@mfa.rs"
+      ],
+      "finalNote": null,
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129023340/https://shanghai.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-cy-emb-main",
+      "url": "https://nicosia.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ: ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+      "observedAt": "2026-11-29T01:43:37Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-26",
+      "submissionSentences": [
+        "Попуните образац Захтева за упис у бирачки списак податка да ће бирач гласати у иностранству, својеручно потпишите и заједно са копијом важећег пасоша или важеће личне карте Републике Србије доставите Амбасади (пожељно да лична карта буде очитана).",
+        "Уколико нисте уписани у Јединствени бирачки списак, истовремено попуните и потпишите образац Захтева за упис у бирачки списак и доставите га заједно са претходно попуњеним захтевом за гласање у иностранство и копијом идентификационог документа.",
+        "ПРИЈАВА СЕ ДОСТАВЉА НА СЛЕДЕЋИ НАЧИН:",
+        "електронским путем на имејл",
+        "izbori.nikozija@mfa.rs",
+        "(захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу.",
+        "У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+        "По пријему решења, Амбасада ће иста доставити подносиоцима захтева."
+      ],
+      "visibleEmails": [
+        "izbori.nikozija@mfa.rs"
+      ],
+      "mailtoTargets": [
+        "izbori.nikozija@mfa.rs"
+      ],
+      "snapshot": "snapshots/st-cy-emb-main.html",
+      "snapshotSha256": "70d5766228eeaf2b7ee6c167cfad80a06877ab5076af7f7e83148552200ad7d9",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_nicosia_mfa_gov_rs_mediji_najave_i_obavestenja_predsednicki_izbori_prijavljivanje_za_glasanje_u_inostranstvu.html",
+      "finalEmails": [
+        "izbori.nikozija@mfa.rs"
+      ],
+      "finalNote": null,
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129023508/https://nicosia.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-lb-emb-main",
+      "url": "https://beirut.mfa.gov.rs/mediji/aktivnosti/predesednicki-izbori-prijavljivanje-za-glasanje",
+      "title": "Предеседнички избори: Пријављивање за гласање",
+      "observedAt": "2026-11-29T01:41:20Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-27",
+      "submissionSentences": [
+        "Дипломатско-конзуларно представништво Републике Србије коме је поднет захтев за упис у јединствени бирачки списак податка о томе да бирач жели да гласа према месту боравишта у иностранству, на прописани начин доставља надлежној општинској, односно градској управи по месту пребивалишта бирача у земљи, која о томе доноси решење.",
+        "Захтев за упис у јединствени бирачки списак, истовремено са захтевом за упис податка да ће бирач гласати у иностранству, подноси се дипломатско-конзуларном представништву Републике Србије које оба захтева доставља надлежној општинској, односно градској управи према последњем пребивалишту подносиоца захтева пре одласка у иностранство, односно последњем пребивалишту једног од његових родитеља.",
+        "Исту ову информацију, доставићемо свих грађанима Републике Србије у Либану преко емејла, укључујући",
+        "Захтев можете доставити Амбасади у Бејруту путем мејла на мејл адресу",
+        "beirut.dkp@gmail.com"
+      ],
+      "visibleEmails": [
+        "beirut.dkp@gmail.com"
+      ],
+      "mailtoTargets": [
+        "beirut.dkp@gmail.com"
+      ],
+      "snapshot": "snapshots/st-lb-emb-main.html",
+      "snapshotSha256": "5959a3ee9b1380c88e7eb717963323ad3d09e0e862ee1d0b09b2c48a03118cec",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_beirut_mfa_gov_rs_mediji_aktivnosti_predesednicki_izbori_prijavljivanje_za_glasanje.html",
+      "finalEmails": [
+        "beirut.dkp@gmail.com"
+      ],
+      "finalNote": null,
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129023611/https://beirut.mfa.gov.rs/mediji/aktivnosti/predesednicki-izbori-prijavljivanje-za-glasanje",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-ly-emb-main",
+      "url": "https://tripoli.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+      "observedAt": "2026-11-29T01:40:16Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-27",
+      "submissionSentences": [
+        "Попуните образац Захтева за упис у бирачки списак податка да ће бирач гласати у иностранству, својеручно потпишите и заједно са копијом важећег пасоша или важеће личне карте Републике Србије доставите Амбасади (пожељно да лична карта буде очитана).",
+        "Уколико нисте уписани у Јединствени бирачки списак, истовремено попуните и потпишите образац Захтева за упис у бирачки списак и доставите га заједно са претходно попуњеним захтевом за гласање у иностранство и копијом идентификационог документа.",
+        "Пријава се доставља на следећи начин:",
+        "- електронским путем на имејл:",
+        "embassyofserbiainlibia@gmail.com",
+        "(захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу.",
+        "У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+        "По пријему решења, Амбасада ће иста доставити подносиоцима захтева."
+      ],
+      "visibleEmails": [
+        "embassyofserbiainlibia@gmail.com"
+      ],
+      "mailtoTargets": [
+        "embassyofserbiainlibia@gmail.com"
+      ],
+      "snapshot": "snapshots/st-ly-emb-main.html",
+      "snapshotSha256": "ec9a29c0c070fd16eb6b28027f50b58c6fecaffd399677ec3c48ade4d4012d71",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_tripoli_mfa_gov_rs_mediji_aktivnosti_predsednicki_izbori_prijavljivanje_za_glasanje_u_inostranstvu.html",
+      "finalEmails": [
+        "embassyofserbiainlibia@gmail.com"
+      ],
+      "finalNote": null,
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129023703/https://tripoli.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "reviewedOperativeSentence": "- електронским путем на имејл: embassyofserbiainlibia@gmail.com (захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу. У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-hu-emb-main",
+      "url": "https://budapest.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+      "observedAt": "2026-11-29T01:39:46Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-27",
+      "submissionSentences": [
+        "Попуните образац Захтева за упис у бирачки списак податка да ће бирач гласати у иностранству, својеручно потпишите и заједно са копијом важећег пасоша или важеће личне карте Републике Србије доставите Амбасади (пожељно да лична карта буде очитана).",
+        "Уколико нисте уписани у Јединствени бирачки списак, истовремено попуните и потпишите образац Захтева за упис у бирачки списак и доставите га заједно са претходно попуњеним захтевом за гласање у иностранству и копијом идентификационог документа.",
+        "Пријава се доставља на следећи начин:",
+        "- електронским путем на имејл:",
+        "budapest-consulat@serbiaemb.t-online.hu",
+        "(захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу.",
+        "У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+        "По пријему решења, Амбасада ће иста доставити подносиоцима захтева."
+      ],
+      "visibleEmails": [
+        "budapest-consulat@serbiaemb.t-online.hu"
+      ],
+      "mailtoTargets": [
+        "budapest-consulat@serbiaemb.t-online.hu"
+      ],
+      "snapshot": "snapshots/st-hu-emb-main.html",
+      "snapshotSha256": "4a01bec5b1b3cb7674c751796deaac26ba3c58e994b9116946ddb4ba17760421",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_budapest_mfa_gov_rs_mediji_najave_i_obavestenja_predsednicki_izbori_prijavljivanje_za_glasanje_u_inostranstvu.html",
+      "finalEmails": [
+        "budapest-consulat@serbiaemb.t-online.hu"
+      ],
+      "finalNote": null,
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129023816/https://budapest.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-mt-emb-main",
+      "url": "https://roma.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+      "observedAt": "2026-11-29T01:43:56Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-26",
+      "submissionSentences": [
+        "Попуните образац Захтева за упис у бирачки списак податка да ће бирач гласати у иностранству, својеручно потпишите и заједно са копијом важећег пасоша или важеће личне карте Републике Србије доставите Амбасади (пожељно да лична карта буде очитана).",
+        "Уколико нисте уписани у Јединствени бирачки списак, истовремено попуните и потпишите образац Захтева за упис у бирачки списак и доставите га заједно са претходно попуњеним захтевом за гласање у иностранство и копијом идентификационог документа.",
+        "Пријава се доставља на следећи начин:",
+        "електронским путем на имејл",
+        "izbori.rim@mfa.rs",
+        "(захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу.",
+        "У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+        "попуњен и потписан образац Захтева, са копијом важећег личног документа (пасоша или личне карте Републике Србије), могу доставити",
+        "srb.office.valletta@mfa.rs",
+        "По пријему решења, Амбасада ће иста доставити подносиоцима захтева."
+      ],
+      "visibleEmails": [
+        "izbori.rim@mfa.rs",
+        "srb.office.valletta@mfa.rs"
+      ],
+      "mailtoTargets": [
+        "izbori.rim@mfa.rs",
+        "srb.office.valletta@mfa.rs"
+      ],
+      "snapshot": "snapshots/st-it-emb-main.html",
+      "snapshotSha256": "2c262bf30fdd8f0b35b7a9c8f35b31573dbde86c653ff39c25b0b7ec5b20d1d5",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_roma_mfa_gov_rs_mediji_najave_i_obavestenja_predsednicki_izbori_prijavljivanje_za_glasanje_u_inostranstvu.html",
+      "finalEmails": [
+        "izbori.rim@mfa.rs",
+        "srb.office.valletta@mfa.rs"
+      ],
+      "finalNote": null,
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129022610/https://roma.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-ma-emb-main",
+      "url": "https://rabat.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+      "observedAt": "2026-11-29T01:43:40Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-27",
+      "submissionSentences": [
+        "Попуните образац Захтева за упис у бирачки списак податка да ће бирач гласати у иностранству, својеручно потпишите и заједно са копијом важећег пасоша или важеће личне карте Републике Србије доставите Амбасади (пожељно да лична карта буде очитана).",
+        "Уколико нисте уписани у Јединствени бирачки списак, истовремено попуните и потпишите образац Захтева за упис у бирачки списак и доставите га заједно са претходно попуњеним захтевом за гласање у иностранство и копијом идентификационог документа.",
+        "Пријава се доставља на следећи начин:",
+        "електронским путем на имејл",
+        "ambrsrabat@gmail.com",
+        "(захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу.",
+        "У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+        "По пријему решења, Амбасада ће иста доставити подносиоцима захтева."
+      ],
+      "visibleEmails": [
+        "ambrsrabat@gmail.com"
+      ],
+      "mailtoTargets": [
+        "ambrsrabat@gmail.com"
+      ],
+      "snapshot": "snapshots/st-ma-emb-main.html",
+      "snapshotSha256": "c5868faa35295baee64bcf45c689575ae5c91716eb06d295a38f6d62176a4de3",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_rabat_mfa_gov_rs_mediji_aktivnosti_predsednicki_izbori_prijavljivanje_za_glasanje_u_inostranstvu.html",
+      "finalEmails": [
+        "ambrsrabat@gmail.com"
+      ],
+      "finalNote": null,
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129023939/https://rabat.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-mx-emb-main",
+      "url": "https://mexico.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+      "observedAt": "2026-11-29T01:43:00Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-28",
+      "submissionSentences": [
+        "Попуните образац Захтева за упис у бирачки списак податка да ће бирач гласати у иностранству, својеручно потпишите и заједно са копијом важећег пасоша или важеће личне карте Републике Србије доставите Амбасади (пожељно да лична карта буде очитана).",
+        "Уколико нисте уписани у Јединствени бирачки списак, истовремено попуните и потпишите образац Захтева за упис у бирачки списак и доставите га заједно са претходно попуњеним захтевом за гласање у иностранство и копијом идентификационог документа.",
+        "Пријава се доставља на следећи начин:",
+        "- електронским путем на имејл:",
+        "cons.serbia.mex@gmail.com",
+        "(захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу.",
+        "У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+        "По пријему решења, Амбасада ће иста доставити подносиоцима захтева."
+      ],
+      "visibleEmails": [
+        "cons.serbia.mex@gmail.com"
+      ],
+      "mailtoTargets": [
+        "cons.serbia.mex@gmail.com"
+      ],
+      "snapshot": "snapshots/st-mx-emb-main.html",
+      "snapshotSha256": "78ed10d7f55be28f8a0cb4290a35c2680c01e61e272693631ecc5807ccfae5e1",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_mexico_mfa_gov_rs_mediji_najave_i_obavestenja_predsednicki_izbori_prijavljivanje_za_glasanje_u_inostranstvu.html",
+      "finalEmails": [
+        "cons.serbia.mex@gmail.com"
+      ],
+      "finalNote": null,
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129024005/https://mexico.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "reviewedOperativeSentence": "- електронским путем на имејл: cons.serbia.mex@gmail.com (захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу. У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-de-emb-main",
+      "url": "https://berlin.mfa.gov.rs/mediji/aktivnosti/prijava-za-glasanje-na-predsednickim-izborima-nedelja-5-12-2026-godine",
+      "title": "ПРИЈАВА ЗА ГЛАСАЊЕ НА ПРЕДСЕДНИЧКИМ ИЗБОРИМА - недеља, 27.12.2026. године",
+      "observedAt": "2026-11-29T01:41:22Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-27",
+      "submissionSentences": [
+        "потребна је и копија прве странице важећег пасоша или обе странице важеће личне карте или очитана важећа лична карта Републике Србије уколико има чип (по могућству слати у ПДФ формату).",
+        "путем мејла искључиво на адресу:",
+        "izbori@botschaft-serbien.de",
+        "(за сваког гласача пријаву слати у одвојеном мејлу)",
+        "По пријему решења, Амбасада ће иста доставити подносиоцима захтева."
+      ],
+      "visibleEmails": [
+        "izbori@botschaft-serbien.de"
+      ],
+      "mailtoTargets": [
+        "izbori@botschaft-serbien.de"
+      ],
+      "snapshot": "snapshots/st-de-emb-main.html",
+      "snapshotSha256": "c97ad5e41805c498710e263961bbe296cd03b7261da530c38a4968e02047a4af",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_berlin_mfa_gov_rs_mediji_aktivnosti_prijava_za_glasanje_na_predsednickim_izborima_nedelja_5_12_2026_godine.html",
+      "finalEmails": [
+        "izbori@botschaft-serbien.de"
+      ],
+      "finalNote": null,
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129024035/https://berlin.mfa.gov.rs/mediji/aktivnosti/prijava-za-glasanje-na-predsednickim-izborima-nedelja-5-12-2026-godine",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-de-cons-tutgart",
+      "url": "https://stuttgart.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+      "observedAt": "2026-11-29T01:44:27Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-26",
+      "submissionSentences": [
+        "Попуните образац Захтева за упис у бирачки списак податка да ће бирач гласати у иностранству, својеручно потпишите и заједно са копијом важећег пасоша или важеће личне карте Републике Србије доставите Конзулату (пожељно да лична карта буде очитана).",
+        "Уколико нисте уписани у Јединствени бирачки списак, истовремено попуните и потпишите образац Захтева за упис у бирачки списак и доставите га заједно са претходно попуњеним захтевом за гласање у иностранство и копијом идентификационог документа.",
+        "Пријава се доставља на следећи начин:",
+        "- електронским путем на имејл",
+        "izbori.stuttgart@mfa.rs",
+        "(захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу.",
+        "У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+        "По пријему решења, Конзулат ће иста доставити подносиоцима захтева."
+      ],
+      "visibleEmails": [
+        "izbori.stuttgart@mfa.rs"
+      ],
+      "mailtoTargets": [
+        "izbori.stuttgart@mfa.rs"
+      ],
+      "snapshot": "snapshots/st-de-cons-tutgart.html",
+      "snapshotSha256": "dda3ea7d6ce41b89148a41fd1aa056419a412beb49823edea87e2622e42f6f44",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_stuttgart_mfa_gov_rs_mediji_aktivnosti_predsednicki_izbori_prijavljivanje_za_glasanje_u_inostranstvu.html",
+      "finalEmails": [
+        "izbori.stuttgart@mfa.rs"
+      ],
+      "finalNote": null,
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129024059/https://stuttgart.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-de-cons-hamburg",
+      "url": "https://hamburg.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+      "observedAt": "2026-11-29T01:42:13Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-27",
+      "submissionSentences": [
+        "Попуните образац Захтева за упис у бирачки списак податка да ће бирач гласати у иностранству, својеручно потпишите и заједно са копијом важећег пасоша или важеће личне карте Републике Србије доставите Генералном конзулату (пожељно да лична карта буде очитана).",
+        "Уколико нисте уписани у Јединствени бирачки списак, истовремено попуните и потпишите образац Захтева за упис у бирачки списак и доставите га заједно са претходно попуњеним захтевом за гласање у иностранству и копијом идентификационог документа.",
+        "Пријава се доставља на следећи начин:",
+        "- електронским путем на имејл:",
+        "izbori@gkrshamburg.de",
+        "(захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу.",
+        "У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+        "По пријему решења, Генерални конзулат ће иста доставити подносиоцима захтева."
+      ],
+      "visibleEmails": [
+        "izbori@gkrshamburg.de"
+      ],
+      "mailtoTargets": [
+        "izbori@gkrshamburg.de"
+      ],
+      "snapshot": "snapshots/st-de-cons-hamburg.html",
+      "snapshotSha256": "5d6d8bd8565afc53f09060007fa3213c203f0536eb7a501e956167873316353c",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_hamburg_mfa_gov_rs_mediji_najave_i_obavestenja_predsednicki_izbori_prijavljivanje_za_glasanje_u_inostranstvu.html",
+      "finalEmails": [
+        "izbori@gkrshamburg.de"
+      ],
+      "finalNote": null,
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129024124/https://hamburg.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-de-cons-frankfurt",
+      "url": "https://frankfurt.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+      "observedAt": "2026-11-29T01:42:11Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-27",
+      "submissionSentences": [
+        "Попуните образац Захтева за упис у бирачки списак податка да ће бирач гласати у иностранству, својеручно потпишите и заједно са копијом важећег пасоша или важеће личне карте Републике Србије доставите Генералном конзулату (пожељно да лична карта буде очитана).",
+        "Уколико нисте уписани у Јединствени бирачки списак, истовремено попуните и потпишите образац Захтева за упис у бирачки списак и доставите га заједно са претходно попуњеним захтевом за гласање у иностранство и копијом идентификационог документа.",
+        "Пријава се доставља на следећи начин:",
+        "електронским путем на имејл адресу:",
+        "izbori@gksrbfra.de",
+        "(захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу.",
+        "У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+        "По пријему решења, Генерални конзулат ће иста доставити подносиоцима захтева."
+      ],
+      "visibleEmails": [
+        "izbori@gksrbfra.de"
+      ],
+      "mailtoTargets": [
+        "izbori@gksrbfra.de"
+      ],
+      "snapshot": "snapshots/st-de-cons-frankfurt.html",
+      "snapshotSha256": "1b074c410e00b7f9fecee2cf6672eace962967209fdd8c36d593fa23d0c52c27",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_frankfurt_mfa_gov_rs_mediji_najave_i_obavestenja_predsednicki_izbori_prijavljivanje_za_glasanje_u_inostranstvu.html",
+      "finalEmails": [
+        "izbori@gksrbfra.de"
+      ],
+      "finalNote": null,
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129024229/https://frankfurt.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-de-cons-minhen",
+      "url": "https://munich.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "title": "Председнички избори - пријављивање за гласање у иностранству",
+      "observedAt": "2026-11-29T01:43:14Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-27",
+      "submissionSentences": [
+        "Попуните образац Захтева за упис у бирачки списак податка да ће бирач гласати у иностранству, својеручно потпишите и заједно са копијом важећег пасоша или важеће личне карте Републике Србије доставите Генералном конзулату (пожељно да лична карта буде очитана).",
+        "Уколико нисте уписани у Јединствени бирачки списак, истовремено попуните и потпишите образац Захтева за упис у бирачки списак и доставите га заједно са претходно попуњеним захтевом за гласање у иностранство и копијом важећег идентификационог документа.",
+        "Пријава се доставља на следећи начин:",
+        "- лично у Генералном конзулату Републике Србије у Минхену, Böhmerwaldplatz 2, сваког радног дана од 08:30 до 15:30 часова или после наведеног времена убацивањем у поштанско сандуче Конзулата;",
+        "- електронским путем на имејл:",
+        "izbori.minhen@mfa.rs",
+        "(захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу.",
+        "У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи)",
+        "По пријему решења, Генерални конзулат ће исто доставити подносиоцима захтева."
+      ],
+      "visibleEmails": [
+        "izbori.minhen@mfa.rs"
+      ],
+      "mailtoTargets": [
+        "izbori.minhen@mfa.rs"
+      ],
+      "snapshot": "snapshots/st-de-cons-minhen.html",
+      "snapshotSha256": "114ecdd82e8ea73ba7cd9a1b62a88d61b28aaeed7e4ac02d029e73be58211679",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_munich_mfa_gov_rs_mediji_aktivnosti_predsednicki_izbori_prijavljivanje_za_glasanje_u_inostranstvu.html",
+      "finalEmails": [
+        "izbori.minhen@mfa.rs"
+      ],
+      "finalNote": null,
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129024254/https://munich.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "reviewedOperativeSentence": "- електронским путем на имејл: izbori.minhen@mfa.rs (захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу. У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи) ;",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-de-cons-diseldorf",
+      "url": "https://duesseldorf.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ - ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+      "observedAt": "2026-11-29T01:42:03Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-27",
+      "submissionSentences": [
+        "Попуните образац Захтева за упис у бирачки списак податка да ће бирач гласати у иностранству, својеручно потпишите и заједно са копијом важећег пасоша или важеће личне карте Републике Србије доставите Конзулату (пожељно да лична карта буде очитана).",
+        "Уколико нисте уписани у Јединствени бирачки списак, истовремено попуните и потпишите образац Захтева за упис у бирачки списак и доставите га заједно са претходно попуњеним захтевом за гласање у иностранство и копијом идентификационог документа.",
+        "Пријава се доставља на следећи начин:",
+        "- електронским путем на имејл:",
+        "pr.izbori.diseldorf@mfa.rs",
+        "(захтев са копијом идентификационог документа се доставља у једном фајлу у",
+        "са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу.",
+        "У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+        "По пријему решења, Конзулат ће исту доставити подносиоцима захтева."
+      ],
+      "visibleEmails": [
+        "pr.izbori.diseldorf@mfa.rs"
+      ],
+      "mailtoTargets": [
+        "pr.izbori.diseldorf@mfa.rs"
+      ],
+      "snapshot": "snapshots/st-de-cons-diseldorf.html",
+      "snapshotSha256": "53dd5c202d307c356fce40dc89b6d124bf4251d08d4df90ce34262226090f3f9",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_duesseldorf_mfa_gov_rs_mediji_aktivnosti_predsednicki_izbori_prijavljivanje_za_glasanje_u_inostranstvu.html",
+      "finalEmails": [
+        "pr.izbori.diseldorf@mfa.rs"
+      ],
+      "finalNote": null,
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129024325/https://duesseldorf.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "reviewedOperativeSentence": "- електронским путем на имејл: pr.izbori.diseldorf@mfa.rs (захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу. У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-no-emb-main",
+      "url": "https://oslo.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ - ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+      "observedAt": "2026-11-29T01:40:00Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-26",
+      "submissionSentences": [
+        "Попуните образац Захтева за упис у бирачки списак податка да ће бирач гласати у иностранству, својеручно потпишите и заједно са копијом важећег пасоша или важеће личне карте Републике Србије доставите Амбасади Републике Србије у Ослу (пожељно да лична карта буде очитана).",
+        "Уколико нисте уписани у Јединствени бирачки списак, истовремено попуните и потпишите образац Захтева за упис у Јединствени бирачки списак и доставите га заједно са претходно попуњеним Захтевом за гласање у иностранству и копијом идентификационог документа.",
+        "Пријава се доставља на следећи начин:",
+        "Електронским путем на имејл:",
+        "izbori.oslo@mfa.rs",
+        "(захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу.",
+        "У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+        "По пријему решења, Амбасада ће иста доставити подносиоцима захтева."
+      ],
+      "visibleEmails": [
+        "izbori.oslo@mfa.rs"
+      ],
+      "mailtoTargets": [
+        "izbori.oslo@mfa.rs"
+      ],
+      "snapshot": "snapshots/st-no-emb-main.html",
+      "snapshotSha256": "a29475862704f743695f0490c39bcc7c51b4cca2027d5e2327052832e0f2f991",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_oslo_mfa_gov_rs_mediji_aktivnosti_predsednicki_izbori_prijavljivanje_za_glasanje_u_inostranstvu.html",
+      "finalEmails": [
+        "izbori.oslo@mfa.rs"
+      ],
+      "finalNote": null,
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129024409/https://oslo.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "reviewedOperativeSentence": "Електронским путем на имејл: izbori.oslo@mfa.rs (захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу. У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-pl-emb-main",
+      "url": "https://warsaw.mfa.gov.rs/mediji/aktivnosti/prijava-za-glasanje-na-predsednickim-izborima-nedelja-27-decembar-2026-godine",
+      "title": "ПРИЈАВA ЗА ГЛАСАЊЕ НА ПРЕДСЕДНИЧКИМ ИЗБОРИМА, недеља, 27. децембар 2026. године",
+      "observedAt": "2026-11-29T01:45:04Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-27",
+      "submissionSentences": [
+        ", својеручно потпишу и заједно са копијом важећег пасоша или важеће личне карте Републике Србије доставе захтев Амбасади (пожељно да лична карта буде очитана).",
+        "и достави га заједно са претходно попуњеним захтевом за гласање у иностранство",
+        "Пријава се доставља на следећи начин:",
+        "на имејл:",
+        "consular.warsaw@mfa.rs",
+        "(захтев са копијом личне карте или пасоша Републике Србије се доставља у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу.",
+        "У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+        "По пријему решења, Амбасада ће иста доставити подносиоцима захтева."
+      ],
+      "visibleEmails": [
+        "consular.warsaw@mfa.rs"
+      ],
+      "mailtoTargets": [
+        "consular.warsaw@mfa.rs"
+      ],
+      "snapshot": "snapshots/st-pl-emb-main.html",
+      "snapshotSha256": "6a4c606ef88349f1f341cb620a712e6142a3783374785081152f0fc9d4591f94",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_warsaw_mfa_gov_rs_mediji_aktivnosti_prijava_za_glasanje_na_predsednickim_izborima_nedelja_27_decembar_2026_godine.html",
+      "finalEmails": [
+        "consular.warsaw@mfa.rs"
+      ],
+      "finalNote": null,
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129024448/https://warsaw.mfa.gov.rs/mediji/aktivnosti/prijava-za-glasanje-na-predsednickim-izborima-nedelja-27-decembar-2026-godine",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-pt-emb-main",
+      "url": "https://lisbon.mfa.gov.rs/mediji/najave-i-obavestenja/obavestenje-o-prijavi-za-glasanje-u-inostranstvu",
+      "title": "Обавештење о пријави за гласање у иностранству",
+      "observedAt": "2026-11-29T01:39:51Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-27",
+      "submissionSentences": [
+        "Попуњен и својеручно потписан захтев, заједно са копијом важећег пасоша или личне карте Републике Србије, односно очитаном личном картом са чипом, потребно је доставити Амбасади Републике Србије у Лисабону на следећи начин:",
+        "• Електронски путем, на e-mail:",
+        "srb.emb.portugal@mfa.rs",
+        "serviaemba@netcabo.pt",
+        "Уколико се одлучите да пријаву за гласање у иностранству поднесете електронским путем, молимо да комплетну документацију доставите у облику једног скенираног документа, у PDF формату, као прилог електронске поруке (attachment), ради лакше и квалитетније обраде документације."
+      ],
+      "visibleEmails": [
+        "serviaemba@netcabo.pt",
+        "srb.emb.portugal@mfa.rs"
+      ],
+      "mailtoTargets": [
+        "serviaemba@netcabo.pt",
+        "srb.emb.portugal@mfa.rs"
+      ],
+      "snapshot": "snapshots/st-pt-emb-main.html",
+      "snapshotSha256": "b316809a9f2ef44ec1b5283bd059e794da4b4224d569bdcfbf61b5f6ee002867",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_lisbon_mfa_gov_rs_mediji_najave_i_obavestenja_obavestenje_o_prijavi_za_glasanje_u_inostranstvu.html",
+      "finalEmails": [
+        "serviaemba@netcabo.pt",
+        "srb.emb.portugal@mfa.rs"
+      ],
+      "finalNote": null,
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129024512/https://lisbon.mfa.gov.rs/mediji/najave-i-obavestenja/obavestenje-o-prijavi-za-glasanje-u-inostranstvu",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-ro-emb-main",
+      "url": "https://bucharest.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ - ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+      "observedAt": "2026-11-29T01:41:34Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-26",
+      "submissionSentences": [
+        "Попуните образац Захтева за упис у бирачки списак податка да ће бирач гласати у иностранству, својеручно потпишите и заједно са копијом важећег пасоша или важеће личне карте Републике Србије доставите Амбасади (пожељно да лична карта буде очитана).",
+        "Уколико нисте уписани у Јединствени бирачки списак, истовремено попуните и потпишите образац Захтева за упис у бирачки списак и доставите га заједно са претходно попуњеним захтевом за гласање у иностранство и копијом идентификационог документа.",
+        "Пријава се доставља на следећи начин:",
+        "- електронским путем на имејл:",
+        "srb.emb.romania@mfa.rs",
+        "consulate.bucharest@mfa.rs",
+        "(захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу.",
+        "У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+        "По пријему решења, Амбасада ће иста доставити подносиоцима захтева."
+      ],
+      "visibleEmails": [
+        "consulate.bucharest@mfa.rs",
+        "srb.emb.romania@mfa.rs"
+      ],
+      "mailtoTargets": [
+        "consulate.bucharest@mfa.rs",
+        "izbori.ottawa@mfa.rs"
+      ],
+      "snapshot": "snapshots/st-ro-emb-main.html",
+      "snapshotSha256": "c905dfb187136e8b0d34fdbe98b893ab118aa1be4e8d12e0fca11a1d8f330d17",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_bucharest_mfa_gov_rs_mediji_najave_i_obavestenja_predsednicki_izbori_prijavljivanje_za_glasanje_u_inostranstvu.html",
+      "finalEmails": [
+        "consulate.bucharest@mfa.rs",
+        "srb.emb.romania@mfa.rs"
+      ],
+      "finalNote": "The notice's visible submission address is correct, but its mailto link points to izbori.ottawa@mfa.rs; the visible address is recorded and the broken target is not used.",
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129024537/https://bucharest.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-ro-cons-temivar",
+      "url": "https://timisoara.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+      "observedAt": "2026-11-29T01:44:39Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-26",
+      "submissionSentences": [
+        "Попуните образац Захтева за упис у бирачки списак податка да ће бирач гласати у иностранству, својеручно потпишите и заједно са копијом важећег пасоша или важеће личне карте Републике Србије доставите Генералном конзулату (пожељно да лична карта буде очитана).",
+        "Уколико нисте уписани у Јединствени бирачки списак, истовремено попуните и потпишите образац Захтева за упис у бирачки списак и доставите га заједно са претходно попуњеним захтевом за гласање у иностранство и копијом идентификационог документа.",
+        "Пријава се доставља на следећи начин:",
+        "- електронским путем на имејл:",
+        "srb.cons.timisoara@mfa.rs",
+        "(захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу.",
+        "У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+        "По пријему решења, Генерални конзулат ће иста доставити подносиоцима захтева."
+      ],
+      "visibleEmails": [
+        "srb.cons.timisoara@mfa.rs"
+      ],
+      "mailtoTargets": [
+        "srb.cons.timisoara@mfa.rs"
+      ],
+      "snapshot": "snapshots/st-ro-cons-temivar.html",
+      "snapshotSha256": "b944ebbc8a323834eb0442b6a8ab7dfd96068e41ad9a785eb4ad658ccbec5f46",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_timisoara_mfa_gov_rs_mediji_aktivnosti_predsednicki_izbori_prijavljivanje_za_glasanje_u_inostranstvu.html",
+      "finalEmails": [
+        "srb.cons.timisoara@mfa.rs"
+      ],
+      "finalNote": null,
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129024607/https://timisoara.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-ru-emb-main",
+      "url": "https://moskva.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-2026-prijavljivanje-za-glasanje-u-inostranstvu",
+      "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ 2026 - ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+      "observedAt": "2026-11-29T01:39:46Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-27",
+      "submissionSentences": [
+        "Попуните образац Захтева за упис у бирачки списак податка да ће бирач гласати у иностранству, својеручно потпишите и заједно са копијом важећег пасоша или важеће личне карте Републике Србије доставите Амбасади (пожељно да лична карта буде очитана).",
+        "Уколико нисте уписани у Јединствени бирачки списак, истовремено попуните и потпишите образац Захтева за упис у бирачки списак и доставите га заједно са претходно попуњеним захтевом за гласање у иностранство и копијом идентификационог документа.",
+        "Пријава се доставља на следећи начин:",
+        "- електронским путем на имејл:",
+        "konzularno.moskva@mfa.rs",
+        "(захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу.",
+        "У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+        "По пријему решења, Амбасада ће иста доставити подносиоцима захтева."
+      ],
+      "visibleEmails": [
+        "konzularno.moskva@mfa.rs"
+      ],
+      "mailtoTargets": [
+        "srb.emb.china@mfa.rs"
+      ],
+      "snapshot": "snapshots/st-ru-emb-main.html",
+      "snapshotSha256": "5dd4484466d8277c4ec91381246e8082ae0c358aa741ebbb1064d4c928266351",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_moskva_mfa_gov_rs_mediji_najave_i_obavestenja_predsednicki_izbori_2026_prijavljivanje_za_glasanje_u_inostranstvu.html",
+      "finalEmails": [
+        "konzularno.moskva@mfa.rs"
+      ],
+      "finalNote": "The notice's visible submission address is correct, but its mailto link points to srb.emb.china@mfa.rs; the visible address is recorded and the broken target is not used.",
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129024650/https://moskva.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-2026-prijavljivanje-za-glasanje-u-inostranstvu",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-mk-emb-main",
+      "url": "https://skopje.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+      "observedAt": "2026-11-29T01:44:11Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-27",
+      "submissionSentences": [
+        "Попуните образац Захтева за упис у бирачки списак податка да ће бирач гласати у иностранству, својеручно потпишите и заједно са копијом важећег пасоша или важеће личне карте Републике Србије доставите Амбасади (пожељно да лична карта буде очитана).",
+        "Уколико нисте уписани у Јединствени бирачки списак, истовремено попуните и потпишите образац Захтева за упис у бирачки списак и доставите га заједно са претходно попуњеним захтевом за гласање у иностранство и копијом идентификационог документа.",
+        "Пријава се доставља на следећи начин:",
+        "- електронским путем на имејл:",
+        "consulate.skopje@mfa.rs",
+        "(захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу.",
+        "У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+        "По пријему решења, Амбасада ће иста доставити подносиоцима захтева."
+      ],
+      "visibleEmails": [
+        "consulate.skopje@mfa.rs"
+      ],
+      "mailtoTargets": [
+        "izbori.ottawa@mfa.rs"
+      ],
+      "snapshot": "snapshots/st-mk-emb-main.html",
+      "snapshotSha256": "928f3022cd597851f861f321f822c43edb35946066135c47e6b0ba62b90b7267",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_skopje_mfa_gov_rs_mediji_aktivnosti_predsednicki_izbori_prijavljivanje_za_glasanje_u_inostranstvu.html",
+      "finalEmails": [
+        "consulate.skopje@mfa.rs"
+      ],
+      "finalNote": "The notice's visible submission address is correct, but its mailto link points to izbori.ottawa@mfa.rs; the visible address is recorded and the broken target is not used.",
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129024725/https://skopje.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-us-emb-main",
+      "url": "https://washington.mfa.gov.rs/mediji/najave-i-obavestenja/obavestenje-o-prijavi-za-glasanje-u-inostranstvu-0",
+      "title": "Обавештење о пријави за гласање у иностранству",
+      "observedAt": "2026-11-29T01:45:10Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-26",
+      "submissionSentences": [
+        "Попуњен и својеручно потписан захтев, заједно са копијом важећег пасоша или личне карте Републике Србије, односно очитаном личном картом са чипом, потребно је доставити Амбасади Републике Србије у Вашингтону на следећи начин:",
+        "• Електронски путем, на e-mail:",
+        "izbori.washington@mfa.rs",
+        "Уколико се одлучите да пријаву за гласање у иностранству поднесете електронским путем, молимо да комплетну документацију доставите у облику једног скенираног документа, у PDF формату, као прилог електронске поруке (attachment), ради лакше и квалитетније обраде документације."
+      ],
+      "visibleEmails": [
+        "izbori.washington@mfa.rs"
+      ],
+      "mailtoTargets": [
+        "izbori.washington@mfa.rs"
+      ],
+      "snapshot": "snapshots/st-us-emb-main.html",
+      "snapshotSha256": "9b3cd38e596e03560b5cd76ce60c5e5584972d437373e814cdfb38619d42b1d2",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_washington_mfa_gov_rs_mediji_najave_i_obavestenja_obavestenje_o_prijavi_za_glasanje_u_inostranstvu_0.html",
+      "finalEmails": [
+        "izbori.washington@mfa.rs"
+      ],
+      "finalNote": null,
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129024748/https://washington.mfa.gov.rs/mediji/najave-i-obavestenja/obavestenje-o-prijavi-za-glasanje-u-inostranstvu-0",
+      "reviewedOperativeSentence": "• Електронски путем, на e-mail: izbori.washington@mfa.rs",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-us-cons-ikago",
+      "url": "https://chicago.mfa.gov.rs/mediji/najave-i-obavestenja/obavestenje-o-prijavi-za-glasanje-u-inostranstvu",
+      "title": "Обавештење о пријави за гласање у иностранству на председничким изборима у Републици Србији",
+      "observedAt": "2026-11-29T01:41:52Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-26",
+      "submissionSentences": [
+        "на све заинтересоване да пријаве пошаљу и до 4.",
+        "Попуњен и својеручно потписан захтев, заједно са копијом важећег пасоша или личне карте Републике Србије, односно очитаном личном картом са чипом, потребно је доставити Генералном конзулату РС у Чикагу на следећи начин:",
+        "искључиво на e-mail",
+        "predsednicki.izbori26@mfa.rs",
+        "Уколико се одлучите да пријаву за гласање у иностранству поднесете електронским путем, молимо да комплетну документацију доставите"
+      ],
+      "visibleEmails": [
+        "predsednicki.izbori26@mfa.rs"
+      ],
+      "mailtoTargets": [
+        "predsednicki.izbori26@mfa.rs"
+      ],
+      "snapshot": "snapshots/st-us-cons-ikago.html",
+      "snapshotSha256": "a8a1311f16b687521055795f849ae8ca040506a6b9fe6007c2d2d59dd21b66ae",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_chicago_mfa_gov_rs_mediji_najave_i_obavestenja_obavestenje_o_prijavi_za_glasanje_u_inostranstvu.html",
+      "finalEmails": [
+        "predsednicki.izbori26@mfa.rs"
+      ],
+      "finalNote": null,
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129024813/https://chicago.mfa.gov.rs/mediji/najave-i-obavestenja/obavestenje-o-prijavi-za-glasanje-u-inostranstvu",
+      "reviewedOperativeSentence": "• Електронским путем, искључиво на e-mail : predsednicki.izbori26@mfa.rs",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-us-cons-njujork",
+      "url": "https://newyork.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+      "observedAt": "2026-11-29T01:43:34Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-27",
+      "submissionSentences": [
+        "Попуните образац Захтева за упис у бирачки списак податка да ће бирач гласати у иностранству, својеручно потпишите и заједно са копијом важећег пасоша или важеће личне карте Републике Србије доставите конзулату (пожељно да лична карта буде очитана).",
+        "Уколико нисте уписани у Јединствени бирачки списак, истовремено попуните и потпишите образац Захтева за упис у бирачки списак и доставите га заједно са претходно попуњеним Захтевом за гласање у иностранство и копијом идентификационог документа.",
+        "Пријава се доставља на следећи начин:",
+        "- електронским путем на имејл:",
+        "izbori.njujork@mfa.rs",
+        "(захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу.",
+        "У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+        "По пријему решења, конзулат ће иста доставити подносиоцима захтева."
+      ],
+      "visibleEmails": [
+        "izbori.njujork@mfa.rs"
+      ],
+      "mailtoTargets": [
+        "izbori.njujork@mfa.rs"
+      ],
+      "snapshot": "snapshots/st-us-cons-njujork.html",
+      "snapshotSha256": "1bbd0227d91cd909d149840f98878f4c1045e66af273392c429415a83ffaee85",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_newyork_mfa_gov_rs_mediji_najave_i_obavestenja_predsednicki_izbori_prijavljivanje_za_glasanje_u_inostranstvu.html",
+      "finalEmails": [
+        "izbori.njujork@mfa.rs"
+      ],
+      "finalNote": null,
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129024843/https://newyork.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-sk-emb-main",
+      "url": "https://bratislava.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+      "observedAt": "2026-11-29T01:39:48Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-27",
+      "submissionSentences": [
+        "Попуните образац Захтева за упис у бирачки списак податка да ће бирач гласати у иностранству, својеручно потпишите и заједно са копијом важећег пасоша или важеће личне карте Републике Србије доставите Амбасади (пожељно да лична карта буде очитана).",
+        "Уколико нисте уписани у Јединствени бирачки списак, истовремено попуните и потпишите образац Захтева за упис у бирачки списак и доставите га заједно са претходно попуњеним захтевом за гласање у иностранство и копијом идентификационог документа.",
+        "Пријава се доставља на следећи начин:",
+        "- електронским путем на имејл:",
+        "izbori.bratislava@mfa.rs",
+        "(захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу.",
+        "У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+        "По пријему решења, Амбасада ће иста доставити подносиоцима захтева."
+      ],
+      "visibleEmails": [
+        "izbori.bratislava@mfa.rs"
+      ],
+      "mailtoTargets": [
+        "izbori.bratislava@mfa.rs"
+      ],
+      "snapshot": "snapshots/st-sk-emb-main.html",
+      "snapshotSha256": "906f6fcf00cdb5a3b0c70b0cf1d577e94b523ffae35d9ba73b594840ab2f607e",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_bratislava_mfa_gov_rs_mediji_aktivnosti_predsednicki_izbori_prijavljivanje_za_glasanje_u_inostranstvu.html",
+      "finalEmails": [
+        "izbori.bratislava@mfa.rs"
+      ],
+      "finalNote": null,
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129024907/https://bratislava.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "reviewedOperativeSentence": "- електронским путем на имејл: izbori.bratislava@mfa.rs (захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу. У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-si-emb-main",
+      "url": "https://ljubljana.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+      "observedAt": "2026-11-29T01:42:47Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-26",
+      "submissionSentences": [
+        "Попуните образац Захтева за упис у бирачки списак податка да ће бирач гласати у иностранству, својеручно потпишите и заједно са копијом важећег пасоша или важеће личне карте Републике Србије доставите Амбасади (пожељно да лична карта буде очитана).",
+        "Уколико нисте уписани у Јединствени бирачки списак, истовремено попуните и потпишите образац Захтева за упис у бирачки списак и доставите га заједно са претходно попуњеним захтевом за гласање у иностранство и копијом идентификационог документа.",
+        "Пријава се доставља на следећи начин:",
+        "- електронским путем на имејл:",
+        "izbori.ljubljana@mfa.rs",
+        "(захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу.",
+        "У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+        "По пријему решења, Амбасада ће иста доставити подносиоцима захтева."
+      ],
+      "visibleEmails": [
+        "izbori.ljubljana@mfa.rs"
+      ],
+      "mailtoTargets": [
+        "izbori.ljubljana@mfa.rs"
+      ],
+      "snapshot": "snapshots/st-si-emb-main.html",
+      "snapshotSha256": "e8e4756a10906eb90f11bee5201bc679957bee9ffe7a27490b4e297b4e81e1e1",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_ljubljana_mfa_gov_rs_mediji_najave_i_obavestenja_predsednicki_izbori_prijavljivanje_za_glasanje_u_inostranstvu.html",
+      "finalEmails": [
+        "izbori.ljubljana@mfa.rs"
+      ],
+      "finalNote": null,
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129024956/https://ljubljana.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "reviewedOperativeSentence": "- електронским путем на имејл: izbori.ljubljana@mfa.rs (захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу. У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-tz-emb-main",
+      "url": "https://nairobi.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+      "observedAt": "2026-11-29T01:43:16Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-27",
+      "submissionSentences": [
+        "Попуните образац Захтев за упис у јединствени бирачки списак податка о томе да ће бирач гласати у иностранству, својеручно потпишите и заједно са копијом важећег пасоша или важеће личне карте Републике Србије доставите Амбасади (пожељно да лична карта буде очитана).",
+        "Уколико нисте уписани у Јединствени бирачки списак, истовремено попуните и потпишите образац Захтева за упис у бирачки списак и доставите га заједно са претходно попуњеним захтевом за гласање у иностранство и копијом идентификационог документа.",
+        "Пријава се доставља на следећи начин:",
+        "- електронским путем на имејл:",
+        "srb.consular.kenya@mfa.rs",
+        "(захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу.",
+        "У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+        "По пријему решења, Амбасада ће иста доставити подносиоцима захтева."
+      ],
+      "visibleEmails": [
+        "srb.consular.kenya@mfa.rs"
+      ],
+      "mailtoTargets": [
+        "srb.consular.kenya@mfa.rs"
+      ],
+      "snapshot": "snapshots/st-ke-emb-main.html",
+      "snapshotSha256": "1de76adb94dd94b642258f78ce7086ce0c6235291415f5ea14a19618bbeea22d",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_nairobi_mfa_gov_rs_mediji_najave_i_obavestenja_predsednicki_izbori_prijavljivanje_za_glasanje_u_inostranstvu.html",
+      "finalEmails": [
+        "srb.consular.kenya@mfa.rs"
+      ],
+      "finalNote": null,
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129023241/https://nairobi.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-tn-emb-main",
+      "url": "https://tunis.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+      "observedAt": "2026-11-29T01:40:27Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-27",
+      "submissionSentences": [
+        "Попуните образац Захтева за упис у бирачки списак податка да ће бирач гласати у иностранству, својеручно потпишите и заједно са копијом важећег пасоша или важеће личне карте Републике Србије доставите Амбасади (пожељно да лична карта буде очитана).",
+        "Уколико нисте уписани у Јединствени бирачки списак, истовремено попуните и потпишите образац Захтева за упис у бирачки списак и доставите га заједно са претходно попуњеним захтевом за гласање у иностранство и копијом идентификационог документа.",
+        "Пријава се доставља на следећи начин:",
+        "- електронским путем на имејл:",
+        "amb.serbia@gnet.tn",
+        "(захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу.",
+        "У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+        "По пријему решења, Амбасада ће иста доставити подносиоцима захтева."
+      ],
+      "visibleEmails": [
+        "amb.serbia@gnet.tn"
+      ],
+      "mailtoTargets": [
+        "amb.serbia@gnet.tn"
+      ],
+      "snapshot": "snapshots/st-tn-emb-main.html",
+      "snapshotSha256": "141f6e4c7620f5db746d1f18ba40604fd9ed30d1e5d52c08b266bd54d3be46bc",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_tunis_mfa_gov_rs_mediji_aktivnosti_predsednicki_izbori_prijavljivanje_za_glasanje_u_inostranstvu.html",
+      "finalEmails": [
+        "amb.serbia@gnet.tn"
+      ],
+      "finalNote": null,
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129025020/https://tunis.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-tr-emb-main",
+      "url": "https://ankara.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+      "observedAt": "2026-11-29T01:40:49Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-27",
+      "submissionSentences": [
+        "Попуните образац Захтева за упис у бирачки списак податка да ће бирач гласати у иностранству, својеручно потпишите и заједно са копијом важећег пасоша или важеће личне карте Републике Србије доставите Амбасади (пожељно да лична карта буде очитана).",
+        "Уколико нисте уписани у Јединствени бирачки списак, истовремено попуните и потпишите образац Захтева за упис у бирачки списак и доставите га заједно са претходно попуњеним захтевом за гласање у иностранство и копијом идентификационог документа.",
+        "Пријава се доставља на следећи начин:",
+        "- електронским путем на имејл:",
+        "consular.srb.ankara@gmail.com",
+        "(захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу.",
+        "У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+        "По пријему решења, Амбасада ће иста доставити подносиоцима захтева."
+      ],
+      "visibleEmails": [
+        "consular.srb.ankara@gmail.com"
+      ],
+      "mailtoTargets": [
+        "consular.srb.ankara@gmail.com"
+      ],
+      "snapshot": "snapshots/st-tr-emb-main.html",
+      "snapshotSha256": "2c4e9f580c52e9b87a8d548777d5906e6b15601db0aa34f96576cdacf0166aad",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_ankara_mfa_gov_rs_mediji_najave_i_obavestenja_predsednicki_izbori_prijavljivanje_za_glasanje_u_inostranstvu.html",
+      "finalEmails": [
+        "consular.srb.ankara@gmail.com"
+      ],
+      "finalNote": null,
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129025044/https://ankara.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "reviewedOperativeSentence": "- електронским путем на имејл: consular.srb.ankara@gmail.com (захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу. У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-tr-cons-istanbul",
+      "url": "https://istanbul.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+      "observedAt": "2026-11-29T01:42:33Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-27",
+      "submissionSentences": [
+        "Попуните образац Захтева за упис у бирачки списак податка да ће бирач гласати у иностранству, својеручно потпишите и заједно са копијом важећег пасоша или важеће личне карте Републике Србије доставите Амбасади (пожељно да лична карта буде очитана).",
+        "Уколико нисте уписани у Јединствени бирачки списак, истовремено попуните и потпишите образац Захтева за упис у бирачки списак и доставите га заједно са претходно попуњеним захтевом за гласање у иностранство и копијом идентификационог документа.",
+        "Пријава се доставља на следећи начин:",
+        "- електронским путем на имејл:",
+        "konzulat.istanbul@mfa.rs",
+        "(захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу.",
+        "У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+        "По пријему решења, Генерални конзулат ће иста доставити подносиоцима захтева."
+      ],
+      "visibleEmails": [
+        "konzulat.istanbul@mfa.rs"
+      ],
+      "mailtoTargets": [
+        "konzulat.istanbul@mfa.rs"
+      ],
+      "snapshot": "snapshots/st-tr-cons-istanbul.html",
+      "snapshotSha256": "8fe3382903cfd15e4f228960469c2692d34db878f333b95a77c14e8acc847db1",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_istanbul_mfa_gov_rs_mediji_aktivnosti_predsednicki_izbori_prijavljivanje_za_glasanje_u_inostranstvu.html",
+      "finalEmails": [
+        "konzulat.istanbul@mfa.rs"
+      ],
+      "finalNote": null,
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129025108/https://istanbul.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-ae-emb-main",
+      "url": "https://abudhabi.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-2026-prijavljivanje-za-glasanje-u-inostranstvu",
+      "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ 2026 - Пријављивање за гласање у иностранству",
+      "observedAt": "2026-11-29T01:40:49Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-27",
+      "submissionSentences": [
+        "Попуните образац Захтева за упис у бирачки списак податка да ће бирач гласати у иностранству, својеручно потпишите и заједно са копијом важећег пасоша или важеће личне карте Републике Србије доставите Амбасади (пожељно да лична карта буде очитана).",
+        "Уколико нисте уписани у Јединствени бирачки списак, истовремено попуните и потпишите образац Захтева за упис у бирачки списак и доставите га заједно са претходно попуњеним захтевом за гласање у иностранство и копијом идентификационог документа.",
+        "Пријава се доставља на следећи начин:",
+        "- електронским путем на имејл:",
+        "izbori.abudhabi@mfa.rs",
+        "(захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу.",
+        "У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+        "По пријему решења, Амбасада ће иста доставити подносиоцима захтева."
+      ],
+      "visibleEmails": [
+        "izbori.abudhabi@mfa.rs"
+      ],
+      "mailtoTargets": [
+        "izbori.abudhabi@mfa.rs"
+      ],
+      "snapshot": "snapshots/st-ae-emb-main.html",
+      "snapshotSha256": "534219f4f7c31d6e0fbe8e91e47c31dcfa80969ae12bf9365f15d0dffc1bea72",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_abudhabi_mfa_gov_rs_mediji_aktivnosti_predsednicki_izbori_2026_prijavljivanje_za_glasanje_u_inostranstvu.html",
+      "finalEmails": [
+        "izbori.abudhabi@mfa.rs"
+      ],
+      "finalNote": null,
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129025132/https://abudhabi.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-2026-prijavljivanje-za-glasanje-u-inostranstvu",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-gb-emb-main",
+      "url": "https://london.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+      "observedAt": "2026-11-29T01:39:45Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-26",
+      "submissionSentences": [
+        "Попуните образац Захтева за упис у бирачки списак податка да ће бирач гласати у иностранству, својеручно потпишите и заједно са копијом важећег пасоша или важеће личне карте Републике Србије доставите Амбасади (пожељно да лична карта буде очитана).",
+        "Уколико нисте уписани у Јединствени бирачки списак, истовремено попуните и потпишите образац Захтева за упис у бирачки списак и доставите га заједно са претходно попуњеним захтевом за гласање у иностранству и копијом идентификационог документа.",
+        "Пријава се доставља искључиво на један од следећих начина:",
+        "електронским путем искључиво на имејл:",
+        "izbori.london@mfa.rs",
+        "(захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату као прилог имејла; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу, у наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+        "Пријаве које нису достављене на један од наведених начина неће се сматрати поднетим и неће бити процесуирани.",
+        "По пријему решења, Амбасада ће иста доставити подносиоцима захтева."
+      ],
+      "visibleEmails": [
+        "izbori.london@mfa.rs"
+      ],
+      "mailtoTargets": [
+        "izbori.london@mfa.rs"
+      ],
+      "snapshot": "snapshots/st-gb-emb-main.html",
+      "snapshotSha256": "672994abde369cd9d875a5c1c09f4efc69d57a9cd1c4cf75fe31cd9d71edcd8b",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_london_mfa_gov_rs_mediji_najave_i_obavestenja_predsednicki_izbori_prijavljivanje_za_glasanje_u_inostranstvu.html",
+      "finalEmails": [
+        "izbori.london@mfa.rs"
+      ],
+      "finalNote": null,
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129025157/https://london.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-fi-emb-main",
+      "url": "https://helsinki.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ: пријављивање за гласање у иностранству",
+      "observedAt": "2026-11-29T01:42:21Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-26",
+      "submissionSentences": [
+        "Попуните образац Захтева за упис у бирачки списак податка да ће бирач гласати у иностранству, својеручно потпишите и заједно са копијом важећег пасоша или важеће личне карте Републике Србије доставите Амбасади (пожељно да лична карта буде очитана).",
+        "Уколико нисте уписани у Јединствени бирачки списак, истовремено попуните и потпишите образац Захтева за упис у бирачки списак и доставите га заједно са претходно попуњеним захтевом за гласање у иностранство и копијом идентификационог документа.",
+        "Пријава се доставља на следећи начин:",
+        "- електронским путем на имејл:",
+        "info@serbianembassy.fi",
+        "(захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу.",
+        "У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+        "По пријему решења, Амбасада ће иста доставити подносиоцима захтева."
+      ],
+      "visibleEmails": [
+        "info@serbianembassy.fi"
+      ],
+      "mailtoTargets": [
+        "info@serbianembassy.fi"
+      ],
+      "snapshot": "snapshots/st-fi-emb-main.html",
+      "snapshotSha256": "c92693c7a51e8dc063ba88712b202416929aaf688d5b37a9104ac8bb607f566d",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_helsinki_mfa_gov_rs_mediji_najave_i_obavestenja_predsednicki_izbori_prijavljivanje_za_glasanje_u_inostranstvu.html",
+      "finalEmails": [
+        "info@serbianembassy.fi"
+      ],
+      "finalNote": null,
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129025221/https://helsinki.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-fr-emb-main-paris-mfa-gov-rs",
+      "url": "https://paris.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+      "observedAt": "2026-11-29T01:40:07Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-27",
+      "submissionSentences": [
+        "Србије у Паризу, уколико је могуће пријаве доставите до 4.",
+        "Попуните образац Захтева за упис у бирачки списак податка да ће бирач гласати у иностранству, својеручно потпишите и заједно са копијом важећег пасоша или важеће личне карте Републике Србије доставите Амбасади (пожељно да лична карта буде очитана).",
+        "Уколико нисте уписани у Јединствени бирачки списак, истовремено попуните и потпишите образац Захтева за упис у бирачки списак и доставите га заједно са претходно попуњеним захтевом за гласање у иностранство и копијом идентификационог документа.",
+        "Пријава се доставља на следећи начин:",
+        "- електронским путем на имејл:",
+        "predsednicki.izbori-pariz@mfa.rs",
+        "- захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу.",
+        "У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи;",
+        "Захтев и копију личног идентификационог документа потребно је доставити у ПДФ формату, по могућности у оквиру једног документа."
+      ],
+      "visibleEmails": [
+        "predsednicki.izbori-pariz@mfa.rs"
+      ],
+      "mailtoTargets": [
+        "predsednicki.izbori-pariz@mfa.rs"
+      ],
+      "snapshot": "snapshots/st-fr-emb-main-paris-mfa-gov-rs.html",
+      "snapshotSha256": "d96b534db5190eabf3146d723358e67b23afeac8b53b7b86ef353d12d8bc0187",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_paris_mfa_gov_rs_mediji_aktivnosti_predsednicki_izbori_prijavljivanje_za_glasanje_u_inostranstvu.html",
+      "finalEmails": [
+        "predsednicki.izbori-pariz@mfa.rs"
+      ],
+      "finalNote": null,
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129025325/https://paris.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "reviewedOperativeSentence": "- електронским путем на имејл: predsednicki.izbori-pariz@mfa.rs",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-fr-cons-strazbur",
+      "url": "https://strasbourg.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu-0",
+      "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+      "observedAt": "2026-11-29T01:40:11Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-27",
+      "submissionSentences": [
+        "Попуните образац Захтева за упис у бирачки списак податка да ће бирач гласати у иностранству, својеручно потпишите и заједно са копијом важећег пасоша или важеће личне карте Републике Србије доставите Генералном конзулату (пожељно да лична карта буде очитана).",
+        "Уколико нисте уписани у Јединствени бирачки списак, истовремено попуните и потпишите образац Захтева за упис у бирачки списак и доставите га заједно са претходно попуњеним захтевом за гласање у иностранство и копијом идентификационог документа.",
+        "Пријава се доставља на следећи начин:",
+        "- електронским путем на имејл:",
+        "izbori.strazbur@mfa.rs",
+        "(захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу.",
+        "У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+        "По пријему решења, конзулат ће иста доставити подносиоцима захтева."
+      ],
+      "visibleEmails": [
+        "izbori.strazbur@mfa.rs"
+      ],
+      "mailtoTargets": [
+        "izbori.njujork@mfa.rs"
+      ],
+      "snapshot": "snapshots/st-fr-cons-strazbur.html",
+      "snapshotSha256": "d11d5a31f946d07551bda7781c62fba6cb5830f3256b3e9daf0515988683803d",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_strasbourg_mfa_gov_rs_mediji_aktivnosti_predsednicki_izbori_prijavljivanje_za_glasanje_u_inostranstvu_0.html",
+      "finalEmails": [
+        "izbori.strazbur@mfa.rs"
+      ],
+      "finalNote": "The notice's visible submission address is correct, but its mailto link points to izbori.njujork@mfa.rs; the visible address is recorded and the broken target is not used.",
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129025408/https://strasbourg.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu-0",
+      "reviewedOperativeSentence": "- електронским путем на имејл: izbori.strazbur@mfa.rs (захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу. У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-nl-emb-main",
+      "url": "https://thehague.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-27-decembra-2026-godine",
+      "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ 27. ДЕЦЕМБРА 2026. ГОДИНЕ",
+      "observedAt": "2026-11-29T01:44:34Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-26",
+      "submissionSentences": [
+        "Попуњен и својеручно потписан захтев, заједно са копијом важећег пасоша или личне карте Републике Србије са јасно видним ЈМБГ (јединственим матичним бројем грађанина), односно очитаном личном картом са чипом, потребно је доставити Амбасади Републике Србије у Хагу на следећи начин:",
+        "• Електронским путем, на e-mail:",
+        "izbori.hag@mfa.rs",
+        "Уколико се одлучите да пријаву за гласање у иностранству поднесете електронским путем, молимо да комплетну документацију доставите у облику једног скенираног документа, у PDF формату, као прилог електронске поруке (attachment), ради лакше и квалитетније обраде документације."
+      ],
+      "visibleEmails": [
+        "izbori.hag@mfa.rs"
+      ],
+      "mailtoTargets": [
+        "izbori.hag@mfa.rs"
+      ],
+      "snapshot": "snapshots/st-nl-emb-main.html",
+      "snapshotSha256": "19b35af7fbac38a14f2dddc13cb8f4ae02a82ad7bca0993bcbeaace44eb13bd6",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_thehague_mfa_gov_rs_mediji_aktivnosti_predsednicki_izbori_27_decembra_2026_godine.html",
+      "finalEmails": [
+        "izbori.hag@mfa.rs"
+      ],
+      "finalNote": null,
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129025433/https://thehague.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-27-decembra-2026-godine",
+      "reviewedOperativeSentence": "• Електронским путем, на e-mail: izbori.hag@mfa.rs",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-hr-emb-main",
+      "url": "https://zagreb.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+      "observedAt": "2026-11-29T01:45:38Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-27",
+      "submissionSentences": [
+        "Попуните образац Захтева за упис у бирачки списак податка да ће бирач гласати у иностранству, својеручно потпишите и заједно са копијом важећег пасоша или важеће личне карте Републике Србије доставите Амбасади (пожељно да лична карта буде очитана).",
+        "Уколико нисте уписани у Јединствени бирачки списак, истовремено попуните и потпишите образац Захтева за упис у бирачки списак и доставите га заједно са претходно попуњеним захтевом за гласање у иностранство и копијом идентификационог документа.",
+        "Пријава се доставља на следећи начин:",
+        "eлектронским путем на имејл:",
+        "konzularno.zagreb@mfa.rs",
+        "(захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу.",
+        "У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+        "По пријему решења, Амбасада ће иста доставити подносиоцима захтева."
+      ],
+      "visibleEmails": [
+        "konzularno.zagreb@mfa.rs"
+      ],
+      "mailtoTargets": [
+        "konzularno.zagreb@mfa.rs"
+      ],
+      "snapshot": "snapshots/st-hr-emb-main.html",
+      "snapshotSha256": "8814fffd5b8014ddc92282df512c7c7e5a3d051658419d409bdb7fa64d75a8fd",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_zagreb_mfa_gov_rs_mediji_aktivnosti_predsednicki_izbori_prijavljivanje_za_glasanje_u_inostranstvu.html",
+      "finalEmails": [
+        "konzularno.zagreb@mfa.rs"
+      ],
+      "finalNote": null,
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129025457/https://zagreb.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-hr-cons-rijeka",
+      "url": "https://rijeka.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ - ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+      "observedAt": "2026-11-29T01:43:55Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-26",
+      "submissionSentences": [
+        "Попуните образац Захтева за упис у бирачки списак податка да ће бирач гласати у иностранству, својеручно потпишите и заједно са копијом важећег пасоша или важеће личне карте Републике Србије доставите Генералном конзулату (пожељно да лична карта буде очитана).",
+        "Уколико нисте уписани у Јединствени бирачки списак, истовремено попуните и потпишите образац Захтева за упис у бирачки списак и доставите га заједно са претходно попуњеним захтевом за гласање у иностранство и копијом идентификационог документа.",
+        "Пријава се доставља на следећи начин:",
+        "на имејл",
+        "izboririjeka2026@gmail.com",
+        "(пожељно је да се захтев са копијом идентификационог документа достави у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу.",
+        "У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+        "По пријему решења, Генерални конзулат ће иста доставити подносиоцима захтева."
+      ],
+      "visibleEmails": [
+        "izboririjeka2026@gmail.com"
+      ],
+      "mailtoTargets": [
+        "izboririjeka2026@gmail.com"
+      ],
+      "snapshot": "snapshots/st-hr-cons-rijeka.html",
+      "snapshotSha256": "61d5a16687412531e5df8b06e105477cfbe2d87fe323a07e1d0c38f42cfaea48",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_rijeka_mfa_gov_rs_mediji_najave_i_obavestenja_predsednicki_izbori_prijavljivanje_za_glasanje_u_inostranstvu.html",
+      "finalEmails": [
+        "izboririjeka2026@gmail.com"
+      ],
+      "finalNote": null,
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129025528/https://rijeka.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-hr-cons-vukovar",
+      "url": "https://vukovar.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+      "observedAt": "2026-11-29T01:45:05Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-27",
+      "submissionSentences": [
+        "Попуните образац Захтева за упис у бирачки списак податка да ће бирач гласати у иностранству, својеручно потпишите и заједно са копијом важећег пасоша Републике Србије или важеће личне карте Републике Србије доставите Генералном конзулату (пожељно да лична карта буде очитана).",
+        "Уколико нисте уписани у Јединствени бирачки списак, истовремено попуните и потпишите образац Захтева за упис у бирачки списак и доставите га заједно са претходно попуњеним захтевом за гласање у иностранство и копијом идентификационог документа.",
+        "Пријава се доставља на следећи начин:",
+        "- електронским путем на имејл:",
+        "generalni.konzulat@gk-srbije-vukovar.hr",
+        "(захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу.",
+        "У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+        "(Захтеви достављени поштом ће бити обрађени уколико достављач поште исту достави најкасније до 5.",
+        "Због кратког рока пријаве препоручујемо доставу на имејл или лично у Генерални конзулат).",
+        "По пријему решења, Генерални конзулат ће иста доставити подносиоцима захтева."
+      ],
+      "visibleEmails": [
+        "generalni.konzulat@gk-srbije-vukovar.hr"
+      ],
+      "mailtoTargets": [
+        "generalni.konzulat@gk-srbije-vukovar.hr"
+      ],
+      "snapshot": "snapshots/st-hr-cons-vukovar.html",
+      "snapshotSha256": "b1f78bb2cdedfc1ae3086fd16d24232ddb3a8c9076947bca32ed605b7a4b394c",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_vukovar_mfa_gov_rs_mediji_najave_i_obavestenja_predsednicki_izbori_prijavljivanje_za_glasanje_u_inostranstvu.html",
+      "finalEmails": [
+        "generalni.konzulat@gk-srbije-vukovar.hr"
+      ],
+      "finalNote": null,
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129025604/https://vukovar.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-me-emb-main",
+      "url": "https://podgorica.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-u-srbiji-prijavljivanje-za-glasanje",
+      "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ У СРБИЈИ- ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ",
+      "observedAt": "2026-11-29T01:43:37Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-27",
+      "submissionSentences": [
+        "Попуните образац Захтева за упис у бирачки списак податка да ће бирач гласати у иностранству, својеручно потпишите и заједно са копијом важећег пасоша или важеће личне карте Републике Србије доставите Амбасади (пожељно да лична карта буде очитана).",
+        "Уколико нисте уписани у Јединствени бирачки списак, истовремено попуните и потпишите образац Захтева за упис у бирачки списак и доставите га заједно са претходно попуњеним захтевом за гласање у иностранство и копијом идентификационог документа.",
+        "Пријава се доставља на следећи начин:",
+        "- електронским путем на имејл:",
+        "konzularno.podgorica@mfa.rs",
+        "(захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу.",
+        "У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+        "По пријему решења, Амбасада ће иста доставити подносиоцима захтева."
+      ],
+      "visibleEmails": [
+        "konzularno.podgorica@mfa.rs"
+      ],
+      "mailtoTargets": [
+        "konzularno.podgorica@mfa.rs"
+      ],
+      "snapshot": "snapshots/st-me-emb-main.html",
+      "snapshotSha256": "b56967f9591123cc7a0ebb7624fd55f295c252956753e48bd6e1084f5ce80869",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_podgorica_mfa_gov_rs_mediji_aktivnosti_predsednicki_izbori_u_srbiji_prijavljivanje_za_glasanje.html",
+      "finalEmails": [
+        "konzularno.podgorica@mfa.rs"
+      ],
+      "finalNote": null,
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129025628/https://podgorica.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-u-srbiji-prijavljivanje-za-glasanje",
+      "reviewedOperativeSentence": "- електронским путем на имејл: konzularno.podgorica@mfa.rs (захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу. У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-me-cons-hercegnovi",
+      "url": "https://hercegnovi.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-u-srbiji-prijavljivanje-za-glasanje",
+      "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ У СРБИЈИ - ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ",
+      "observedAt": "2026-11-29T01:42:21Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-27",
+      "submissionSentences": [
+        "Попуните образац Захтева за упис у бирачки списак податка да ће бирач гласати у иностранству, својеручно потпишите и заједно са копијом важећег пасоша или важеће личне карте Републике Србије доставите Генералном конзулату (пожељно да лична карта буде очитана).",
+        "Уколико нисте уписани у Јединствени бирачки списак, истовремено попуните и потпишите образац Захтева за упис у бирачки списак и доставите га заједно са претходно попуњеним захтевом за гласање у иностранство и копијом идентификационог документа.",
+        "Пријава се доставља на следећи начин:",
+        "- електронским путем на имејл:",
+        "gkh.novi@mfa.rs",
+        "(захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу.",
+        "У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+        "По пријему решења, Генерални конзулат ће иста доставити подносиоцима захтева."
+      ],
+      "visibleEmails": [
+        "gkh.novi@mfa.rs"
+      ],
+      "mailtoTargets": [
+        "gkh.novi@mfa.rs"
+      ],
+      "snapshot": "snapshots/st-me-cons-hercegnovi.html",
+      "snapshotSha256": "bcfec20470ca65a28e034fa5104f97830a9254eb8d94f78520c464346ad7f212",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_hercegnovi_mfa_gov_rs_mediji_aktivnosti_predsednicki_izbori_u_srbiji_prijavljivanje_za_glasanje.html",
+      "finalEmails": [
+        "gkh.novi@mfa.rs"
+      ],
+      "finalNote": null,
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129025701/https://hercegnovi.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-u-srbiji-prijavljivanje-za-glasanje",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-cz-emb-main",
+      "url": "https://prague.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+      "observedAt": "2026-11-29T01:40:07Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-27",
+      "submissionSentences": [
+        "Попуните образац Захтева за упис у бирачки списак података да ће бирач гласати у иностранству, својеручно потпишите и заједно са копијом важећег пасоша или важеће личне карте Републике Србије доставите Амбасади (пожељно да лична карта буде очитана).",
+        "Уколико нисте уписани у Јединствени бирачки спиак, истовремено попуните и потпишите образац Захтева за упис у бирачки списак и доставите заједно са претходно попуњеним Захтевом за гласање у иностранству и копијом идентификационог документа.",
+        "Пријава се доставља на следећи начин:",
+        "на имејл адресу",
+        "konzularno.prag@mfa.rs",
+        "(У наслов имејл поруке обавезно навести име и презиме лица на које се пријава односи; захтев са копијом идентификационг документа се доставља у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном мејлу).",
+        "Уколико наредног радног дана до 12,00 часова, након достављања захтева путем мејла, не добијете повратну поруку да је Ваш захтев запримљен, молимо Вас да нас контактирате на број телефона +420 257 533 949.",
+        "По пријему решења, Амбасада ће иста доставити подносиоцима захтева."
+      ],
+      "visibleEmails": [
+        "konzularno.prag@mfa.rs"
+      ],
+      "mailtoTargets": [
+        "konzularno.prag@mfa.rs"
+      ],
+      "snapshot": "snapshots/st-cz-emb-main.html",
+      "snapshotSha256": "45f586b6bfe417a1f2275a44e9950cc9bbfdfb5b0d4d159b3d17ba3eb9c9b214",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_prague_mfa_gov_rs_mediji_aktivnosti_predsednicki_izbori_prijavljivanje_za_glasanje_u_inostranstvu.html",
+      "finalEmails": [
+        "konzularno.prag@mfa.rs"
+      ],
+      "finalNote": null,
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129025806/https://prague.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-ch-emb-main",
+      "url": "https://berne.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – пријављивање за гласање у иностранству",
+      "observedAt": "2026-11-29T01:41:22Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-27",
+      "submissionSentences": [
+        "Попуните образац Захтева за упис у бирачки списак податка да ће бирач гласати у иностранству, својеручно потпишите и заједно са копијом важећег пасоша или важеће личне карте Републике Србије доставите Амбасади (пожељно да лична карта буде очитана).",
+        "Уколико нисте уписани у Јединствени бирачки списак, истовремено попуните и потпишите образац Захтева за упис у бирачки списак и доставите га заједно са претходно попуњеним захтевом за гласање у иностранство и копијом идентификационог документа.",
+        "Пријава се доставља на следећи начин:",
+        "- електронским путем на имејл:",
+        "izbori.bern@mfa.rs",
+        "(захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу.",
+        "У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+        "По пријему решења, Амбасада ће иста доставити подносиоцима захтева."
+      ],
+      "visibleEmails": [
+        "izbori.bern@mfa.rs"
+      ],
+      "mailtoTargets": [
+        "izbori.bern@mfa.rs"
+      ],
+      "snapshot": "snapshots/st-ch-emb-main.html",
+      "snapshotSha256": "68651b63215065694c2f2b0a8b96d9d9b174cca7f867822ae5ce1bbc24eb1aab",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_berne_mfa_gov_rs_mediji_aktivnosti_predsednicki_izbori_prijavljivanje_za_glasanje_u_inostranstvu.html",
+      "finalEmails": [
+        "izbori.bern@mfa.rs"
+      ],
+      "finalNote": null,
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129025829/https://berne.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "reviewedOperativeSentence": "- електронским путем на имејл: izbori.bern@mfa.rs (захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу. У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-ch-cons-cirih",
+      "url": "https://zurich.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+      "observedAt": "2026-11-29T01:40:28Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-27",
+      "submissionSentences": [
+        "Попуните образац Захтева за упис у бирачки списак податка да ће бирач гласати у иностранству, својеручно потпишите и заједно са копијом важећег пасоша или важеће личне карте Републике Србије доставите Генералном конзулату (пожељно да лична карта буде очитана).",
+        "Уколико нисте уписани у Јединствени бирачки списак, истовремено попуните и потпишите образац Захтева за упис у бирачки списак и доставите га заједно са претходно попуњеним захтевом за гласање у иностранство и копијом идентификационог документа.",
+        "Пријава се доставља на следећи начин:",
+        "- електронским путем на имејл:",
+        "izbori.cirih@mfa.rs",
+        "(захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу.",
+        "У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+        "По пријему решења, Генерални конзулат ће иста доставити подносиоцима захтева."
+      ],
+      "visibleEmails": [
+        "izbori.cirih@mfa.rs"
+      ],
+      "mailtoTargets": [
+        "izbori.cirih@mfa.rs"
+      ],
+      "snapshot": "snapshots/st-ch-cons-cirih.html",
+      "snapshotSha256": "cc0ea0ec9fec093c3583353fa0d2dfa3aa434c8c48c00d271e7a0b6a19c6ad4b",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_zurich_mfa_gov_rs_mediji_aktivnosti_predsednicki_izbori_prijavljivanje_za_glasanje_u_inostranstvu.html",
+      "finalEmails": [
+        "izbori.cirih@mfa.rs"
+      ],
+      "finalNote": null,
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261128183243/https://zurich.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "reviewedOperativeSentence": "- електронским путем на имејл: izbori.cirih@mfa.rs (захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу. У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-se-emb-main",
+      "url": "https://stockholm.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "title": "Расписани избори за председника Републике Србије",
+      "observedAt": "2026-11-29T01:44:21Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-26",
+      "submissionSentences": [
+        "Попуните образац Захтева за упис у бирачки списак податка да ће бирач гласати у иностранству, својеручно потпишите и заједно са копијом важећег пасоша или важеће личне карте Републике Србије доставите Амбасади (пожељно да лична карта буде очитана).",
+        "Уколико нисте уписани у Јединствени бирачки списак, истовремено попуните и потпишите образац Захтева за упис у бирачки списак и доставите га заједно са претходно попуњеним захтевом за гласање у иностранство и копијом идентификационог документа.",
+        "Пријава се доставља на следећи начин:",
+        "електронским путем на имејл:",
+        "izbori.se@mfa.rs",
+        "(захтев са копијом идентификационог документа се доставља у",
+        "; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу.",
+        "У наслову имејл поруке",
+        "По пријему решења, Амбасада ће иста доставити подносиоцима захтева."
+      ],
+      "visibleEmails": [
+        "izbori.se@mfa.rs"
+      ],
+      "mailtoTargets": [
+        "izbori.se@mfa.rs"
+      ],
+      "snapshot": "snapshots/st-se-emb-main.html",
+      "snapshotSha256": "5a37f2a51c7d8e3f2d996bbe0dcec02817c2aae182919ba368c3d0f4cf95d13e",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_stockholm_mfa_gov_rs_mediji_najave_i_obavestenja_predsednicki_izbori_prijavljivanje_za_glasanje_u_inostranstvu.html",
+      "finalEmails": [
+        "izbori.se@mfa.rs"
+      ],
+      "finalNote": null,
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129025911/https://stockholm.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-es-emb-main",
+      "url": "https://madrid.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+      "observedAt": "2026-11-29T01:42:56Z",
+      "snapshotFetchedAt": null,
+      "publicationDate": "2026-11-27",
+      "submissionSentences": [
+        "Попуните образац Захтева за упис у бирачки списак податка да ће бирач гласати у иностранству, својеручно потпишите и заједно са копијом важећег пасоша или важеће личне карте Републике Србије доставите Амбасади (пожељно да лична карта буде очитана).",
+        "Уколико нисте уписани у Јединствени бирачки списак, истовремено попуните и потпишите образац Захтева за упис у бирачки списак и доставите га заједно са претходно попуњеним захтевом за гласање у иностранство и копијом идентификационог документа.",
+        "Пријава се доставља на следећи начин:",
+        "- електронским путем на имејл:",
+        "izborizapr.madrid@mfa.rs",
+        "(захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу.",
+        "У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+        "По пријему решења, Амбасада ће иста доставити подносиоцима захтева."
+      ],
+      "visibleEmails": [
+        "izborizapr.madrid@mfa.rs"
+      ],
+      "mailtoTargets": [
+        "izborizapr.madrid@mfa.rs"
+      ],
+      "snapshot": "snapshots/st-es-emb-main.html",
+      "snapshotSha256": "ef766730508fac991b8009c8af819f5754974bed3f2f515a80e19ae27d81bedb",
+      "sourceCachePath": "tmp/presidential-2026/cache/https_madrid_mfa_gov_rs_mediji_aktivnosti_predsednicki_izbori_prijavljivanje_za_glasanje_u_inostranstvu.html",
+      "finalEmails": [
+        "izborizapr.madrid@mfa.rs"
+      ],
+      "finalNote": null,
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129025935/https://madrid.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "reviewedOperativeSentence": "- електронским путем на имејл: izborizapr.madrid@mfa.rs (захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату; са једне имејл адресе се може поднети више пријава за различита лица, али свака пријава мора бити послата засебно, у посебном имејлу. У наслову имејл поруке обавезно навести име и презиме лица на које се пријава односи);",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-at-emb-main",
+      "url": "https://vienna.mfa.gov.rs/gradjani/najcesca-pitanja-0",
+      "title": "ИЗБОРИ 2026",
+      "observedAt": "2026-11-29T01:55:04Z",
+      "snapshotFetchedAt": "2026-11-29T02:11:47Z",
+      "publicationDate": null,
+      "submissionSentences": [
+        "Србије у Бечу пријаве доставите",
+        "Молимо да захтев за гласање и копију пасоша или личне карте по могућности пошаљете у оквиру једног документа.",
+        "пријаву за једну особу доставите у засебном мејлу и у ПДФ формату",
+        "особе чију пријаву шаљете.",
+        "Уколико са једне имејл адресе достављате пријаве за више лица, најљубазније молимо да сваку именујете и пошаљете посебно.",
+        "izbori.bec@mfa.rs",
+        "Најљубазније молимо да пријаве не шаљете на друге мејл адресе објављене на сајту Амбасаде Републике Србије у Бечу.",
+        "Комплетна пријава треба да буде послата у прилогу (ПДФ), а не у телу мејла.",
+        "Конзуларно одељење Амбасаде Републике Србије у Бечу не може да гарантује нити преузима одговорност за евентуалне последице које могу настати услед касног достављања пријаве, непотпуне документације или непоштовања наведених техничких упутстава."
+      ],
+      "visibleEmails": [
+        "izbori.bec@mfa.rs"
+      ],
+      "mailtoTargets": [
+        "izbori.bec@mfa.rs"
+      ],
+      "snapshot": "snapshots/st-at-emb-main.html",
+      "snapshotSha256": "d12e0e1963454606e0008331b4aec469052847ab62635e7e6c80a43b112d83bd",
+      "sourceCachePath": "data/evidence/2026-presidential/snapshots/st-at-emb-main.html",
+      "finalEmails": [
+        "izbori.bec@mfa.rs"
+      ],
+      "finalNote": "FAQ page (no publication date line) whose body is the presidential 27.12.2026 registration notice; submission only electronically to the dedicated address izbori.bec@mfa.rs. Verified directly by the maintainer.",
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129030005/https://vienna.mfa.gov.rs/gradjani/najcesca-pitanja-0",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "stationId": "st-ba-cons-banjaluka",
+      "url": "https://banjaluka.mfa.gov.rs/mediji/aktivnosti",
+      "title": "Председнички избори: пријављивање за гласање у иностранству",
+      "observedAt": "2026-11-29T01:57:09Z",
+      "snapshotFetchedAt": "2026-11-29T03:05:05Z",
+      "publicationDate": null,
+      "submissionSentences": [
+        "Попуњен и потписан образац захтева са копијом важећег личног документа Републике Србије можете доставити Генералном конзулату Р.Србије у Бања Луци или Конзуларној канцеларији у Требињу на један од следећих начина:",
+        "електронским путем на имејл адресу",
+        "banjaluka2026@mfa.rs",
+        "kktrebinje2026@mfa.rs"
+      ],
+      "visibleEmails": [
+        "banjaluka2026@mfa.rs",
+        "gk.mostar@mfa.rs",
+        "kk.rs-drvar@teol.net",
+        "kktrebinje2026@mfa.rs",
+        "sarajevo2026@mfa.rs"
+      ],
+      "mailtoTargets": [
+        "banjaluka2026@mfa.rs",
+        "gk.mostar@mfa.rs",
+        "kk.rs-drvar@teol.net",
+        "kktrebinje2026@mfa.rs",
+        "sarajevo2026@mfa.rs"
+      ],
+      "snapshot": "snapshots/st-ba-cons-banjaluka.html",
+      "snapshotSha256": "8dcecfcd3c04f45848515bb2e6be5e884a0c73513fcc3c9e5a27fc4af816aac3",
+      "sourceCachePath": null,
+      "finalEmails": [
+        "sarajevo2026@mfa.rs",
+        "banjaluka2026@mfa.rs",
+        "gk.mostar@mfa.rs",
+        "kktrebinje2026@mfa.rs",
+        "kk.rs-drvar@teol.net"
+      ],
+      "finalNote": "The notice is the header body of the section page https://banjaluka.mfa.gov.rs/mediji/aktivnosti, not a dated article URL (no date line); it may move when newer items are published. It names all five Bosnia and Herzegovina offices without mapping addresses to offices; recorded as published. Verified directly by the maintainer and fetched 2026-11-29.",
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129030043/https://banjaluka.mfa.gov.rs/mediji/aktivnosti",
+      "observedAt_note": null,
+      "submissionSentencesReviewed": false,
+      "sourceCacheNote": "The earlier cache file was the konkurs page, not the notice. Replaced by a fetch of https://banjaluka.mfa.gov.rs/mediji/aktivnosti.",
+      "publicationDateNote": "No date line under the H1 on the corrected page. 16.09.2026 came from the wrong cache page."
+    },
+    {
+      "stationId": "st-ba-cons-trebinje",
+      "url": "https://banjaluka.mfa.gov.rs/mediji/aktivnosti",
+      "title": "Председнички избори: пријављивање за гласање у иностранству",
+      "observedAt": "2026-11-29T01:57:09Z",
+      "snapshotFetchedAt": "2026-11-29T03:05:05Z",
+      "publicationDate": null,
+      "submissionSentences": [
+        "Попуњен и потписан образац захтева са копијом важећег личног документа Републике Србије можете доставити Генералном конзулату Р.Србије у Бања Луци или Конзуларној канцеларији у Требињу на један од следећих начина:",
+        "електронским путем на имејл адресу",
+        "banjaluka2026@mfa.rs",
+        "kktrebinje2026@mfa.rs"
+      ],
+      "visibleEmails": [
+        "banjaluka2026@mfa.rs",
+        "gk.mostar@mfa.rs",
+        "kk.rs-drvar@teol.net",
+        "kktrebinje2026@mfa.rs",
+        "sarajevo2026@mfa.rs"
+      ],
+      "mailtoTargets": [
+        "banjaluka2026@mfa.rs",
+        "gk.mostar@mfa.rs",
+        "kk.rs-drvar@teol.net",
+        "kktrebinje2026@mfa.rs",
+        "sarajevo2026@mfa.rs"
+      ],
+      "snapshot": "snapshots/st-ba-cons-banjaluka.html",
+      "snapshotSha256": "8dcecfcd3c04f45848515bb2e6be5e884a0c73513fcc3c9e5a27fc4af816aac3",
+      "sourceCachePath": null,
+      "finalEmails": [
+        "sarajevo2026@mfa.rs",
+        "banjaluka2026@mfa.rs",
+        "gk.mostar@mfa.rs",
+        "kktrebinje2026@mfa.rs",
+        "kk.rs-drvar@teol.net"
+      ],
+      "finalNote": "The notice is the header body of the section page https://banjaluka.mfa.gov.rs/mediji/aktivnosti, not a dated article URL (no date line); it may move when newer items are published. It names all five Bosnia and Herzegovina offices without mapping addresses to offices; recorded as published. Verified directly by the maintainer and fetched 2026-11-29.",
+      "snapshotStored": true,
+      "waybackUrl": "https://web.archive.org/web/20261129030043/https://banjaluka.mfa.gov.rs/mediji/aktivnosti",
+      "observedAt_note": null,
+      "submissionSentencesReviewed": false,
+      "sourceCacheNote": "The earlier cache file was the konkurs page, not the notice. Replaced by a fetch of https://banjaluka.mfa.gov.rs/mediji/aktivnosti.",
+      "publicationDateNote": "No date line under the H1 on the corrected page. 16.09.2026 came from the wrong cache page."
+    },
+    {
+      "entryId": "national-mfa",
+      "stationId": null,
+      "url": "https://www.mfa.gov.rs/mediji/vesti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "title": null,
+      "observedAt": "2026-11-29T02:11:48Z",
+      "snapshotFetchedAt": "2026-11-29T02:11:48Z",
+      "publicationDate": null,
+      "submissionSentences": [
+        "Председнички избори: пријављивање за гласање у иностранству | Министарство спољних послова",
+        "Образац за достављање предлога и сугестија",
+        "Пријава боравка",
+        "Председнички избори: пријављивање за гласање у иностранству",
+        "Дипломатско-конзуларно представништво Републике Србије коме је поднет захтев за упис у јединствени бирачки списак податка о томе да бирач жели да гласа према месту боравишта у иностранству, на прописани начин доставља надлежној општинској, односно градској управи по месту пребивалишта бирача у земљи, која о томе доноси решење.",
+        "Захтев за упис у јединствени бирачки списак, истовремено са захтевом за упис податка да ће бирач гласати у иностранству, подноси се дипломатско-конзуларном представништву Републике Србије које оба захтева доставља надлежној општинској, односно градској управи према последњем пребивалишту подносиоца захтева пре одласка у иностранство, односно последњем пребивалишту једног од његових родитеља.",
+        "Пријава на Портал еУправа могућа је путем мобилне апликације ConsentID или квалификованим електронски сертификатом."
+      ],
+      "visibleEmails": [],
+      "mailtoTargets": [],
+      "snapshot": "snapshots/national-mfa.html",
+      "snapshotSha256": "f77acbe368ab13a774e131490f1f2996352df44f22cf75772e2d3915a43da7ff",
+      "waybackUrl": "https://web.archive.org/web/20261129030112/https://www.mfa.gov.rs/mediji/vesti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "entryId": "national-mduls",
+      "stationId": null,
+      "url": "https://mduls.gov.rs/obavestenja/obavestavaju-se-biraci-koji-imaju-boraviste-u-inostranstvu-o-ostvarivanju-birackog-prava-na-izborima-koji-ce-biti-odrzani-27-12-2026-godine/",
+      "title": null,
+      "observedAt": null,
+      "snapshotFetchedAt": "2026-11-29 (curl this run; exact time not logged)",
+      "publicationDate": null,
+      "submissionSentences": [
+        "Дипломатско-конзуларно представништво Републике Србије коме је поднет захтев за упис у јединствени бирачки списак податка о томе да бирач жели да гласа према месту боравишта у иностранству, на прописани начин доставља надлежној општинској, односно градској управи по месту пребивалишта бирача у земљи, која о томе доноси решење.",
+        "Захтев за упис у јединствени бирачки списак, истовремено са захтевом за упис податка да ће бирач гласати у иностранству, подноси се дипломатско-конзуларном представништву Републике Србије које оба захтева доставља надлежној општинској, односно градској управи према последњем пребивалишту подносиоца захтева пре одласка у иностранство, односно последњем пребивалишту једног од његових родитеља.",
+        "Пријава на Портал еУправа могућа је путем мобилне апликације ConsentID или квалификованим електронски сертификатом.",
+        "sekretarijat.mduls@mduls.gov.rs"
+      ],
+      "visibleEmails": [
+        "sekretarijat.mduls@mduls.gov.rs"
+      ],
+      "mailtoTargets": [],
+      "snapshot": "snapshots/national-mduls.html",
+      "snapshotSha256": "65497e0c7ce981faf8fb5989d7b97713a39c59428633eb765d3ebdc48d842874",
+      "waybackUrl": "https://web.archive.org/web/20261129030149/https://mduls.gov.rs/obavestenja/obavestavaju-se-biraci-koji-imaju-boraviste-u-inostranstvu-o-ostvarivanju-birackog-prava-na-izborima-koji-ce-biti-odrzani-27-12-2026-godine/",
+      "submissionSentencesReviewed": false
+    },
+    {
+      "entryId": "official-form",
+      "url": "https://www.mfa.gov.rs/sites/default/files/inline-files/Zahtev-za-glasanje.doc",
+      "kind": "form (.doc)",
+      "observedAt": "2026-11-29T02:11:48Z",
+      "snapshot": "snapshots/national-form-zahtev-za-glasanje.doc",
+      "snapshotSha256": "e259644a652e2ec238c4db924e71d3ae6fff3929222903aaa57ef6eba67ac032",
+      "waybackUrl": "https://web.archive.org/web/20261129030358/https://www.mfa.gov.rs/sites/default/files/inline-files/Zahtev-za-glasanje.doc",
+      "submissionSentencesReviewed": false
+    }
+  ],
+  "submissionSentencesNote": "submissionSentences are extracted heuristically (verbatim lines with an email or send verb). They are not reviewed. Use reviewedOperativeSentence for the reviewed submission line."
+}

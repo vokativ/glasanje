@@ -7,9 +7,12 @@
 export interface ElectionNotice {
   url: string;
   title: string;
+  electionId: string;
   electionYear: string;
   observedAt: string;
   emailStatus: 'email-extracted' | 'no-email-extracted';
+  /** Submission addresses visibly printed in the notice; never mailto targets. */
+  emails: string[];
 }
 
 export interface PollingStation {
@@ -47,14 +50,25 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-nonres-af",
         "embassy": "Ambasada Republike Srbije (Iran) (pokriva Avganistan)",
         "embassyCyr": "Амбасада Републике Србије (Иран) (покрива Авганистан)",
-        "email": "konzularno@serbiatehran.com",
-        "electionContactApproval": "unconfirmed",
+        "email": "embassy@serbiatehran.com",
+        "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://tehran.mfa.gov.rs",
         "address": "No. 3, 4th Alley, North Mohammad Reza Shajarian St.,Shahrak e Qods (Gharb), Tehran, IRAN",
         "isResident": false,
         "coverageSourceEmail": "konzularno@serbiatehran.com",
-        "coveringStationId": "st-ir-emb-main"
+        "coveringStationId": "st-ir-emb-main",
+        "electionNotice": {
+          "url": "https://tehran.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
+          "electionYear": "2026",
+          "observedAt": "2026-11-29T01:44:29Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "embassy@serbiatehran.com"
+          ]
+        }
       }
     ],
     "aliases": [
@@ -81,11 +95,15 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "Farid Aliyev, 6,IcherisheherAZ 1095БАКУАЗЕРБЕЈЏАН",
         "isResident": true,
         "electionNotice": {
-          "url": "https://baku.mfa.gov.rs/mediji/aktivnosti/informacija-o-raspisivanju-parlamentarnih-izbora-2026",
-          "title": "Информација о расписивању парламентарних избора",
+          "url": "https://baku.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ - ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-14T13:12:20Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:41:05Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "serbianembassy.consular.baku@gmail.com"
+          ]
         }
       }
     ],
@@ -113,11 +131,15 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "Rr. Donika Kastrioti 9/1 ТИРАНА АЛБАНИЈА",
         "isResident": true,
         "electionNotice": {
-          "url": "https://tirana.mfa.gov.rs/mediji/aktivnosti/ambasada-republike-srbije-u-tirani-obavestava-da-je-presednik-republike-srbije-aleksandar-vucic-doneo-odluku-o-raspisivanju-izbora-za-narodne",
-          "title": "Амбасада Републике Србије у Тирани обавештава да је преседник Републике Србије Александар Вучић донео Одлуку о расписивању избора за народне посланике, који ће се одржати дана 25. октобра 2026. године.",
+          "url": "https://tirana.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-16T01:00:00Z",
-          "emailStatus": "no-email-extracted"
+          "observedAt": "2026-11-29T01:44:45Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "srb.emb.albania@mfa.rs"
+          ]
         }
       }
     ],
@@ -143,14 +165,7 @@ export const COUNTRIES: VotingCountry[] = [
         "isElectionContactConfirmed": true,
         "website": "https://alger.mfa.gov.rs",
         "address": "42, rue des Frères Benali Abdellah (ex rue Parmentier)B.P.366, HYDRAАЛЖИР",
-        "isResident": true,
-        "electionNotice": {
-          "url": "https://alger.mfa.gov.rs/mediji/aktivnosti/prijavljivanje-za-glasanje-na-izborima-25-oktobra-2026-godine",
-          "title": "ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ НА ИЗБОРИМА 25. ОКТОБРА 2026. ГОДИНЕ",
-          "electionYear": "2026",
-          "observedAt": "2026-09-12T12:37:58Z",
-          "emailStatus": "email-extracted"
-        }
+        "isResident": true
       }
     ],
     "aliases": [
@@ -177,11 +192,15 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "Comandante N'Zaji 25/27, AlvaladeЛУАНДААНГОЛА",
         "isResident": true,
         "electionNotice": {
-          "url": "https://luanda.mfa.gov.rs/mediji/najave-i-obavestenja/izbori-za-narodne-poslanike-narodne-skupstine-republike-srbije-2026-godine",
-          "title": "Избори за народне посланике Народне скупштине Републике Србије 2026. године",
+          "url": "https://luanda.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-14T13:12:20Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:42:50Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "srb.emb.angola@mfa.rs"
+          ]
         }
       }
     ],
@@ -202,20 +221,24 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-nonres-ad",
         "embassy": "Ambasada Republike Srbije (Španija) (pokriva Andora)",
         "embassyCyr": "Амбасада Републике Србије (Шпанија) (покрива Андора)",
-        "email": "konz.madrid@mfa.rs",
-        "electionContactApproval": "source-confirmed",
-        "isElectionContactConfirmed": true,
+        "email": "izborizapr.madrid@mfa.rs",
+        "electionContactApproval": "operator-approved",
+        "isElectionContactConfirmed": false,
         "website": "https://madrid.mfa.gov.rs",
         "address": "c/Velazquez 3, Piso 228001 МАДРИДШПАНИЈА",
         "isResident": false,
         "coverageSourceEmail": "konz.madrid@mfa.rs",
         "coveringStationId": "st-es-emb-main",
         "electionNotice": {
-          "url": "https://madrid.mfa.gov.rs/mediji/aktivnosti/parlamentarni-izbori-2026-obavestenje-za-birace-koji-imaju-boraviste-u-k-spaniji-o-ostvarivanju-birackog-prava-na-izborima-za-narodne-poslanike",
-          "title": "Избори за народне посланике 2026 -  ОБАВЕШТЕЊЕ за бираче који имају боравиште у К. Шпанији о остваривању бирачког права",
+          "url": "https://madrid.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:37:58Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:42:56Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "izborizapr.madrid@mfa.rs"
+          ]
         }
       }
     ],
@@ -236,20 +259,24 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-nonres-ag",
         "embassy": "Ambasada Republike Srbije (SAD) (pokriva Antigva i Barbuda)",
         "embassyCyr": "Амбасада Републике Србије (Сједињене Америчке Државе) (покрива Антигва и Барбуда)",
-        "email": "izbori@serbiaembusa.org",
-        "electionContactApproval": "source-confirmed",
-        "isElectionContactConfirmed": true,
+        "email": "izbori.washington@mfa.rs",
+        "electionContactApproval": "operator-approved",
+        "isElectionContactConfirmed": false,
         "website": "https://washington.mfa.gov.rs",
         "address": "1333 16th St NWВашингтон,DC 20036",
         "isResident": false,
         "coverageSourceEmail": "info@serbiaembusa.org",
         "coveringStationId": "st-us-emb-main",
         "electionNotice": {
-          "url": "https://washington.mfa.gov.rs/mediji/najave-i-obavestenja/obavestenje-o-prijavi-za-glasanje-u-inostranstvu",
+          "url": "https://washington.mfa.gov.rs/mediji/najave-i-obavestenja/obavestenje-o-prijavi-za-glasanje-u-inostranstvu-0",
           "title": "Обавештење о пријави за гласање у иностранству",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:38:01Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:45:10Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "izbori.washington@mfa.rs"
+          ]
         }
       }
     ],
@@ -277,11 +304,15 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "Montevideo 696 1019 BUENOS AIRES ARGENTINE",
         "isResident": true,
         "electionNotice": {
-          "url": "https://buenosaires.mfa.gov.rs/mediji/aktivnosti/ambasador-lazic-predao-akreditivna-pisma-predsedniku-paragvaja",
-          "title": "Избори 2026: Пријављивање за гласање у иностранству",
+          "url": "https://buenosaires.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "Председнички избори: пријављивање за гласање у иностранству",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-13T16:07:31Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:41:35Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "consulado.argentina@mfa.rs"
+          ]
         }
       }
     ],
@@ -309,11 +340,16 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "4 Bulwara CloseO'Malley, ACT 2606Канбера, Аустралија",
         "isResident": true,
         "electionNotice": {
-          "url": "https://canberra.mfa.gov.rs/mediji/najave-i-obavestenja/izbori-prijavljivanje-za-glasanje-u-inostranstvu",
-          "title": "ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "url": "https://canberra.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:37:57Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:41:47Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "consular.canberra@mfa.rs",
+            "srb.cons.sydney@mfa.rs"
+          ]
         }
       },
       {
@@ -327,11 +363,15 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "12, Trelawney Street, Woollahra, N.S.W.2025 P.O.Box 190 Edgecliff, N.S.W.2027 СИДНЕЈ АУСТРАЛИЈА",
         "isResident": true,
         "electionNotice": {
-          "url": "https://canberra.mfa.gov.rs/mediji/najave-i-obavestenja/izbori-prijavljivanje-za-glasanje-u-inostranstvu",
-          "title": "ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "url": "https://sydney.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:37:57Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:40:13Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "srb.cons.sydney@mfa.rs"
+          ]
         }
       }
     ],
@@ -359,11 +399,15 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "Ölzeltgasse 31030 БЕЧАУСТРИЈА",
         "isResident": true,
         "electionNotice": {
-          "url": "https://vienna.mfa.gov.rs/gradjani/najcesca-pitanja",
-          "title": "Избори 2026",
+          "url": "https://vienna.mfa.gov.rs/gradjani/najcesca-pitanja-0",
+          "title": "ИЗБОРИ 2026",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:39:06Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:55:04Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "izbori.bec@mfa.rs"
+          ]
         }
       },
       {
@@ -375,14 +419,7 @@ export const COUNTRIES: VotingCountry[] = [
         "isElectionContactConfirmed": false,
         "website": "https://www.salzburg.mfa.gov.rs",
         "address": "Schallmooser Hauptstrasse 99 5020 САЛЦБУРГ АУСТРИЈА",
-        "isResident": true,
-        "electionNotice": {
-          "url": "https://salzburg.mfa.gov.rs/gradjani/najcesca-pitanja",
-          "title": "ИЗБОРИ 2026",
-          "electionYear": "2026",
-          "observedAt": "2026-09-12T19:24:37Z",
-          "emailStatus": "email-extracted"
-        }
+        "isResident": true
       }
     ],
     "aliases": [
@@ -429,20 +466,24 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-nonres-bb",
         "embassy": "Ambasada Republike Srbije (SAD) (pokriva Barbados)",
         "embassyCyr": "Амбасада Републике Србије (Сједињене Америчке Државе) (покрива Барбадос)",
-        "email": "izbori@serbiaembusa.org",
-        "electionContactApproval": "source-confirmed",
-        "isElectionContactConfirmed": true,
+        "email": "izbori.washington@mfa.rs",
+        "electionContactApproval": "operator-approved",
+        "isElectionContactConfirmed": false,
         "website": "https://washington.mfa.gov.rs",
         "address": "1333 16th St NWВашингтон,DC 20036",
         "isResident": false,
         "coverageSourceEmail": "info@serbiaembusa.org",
         "coveringStationId": "st-us-emb-main",
         "electionNotice": {
-          "url": "https://washington.mfa.gov.rs/mediji/najave-i-obavestenja/obavestenje-o-prijavi-za-glasanje-u-inostranstvu",
+          "url": "https://washington.mfa.gov.rs/mediji/najave-i-obavestenja/obavestenje-o-prijavi-za-glasanje-u-inostranstvu-0",
           "title": "Обавештење о пријави за гласање у иностранству",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:38:01Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:45:10Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "izbori.washington@mfa.rs"
+          ]
         }
       }
     ],
@@ -463,20 +504,24 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-nonres-bs",
         "embassy": "Ambasada Republike Srbije (SAD) (pokriva Bahami)",
         "embassyCyr": "Амбасада Републике Србије (Сједињене Америчке Државе) (покрива Бахами)",
-        "email": "izbori@serbiaembusa.org",
-        "electionContactApproval": "source-confirmed",
-        "isElectionContactConfirmed": true,
+        "email": "izbori.washington@mfa.rs",
+        "electionContactApproval": "operator-approved",
+        "isElectionContactConfirmed": false,
         "website": "https://washington.mfa.gov.rs",
         "address": "1333 16th St NWВашингтон,DC 20036",
         "isResident": false,
         "coverageSourceEmail": "info@serbiaembusa.org",
         "coveringStationId": "st-us-emb-main",
         "electionNotice": {
-          "url": "https://washington.mfa.gov.rs/mediji/najave-i-obavestenja/obavestenje-o-prijavi-za-glasanje-u-inostranstvu",
+          "url": "https://washington.mfa.gov.rs/mediji/najave-i-obavestenja/obavestenje-o-prijavi-za-glasanje-u-inostranstvu-0",
           "title": "Обавештење о пријави за гласање у иностранству",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:38:01Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:45:10Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "izbori.washington@mfa.rs"
+          ]
         }
       }
     ],
@@ -529,11 +574,15 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "Boulevard Du Regent 531000 БРИСЕЛБЕЛГИЈА",
         "isResident": true,
         "electionNotice": {
-          "url": "https://brussels.mfa.gov.rs/mediji/najave-i-obavestenja/raspisivanje-izbora-za-narodne-poslanike",
-          "title": "Рaсписивање избора за народне посланике",
+          "url": "https://brussels.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "Председнички избори - Пријављивање за гласање у иностранству",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:37:54Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:41:34Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "izbori.brisel@mfa.rs"
+          ]
         }
       }
     ],
@@ -554,20 +603,24 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-nonres-bz",
         "embassy": "Ambasada Republike Srbije (SAD) (pokriva Belize)",
         "embassyCyr": "Амбасада Републике Србије (Сједињене Америчке Државе) (покрива Белизе)",
-        "email": "izbori@serbiaembusa.org",
-        "electionContactApproval": "source-confirmed",
-        "isElectionContactConfirmed": true,
+        "email": "izbori.washington@mfa.rs",
+        "electionContactApproval": "operator-approved",
+        "isElectionContactConfirmed": false,
         "website": "https://washington.mfa.gov.rs",
         "address": "1333 16th St NWВашингтон,DC 20036",
         "isResident": false,
         "coverageSourceEmail": "info@serbiaembusa.org",
         "coveringStationId": "st-us-emb-main",
         "electionNotice": {
-          "url": "https://washington.mfa.gov.rs/mediji/najave-i-obavestenja/obavestenje-o-prijavi-za-glasanje-u-inostranstvu",
+          "url": "https://washington.mfa.gov.rs/mediji/najave-i-obavestenja/obavestenje-o-prijavi-za-glasanje-u-inostranstvu-0",
           "title": "Обавештење о пријави за гласање у иностранству",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:38:01Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:45:10Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "izbori.washington@mfa.rs"
+          ]
         }
       }
     ],
@@ -595,11 +648,15 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "Rumjanceva 4220034 МИНСКРЕПУБЛИКА БЕЛОРУСИЈА",
         "isResident": true,
         "electionNotice": {
-          "url": "https://minsk.mfa.gov.rs/mediji/aktivnosti/raspisivanje-vanrednih-parlamentarnih-izbora-republike-srbije-koji-ce-se-odrzati-25-oktobra-2026-godine",
-          "title": "Расписивање ванредних парламентарних избора Републике Србије који ће се одржати 25. октобра 2026. године",
+          "url": "https://minsk.mfa.gov.rs/lat/mediji/aktivnosti/izbori-za-predsednika-republike-srbije-27-decembar-2026-godine",
+          "title": "IZBORI ZA PREDSEDNIKA REPUBLIKE SRBIJE 27. DECEMBAR 2026. GODINE",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:38:28Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:43:10Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "embassy.minsk@mfa.rs"
+          ]
         }
       }
     ],
@@ -656,11 +713,15 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "consulado.argentina@mfa.rs",
         "coveringStationId": "st-ar-emb-main",
         "electionNotice": {
-          "url": "https://buenosaires.mfa.gov.rs/mediji/aktivnosti/ambasador-lazic-predao-akreditivna-pisma-predsedniku-paragvaja",
-          "title": "Избори 2026: Пријављивање за гласање у иностранству",
+          "url": "https://buenosaires.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "Председнички избори: пријављивање за гласање у иностранству",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-13T16:07:31Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:41:35Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "consulado.argentina@mfa.rs"
+          ]
         }
       }
     ],
@@ -688,11 +749,19 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "Обала Мака Диздара 3aСАРАЈЕВОБОСНА И ХЕРЦЕГОВИНА",
         "isResident": true,
         "electionNotice": {
-          "url": "https://sarajevo.mfa.gov.rs/mediji/najave-i-obavestenja/izbori-2026-prijem-zahteva-za-glasanje-u-inostranstvu",
-          "title": "ИЗБОРИ 2026 - Пријем захтева за гласање у иностранству",
+          "url": "https://sarajevo.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu-0",
+          "title": "Председнички избори: пријављивање за гласање у иностранству",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-13T16:07:31Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:43:57Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "banjaluka2026@mfa.rs",
+            "gk.mostar@mfa.rs",
+            "kk.rs-drvar@teol.net",
+            "kktrebinje2026@mfa.rs",
+            "sarajevo2026@mfa.rs"
+          ]
         }
       },
       {
@@ -706,29 +775,45 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "Његошева 489101 ТребињеБОСНА И ХЕРЦЕГОВИНА",
         "isResident": true,
         "electionNotice": {
-          "url": "https://banjaluka.mfa.gov.rs/mediji/aktivnosti/konkurs-za-sufinansiranje-projekata-za-oblasti-skole-manifestacije-i-status",
-          "title": "ИЗБОРИ 2026-Пријем захтева за гласање у иностранству",
+          "url": "https://banjaluka.mfa.gov.rs/mediji/aktivnosti",
+          "title": "Председнички избори: пријављивање за гласање у иностранству",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T19:24:37Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:57:09Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "sarajevo2026@mfa.rs",
+            "banjaluka2026@mfa.rs",
+            "gk.mostar@mfa.rs",
+            "kktrebinje2026@mfa.rs",
+            "kk.rs-drvar@teol.net"
+          ]
         }
       },
       {
         "id": "st-ba-cons-drvar",
         "embassy": "Generalni konzulat Republike Srbije (Drvar)",
         "embassyCyr": "Генерални конзулат Републике Србије (Дрвар)",
-        "email": "gk.mostar@mfa.rs",
+        "email": "kk.rs-drvar@teol.net",
         "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://mostar.mfa.gov.rs",
         "address": "Титова бб80260 ДрварБОСНА И ХЕРЦЕГОВИНА",
         "isResident": true,
         "electionNotice": {
-          "url": "https://mostar.mfa.gov.rs/mediji/najave-i-obavestenja/odluka-o-raspisivanju-izbora-za-narodne-poslanike",
-          "title": "Одлука о расписивању избора за народне посланике",
+          "url": "https://mostar.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "Председнички избори - Пријављивање за гласање у иностранству",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-14T22:51:41Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:43:10Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "banjaluka2026@mfa.rs",
+            "gk.mostar@mfa.rs",
+            "kk.rs-drvar@teol.net",
+            "kktrebinje2026@mfa.rs",
+            "sarajevo2026@mfa.rs"
+          ]
         }
       },
       {
@@ -742,11 +827,19 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "Ulica Konak br.588000 МОСТАРБОСНА И ХЕРЦЕГОВИНА",
         "isResident": true,
         "electionNotice": {
-          "url": "https://mostar.mfa.gov.rs/mediji/najave-i-obavestenja/odluka-o-raspisivanju-izbora-za-narodne-poslanike",
-          "title": "Одлука о расписивању избора за народне посланике",
+          "url": "https://mostar.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "Председнички избори - Пријављивање за гласање у иностранству",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T19:24:37Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:43:10Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "banjaluka2026@mfa.rs",
+            "gk.mostar@mfa.rs",
+            "kk.rs-drvar@teol.net",
+            "kktrebinje2026@mfa.rs",
+            "sarajevo2026@mfa.rs"
+          ]
         }
       },
       {
@@ -760,11 +853,19 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "Војводе Радомира Путника 2 78000 БАЊАЛУКА БОСНА И ХЕРЦЕГОВИНА",
         "isResident": true,
         "electionNotice": {
-          "url": "https://banjaluka.mfa.gov.rs/mediji/aktivnosti/konkurs-za-sufinansiranje-projekata-za-oblasti-skole-manifestacije-i-status",
-          "title": "ИЗБОРИ 2026-Пријем захтева за гласање у иностранству",
+          "url": "https://banjaluka.mfa.gov.rs/mediji/aktivnosti",
+          "title": "Председнички избори: пријављивање за гласање у иностранству",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T19:24:37Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:57:09Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "sarajevo2026@mfa.rs",
+            "banjaluka2026@mfa.rs",
+            "gk.mostar@mfa.rs",
+            "kktrebinje2026@mfa.rs",
+            "kk.rs-drvar@teol.net"
+          ]
         }
       }
     ],
@@ -785,7 +886,7 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-nonres-bw",
         "embassy": "Ambasada Republike Srbije (Južna Afrika) (pokriva Bocvana)",
         "embassyCyr": "Амбасада Републике Србије (Јужна Африка) (покрива Боцвана)",
-        "email": "info@srbembassy.org.za",
+        "email": "konzul@srbembassy.org.za",
         "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://pretoria.mfa.gov.rs",
@@ -794,11 +895,15 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "info@srbembassy.org.za",
         "coveringStationId": "st-za-emb-main",
         "electionNotice": {
-          "url": "https://pretoria.mfa.gov.rs/mediji/aktivnosti/izbori-prijavljivanje-za-glasanje-u-inostranstvu",
-          "title": "ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "url": "https://pretoria.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ (АМБАСАДА Р. СРБИЈЕ У ПРЕТОРИЈИ)",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:38:01Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:43:39Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "konzul@srbembassy.org.za"
+          ]
         }
       }
     ],
@@ -826,11 +931,15 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "SES Avenida das Nacoes, Qd. 803, Lote 15CEP 70409-900 БРАЗИЛИЈАБРАЗИЛ",
         "isResident": true,
         "electionNotice": {
-          "url": "https://brasilia.mfa.gov.rs/mediji/aktivnosti/izbori-prijavljivanje-za-glasanje-u-inostranstvu",
-          "title": "Избори: Пријављивање за гласање у иностранству",
+          "url": "https://brasilia.mfa.gov.rs/mediji/aktivnosti/izbori-za-predsednika-republike-27-decembar-2026",
+          "title": "Избори за председника Републике – 27. децембар 2026.",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T19:24:37Z",
-          "emailStatus": "no-email-extracted"
+          "observedAt": "2026-11-29T01:41:30Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "embaixadaservia@terra.com.br"
+          ]
         }
       }
     ],
@@ -860,11 +969,17 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "consular.jakarta@mfa.rs",
         "coveringStationId": "st-id-emb-main",
         "electionNotice": {
-          "url": "https://jakarta.mfa.gov.rs/mediji/aktuelnosti",
-          "title": "ОБАВЕШТЕЊЕ О ПРИЈАВИ ЗА ГЛАСАЊЕ НА ПРЕДСТОЈЕЋИМ ПАРЛАМЕНТАРНИМ ИЗБОРИМА 25. ОКТОБРА 2026. ГОДИНЕ",
+          "url": "https://jakarta.mfa.gov.rs/mediji/aktivnosti/prijava-za-glasanje-u-inostranstvu-za-predsednicke-izbore-27-decembra-2026",
+          "title": "ПРИЈАВА ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ ЗА ПРЕДСЕДНИЧКЕ ИЗБОРЕ 27. ДЕЦЕМБРА 2026.",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-15T14:41:27Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:42:32Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "consular.jakarta@mfa.rs",
+            "embjakarta@serbian-embassy.org",
+            "srb.emb.indonesia@mfa.rs"
+          ]
         }
       }
     ],
@@ -892,11 +1007,15 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "Veliko Trnovo 31504 СОФИЈАБУГАРСКА",
         "isResident": true,
         "electionNotice": {
-          "url": "https://sofia.mfa.gov.rs/press-service/announcements-and-notifications/raspisivanje-izbora-za-narodne-poslanike",
-          "title": "Рaсписивање избора за народне посланике",
+          "url": "https://sofia.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-27-decembra-2026-godine",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ 27. ДЕЦЕМБРА 2026. ГОДИНЕ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T19:24:37Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:44:17Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "izbori.sofija@mfa.rs"
+          ]
         }
       }
     ],
@@ -944,7 +1063,7 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-nonres-bi",
         "embassy": "Ambasada Republike Srbije (Kenija) (pokriva Burundi)",
         "embassyCyr": "Амбасада Републике Србије (Кенија) (покрива Бурунди)",
-        "email": "srb.emb.kenya@mfa.rs",
+        "email": "srb.consular.kenya@mfa.rs",
         "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://nairobi.mfa.gov.rs",
@@ -953,11 +1072,15 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "srb.emb.kenya@mfa.rs",
         "coveringStationId": "st-ke-emb-main",
         "electionNotice": {
-          "url": "https://nairobi.mfa.gov.rs/lat/mediji/aktivnosti/obavestenje-o-prijavi-za-glasanje-u-inostranstvu",
-          "title": "Obaveštenje o prijavi za glasanje u inostranstvu",
+          "url": "https://nairobi.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-15T14:45:50Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:43:16Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "srb.consular.kenya@mfa.rs"
+          ]
         }
       }
     ],
@@ -1014,11 +1137,16 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "srb.emb.australia@mfa.rs",
         "coveringStationId": "st-au-emb-main",
         "electionNotice": {
-          "url": "https://canberra.mfa.gov.rs/mediji/najave-i-obavestenja/izbori-prijavljivanje-za-glasanje-u-inostranstvu",
-          "title": "ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "url": "https://canberra.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:37:57Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:41:47Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "consular.canberra@mfa.rs",
+            "srb.cons.sydney@mfa.rs"
+          ]
         }
       }
     ],
@@ -1100,11 +1228,17 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "consular.jakarta@mfa.rs",
         "coveringStationId": "st-id-emb-main",
         "electionNotice": {
-          "url": "https://jakarta.mfa.gov.rs/mediji/aktuelnosti",
-          "title": "ОБАВЕШТЕЊЕ О ПРИЈАВИ ЗА ГЛАСАЊЕ НА ПРЕДСТОЈЕЋИМ ПАРЛАМЕНТАРНИМ ИЗБОРИМА 25. ОКТОБРА 2026. ГОДИНЕ",
+          "url": "https://jakarta.mfa.gov.rs/mediji/aktivnosti/prijava-za-glasanje-u-inostranstvu-za-predsednicke-izbore-27-decembra-2026",
+          "title": "ПРИЈАВА ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ ЗА ПРЕДСЕДНИЧКЕ ИЗБОРЕ 27. ДЕЦЕМБРА 2026.",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-15T14:41:27Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:42:32Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "consular.jakarta@mfa.rs",
+            "embjakarta@serbian-embassy.org",
+            "srb.emb.indonesia@mfa.rs"
+          ]
         }
       }
     ],
@@ -1134,11 +1268,15 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "srb.emb.angola@mfa.rs",
         "coveringStationId": "st-ao-emb-main",
         "electionNotice": {
-          "url": "https://luanda.mfa.gov.rs/mediji/najave-i-obavestenja/izbori-za-narodne-poslanike-narodne-skupstine-republike-srbije-2026-godine",
-          "title": "Избори за народне посланике Народне скупштине Републике Србије 2026. године",
+          "url": "https://luanda.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-14T13:12:20Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:42:50Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "srb.emb.angola@mfa.rs"
+          ]
         }
       }
     ],
@@ -1211,20 +1349,24 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-nonres-gy",
         "embassy": "Ambasada Republike Srbije (SAD) (pokriva Gvajana)",
         "embassyCyr": "Амбасада Републике Србије (Сједињене Америчке Државе) (покрива Гвајана)",
-        "email": "izbori@serbiaembusa.org",
-        "electionContactApproval": "source-confirmed",
-        "isElectionContactConfirmed": true,
+        "email": "izbori.washington@mfa.rs",
+        "electionContactApproval": "operator-approved",
+        "isElectionContactConfirmed": false,
         "website": "https://washington.mfa.gov.rs",
         "address": "1333 16th St NWВашингтон,DC 20036",
         "isResident": false,
         "coverageSourceEmail": "info@serbiaembusa.org",
         "coveringStationId": "st-us-emb-main",
         "electionNotice": {
-          "url": "https://washington.mfa.gov.rs/mediji/najave-i-obavestenja/obavestenje-o-prijavi-za-glasanje-u-inostranstvu",
+          "url": "https://washington.mfa.gov.rs/mediji/najave-i-obavestenja/obavestenje-o-prijavi-za-glasanje-u-inostranstvu-0",
           "title": "Обавештење о пријави за гласање у иностранству",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:38:01Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:45:10Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "izbori.washington@mfa.rs"
+          ]
         }
       }
     ],
@@ -1245,7 +1387,7 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-nonres-gt",
         "embassy": "Ambasada Republike Srbije (Meksiko) (pokriva Gvatemala)",
         "embassyCyr": "Амбасада Републике Србије (Мексико) (покрива Гватемала)",
-        "email": "embajadaserbiaenmexico@gmail.com",
+        "email": "cons.serbia.mex@gmail.com",
         "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://mexico.mfa.gov.rs",
@@ -1254,11 +1396,15 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "embajadaserbiaenmexico@gmail.com",
         "coveringStationId": "st-mx-emb-main",
         "electionNotice": {
-          "url": "https://mexico.mfa.gov.rs/mediji/najave-i-obavestenja/parlamentarni-izbori-u-srbiji-25-oktobra-2026-godine-ostvarivanje-birackog-prava-u-inostranstvu",
-          "title": "Парламентарни избори у Србији, 25. октобра 2026. године - Остваривање бирачког права у иностранству",
+          "url": "https://mexico.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:38:29Z",
-          "emailStatus": "no-email-extracted"
+          "observedAt": "2026-11-29T01:43:00Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "cons.serbia.mex@gmail.com"
+          ]
         }
       }
     ],
@@ -1286,14 +1432,7 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "42, rue des Frères Benali Abdellah (ex rue Parmentier)B.P.366, HYDRAАЛЖИР",
         "isResident": false,
         "coverageSourceEmail": "ambasada@ambserbie-alger.com",
-        "coveringStationId": "st-dz-emb-main",
-        "electionNotice": {
-          "url": "https://alger.mfa.gov.rs/mediji/aktivnosti/prijavljivanje-za-glasanje-na-izborima-25-oktobra-2026-godine",
-          "title": "ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ НА ИЗБОРИМА 25. ОКТОБРА 2026. ГОДИНЕ",
-          "electionYear": "2026",
-          "observedAt": "2026-09-12T12:37:58Z",
-          "emailStatus": "email-extracted"
-        }
+        "coveringStationId": "st-dz-emb-main"
       }
     ],
     "aliases": [
@@ -1321,14 +1460,7 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "42, rue des Frères Benali Abdellah (ex rue Parmentier)B.P.366, HYDRAАЛЖИР",
         "isResident": false,
         "coverageSourceEmail": "ambasada@ambserbie-alger.com",
-        "coveringStationId": "st-dz-emb-main",
-        "electionNotice": {
-          "url": "https://alger.mfa.gov.rs/mediji/aktivnosti/prijavljivanje-za-glasanje-na-izborima-25-oktobra-2026-godine",
-          "title": "ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ НА ИЗБОРИМА 25. ОКТОБРА 2026. ГОДИНЕ",
-          "electionYear": "2026",
-          "observedAt": "2026-09-12T12:37:58Z",
-          "emailStatus": "email-extracted"
-        }
+        "coveringStationId": "st-dz-emb-main"
       }
     ],
     "aliases": [
@@ -1348,20 +1480,24 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-nonres-gd",
         "embassy": "Ambasada Republike Srbije (SAD) (pokriva Grenada)",
         "embassyCyr": "Амбасада Републике Србије (Сједињене Америчке Државе) (покрива Гренада)",
-        "email": "izbori@serbiaembusa.org",
-        "electionContactApproval": "source-confirmed",
-        "isElectionContactConfirmed": true,
+        "email": "izbori.washington@mfa.rs",
+        "electionContactApproval": "operator-approved",
+        "isElectionContactConfirmed": false,
         "website": "https://washington.mfa.gov.rs",
         "address": "1333 16th St NWВашингтон,DC 20036",
         "isResident": false,
         "coverageSourceEmail": "info@serbiaembusa.org",
         "coveringStationId": "st-us-emb-main",
         "electionNotice": {
-          "url": "https://washington.mfa.gov.rs/mediji/najave-i-obavestenja/obavestenje-o-prijavi-za-glasanje-u-inostranstvu",
+          "url": "https://washington.mfa.gov.rs/mediji/najave-i-obavestenja/obavestenje-o-prijavi-za-glasanje-u-inostranstvu-0",
           "title": "Обавештење о пријави за гласање у иностранству",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:38:01Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:45:10Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "izbori.washington@mfa.rs"
+          ]
         }
       }
     ],
@@ -1389,8 +1525,7 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "10 Vazgen Sargsyan St. 0010 Yerevan Piazza Grande Business Center, 1st floor, office 109",
         "isResident": false,
         "coverageSourceEmail": "embserbia.yerevan@gmail.com",
-        "coveringStationId": "st-am-emb-main",
-        "electionNoticeStatus": "not-published"
+        "coveringStationId": "st-am-emb-main"
       }
     ],
     "aliases": [
@@ -1410,18 +1545,22 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-gr-emb-main",
         "embassy": "Ambasada Republike Srbije (Grčka)",
         "embassyCyr": "Амбасада Републике Србије (Грчка)",
-        "email": "embassy.athens.consular@mfa.rs",
+        "email": "atina.predsednicki-izbori@mfa.rs",
         "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://athens.mfa.gov.rs",
         "address": "106, Vasilissis Sofias Ave.11527 АТИНАГРЧКА",
         "isResident": true,
         "electionNotice": {
-          "url": "https://athens.mfa.gov.rs/mediji/najave-i-obavestenja/izbori-prijava-za-glasanje-na-parlamentarnim-izborima-nedelja-25-10-2026-godine",
-          "title": "ИЗБОРИ: ПРИЈАВА ЗА ГЛАСАЊЕ НА ПАРЛАМЕНТАРНИМ ИЗБОРИМА - недеља, 25.10.2026. године",
+          "url": "https://athens.mfa.gov.rs/mediji/najave-i-obavestenja/izbori-za-predsednika-republike-srbije-prijava-za-glasanje",
+          "title": "ИЗБОРИ ЗА ПРЕДСЕДНИКА РЕПУБЛИКЕ СРБИЈЕ - Пријава за гласање",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-14T13:12:20Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:41:04Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "atina.predsednicki-izbori@mfa.rs"
+          ]
         }
       },
       {
@@ -1435,11 +1574,15 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "Komninon 454624 СОЛУНГРЧКА",
         "isResident": true,
         "electionNotice": {
-          "url": "https://thessaloniki.mfa.gov.rs/mediji/aktivnosti/zbori-prijava-za-glasanje-na-parlamentarnim-izborima-nedelja-25-10-2026-godine",
-          "title": "ИЗБОРИ: ПРИЈАВА ЗА ГЛАСАЊЕ НА ПАРЛАМЕНТАРНИМ ИЗБОРИМА - недеља, 25.10.2026. године",
+          "url": "https://thessaloniki.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-14T13:12:20Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:40:23Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "srbcons@otenet.gr"
+          ]
         }
       }
     ],
@@ -1467,11 +1610,15 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "Svanevænget 362100 КОПЕНХАГЕНДАНСКА",
         "isResident": true,
         "electionNotice": {
-          "url": "https://copenhagen.mfa.gov.rs/mediji/aktivnosti/raspisivanje-izbora-za-narodne-poslanike-republike-srbije",
-          "title": "Расписивање избора за народне посланике Републике Србије",
+          "url": "https://copenhagen.mfa.gov.rs/mediji/aktivnosti/raspisani-izbori-za-predsednika-republike-srbije",
+          "title": "Расписани избори за председника Републике Србије",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:38:28Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:41:53Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "srb.emb.denmark@mfa.rs"
+          ]
         }
       }
     ],
@@ -1518,20 +1665,24 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-nonres-dm",
         "embassy": "Ambasada Republike Srbije (SAD) (pokriva Dominika)",
         "embassyCyr": "Амбасада Републике Србије (Сједињене Америчке Државе) (покрива Доминика)",
-        "email": "izbori@serbiaembusa.org",
-        "electionContactApproval": "source-confirmed",
-        "isElectionContactConfirmed": true,
+        "email": "izbori.washington@mfa.rs",
+        "electionContactApproval": "operator-approved",
+        "isElectionContactConfirmed": false,
         "website": "https://washington.mfa.gov.rs",
         "address": "1333 16th St NWВашингтон,DC 20036",
         "isResident": false,
         "coverageSourceEmail": "info@serbiaembusa.org",
         "coveringStationId": "st-us-emb-main",
         "electionNotice": {
-          "url": "https://washington.mfa.gov.rs/mediji/najave-i-obavestenja/obavestenje-o-prijavi-za-glasanje-u-inostranstvu",
+          "url": "https://washington.mfa.gov.rs/mediji/najave-i-obavestenja/obavestenje-o-prijavi-za-glasanje-u-inostranstvu-0",
           "title": "Обавештење о пријави за гласање у иностранству",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:38:01Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:45:10Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "izbori.washington@mfa.rs"
+          ]
         }
       }
     ],
@@ -1559,14 +1710,7 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "5ta Avenida, No. 4406, entre 44 y 46,Miramar Playa,ХАВАНА,КУБА",
         "isResident": false,
         "coverageSourceEmail": "officesrbhav@gmail.com",
-        "coveringStationId": "st-cu-emb-main",
-        "electionNotice": {
-          "url": "https://havana.mfa.gov.rs/mediji/najave-i-obavestenja/izbori-prijavljivanje-za-glasanje-u-inostranstvu-11-sep-2026-0",
-          "title": "Izbori: Prijavljivanje za glasanje u inostranstvu 11. sep 2026.",
-          "electionYear": "2026",
-          "observedAt": "2026-09-16T01:00:00Z",
-          "emailStatus": "no-email-extracted"
-        }
+        "coveringStationId": "st-cu-emb-main"
       }
     ],
     "aliases": [
@@ -1586,18 +1730,22 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-eg-emb-main",
         "embassy": "Ambasada Republike Srbije (Egipat)",
         "embassyCyr": "Амбасада Републике Србије (Египат)",
-        "email": "serbia@serbiaeg.com",
+        "email": "serbia.cairo@mfa.rs",
         "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://cairo.mfa.gov.rs",
         "address": "33, Al Mansour Mohamed St.,ZAMALEKКАИРОЕГИПАТ",
         "isResident": true,
         "electionNotice": {
-          "url": "https://cairo.mfa.gov.rs/mediji/aktivnosti/obavestenje-o-izborima-za-narodne-poslanike-narodne-skupstine-republike-srbije",
-          "title": "Обавештење о изборима за народне посланике Народне скупштине Републике Србије",
+          "url": "https://cairo.mfa.gov.rs/mediji/aktivnosti/poseta-delegacije-ministarstva-poljoprivrede-sumarstva-i-vodoprivrede-r-srbije-ar-egipat",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ 2026 – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-13T16:07:31Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:41:41Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "serbia.cairo@mfa.rs"
+          ]
         }
       }
     ],
@@ -1627,11 +1775,15 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "consulado.argentina@mfa.rs",
         "coveringStationId": "st-ar-emb-main",
         "electionNotice": {
-          "url": "https://buenosaires.mfa.gov.rs/mediji/aktivnosti/ambasador-lazic-predao-akreditivna-pisma-predsedniku-paragvaja",
-          "title": "Избори 2026: Пријављивање за гласање у иностранству",
+          "url": "https://buenosaires.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "Председнички избори: пријављивање за гласање у иностранству",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-13T16:07:31Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:41:35Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "consulado.argentina@mfa.rs"
+          ]
         }
       }
     ],
@@ -1661,11 +1813,15 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "srb.emb.angola@mfa.rs",
         "coveringStationId": "st-ao-emb-main",
         "electionNotice": {
-          "url": "https://luanda.mfa.gov.rs/mediji/najave-i-obavestenja/izbori-za-narodne-poslanike-narodne-skupstine-republike-srbije-2026-godine",
-          "title": "Избори за народне посланике Народне скупштине Републике Србије 2026. године",
+          "url": "https://luanda.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-14T13:12:20Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:42:50Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "srb.emb.angola@mfa.rs"
+          ]
         }
       }
     ],
@@ -1686,7 +1842,7 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-nonres-sv",
         "embassy": "Ambasada Republike Srbije (Meksiko) (pokriva El Salvador)",
         "embassyCyr": "Амбасада Републике Србије (Мексико) (покрива Ел Салвадор)",
-        "email": "embajadaserbiaenmexico@gmail.com",
+        "email": "cons.serbia.mex@gmail.com",
         "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://mexico.mfa.gov.rs",
@@ -1695,11 +1851,15 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "embajadaserbiaenmexico@gmail.com",
         "coveringStationId": "st-mx-emb-main",
         "electionNotice": {
-          "url": "https://mexico.mfa.gov.rs/mediji/najave-i-obavestenja/parlamentarni-izbori-u-srbiji-25-oktobra-2026-godine-ostvarivanje-birackog-prava-u-inostranstvu",
-          "title": "Парламентарни избори у Србији, 25. октобра 2026. године - Остваривање бирачког права у иностранству",
+          "url": "https://mexico.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:38:29Z",
-          "emailStatus": "no-email-extracted"
+          "observedAt": "2026-11-29T01:43:00Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "cons.serbia.mex@gmail.com"
+          ]
         }
       }
     ],
@@ -1720,7 +1880,7 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-nonres-er",
         "embassy": "Ambasada Republike Srbije (Kenija) (pokriva Eritreja)",
         "embassyCyr": "Амбасада Републике Србије (Кенија) (покрива Еритреја)",
-        "email": "srb.emb.kenya@mfa.rs",
+        "email": "srb.consular.kenya@mfa.rs",
         "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://nairobi.mfa.gov.rs",
@@ -1729,11 +1889,15 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "srb.emb.kenya@mfa.rs",
         "coveringStationId": "st-ke-emb-main",
         "electionNotice": {
-          "url": "https://nairobi.mfa.gov.rs/lat/mediji/aktivnosti/obavestenje-o-prijavi-za-glasanje-u-inostranstvu",
-          "title": "Obaveštenje o prijavi za glasanje u inostranstvu",
+          "url": "https://nairobi.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-15T14:45:50Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:43:16Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "srb.consular.kenya@mfa.rs"
+          ]
         }
       }
     ],
@@ -1754,7 +1918,7 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-nonres-sz",
         "embassy": "Ambasada Republike Srbije (Južna Afrika) (pokriva Esvatini)",
         "embassyCyr": "Амбасада Републике Србије (Јужна Африка) (покрива Есватини)",
-        "email": "info@srbembassy.org.za",
+        "email": "konzul@srbembassy.org.za",
         "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://pretoria.mfa.gov.rs",
@@ -1763,11 +1927,15 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "info@srbembassy.org.za",
         "coveringStationId": "st-za-emb-main",
         "electionNotice": {
-          "url": "https://pretoria.mfa.gov.rs/mediji/aktivnosti/izbori-prijavljivanje-za-glasanje-u-inostranstvu",
-          "title": "ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "url": "https://pretoria.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ (АМБАСАДА Р. СРБИЈЕ У ПРЕТОРИЈИ)",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:38:01Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:43:39Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "konzul@srbembassy.org.za"
+          ]
         }
       }
     ],
@@ -1797,11 +1965,15 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "office@serbianembassy.fi",
         "coveringStationId": "st-fi-emb-main",
         "electionNotice": {
-          "url": "https://helsinki.mfa.gov.rs/mediji/najave-i-obavestenja/vazno-obavestenje-izbori-2026",
-          "title": "ВАЖНО ОБАВЕШТЕЊЕ - ИЗБОРИ 2026.",
+          "url": "https://helsinki.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ: пријављивање за гласање у иностранству",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:37:58Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:42:21Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "info@serbianembassy.fi"
+          ]
         }
       }
     ],
@@ -1881,11 +2053,16 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "serviaemba@netcabo.pt",
         "coveringStationId": "st-pt-emb-main",
         "electionNotice": {
-          "url": "https://lisbon.mfa.gov.rs/mediji/aktivnosti/obavestenje-o-prijavi-za-glasanje-u-inostranstvu",
+          "url": "https://lisbon.mfa.gov.rs/mediji/najave-i-obavestenja/obavestenje-o-prijavi-za-glasanje-u-inostranstvu",
           "title": "Обавештење о пријави за гласање у иностранству",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T19:24:39Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:39:51Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "serviaemba@netcabo.pt",
+            "srb.emb.portugal@mfa.rs"
+          ]
         }
       }
     ],
@@ -1939,11 +2116,15 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "10, Bodenheimer St.62008 ТЕЛ АВИВИЗРАЕЛ",
         "isResident": true,
         "electionNotice": {
-          "url": "https://telaviv.mfa.gov.rs/mediji/aktivnosti/obavestenje-o-postupku-ostvarivanja-birackog-prava-drzavljana-srbije-koji-imaju-boraviste-u-izraelu",
-          "title": "ОБАВЕШТЕЊЕ О ПОСТУПКУ ОСТВАРИВАЊА БИРАЧКОГ ПРАВА ДРЖАВЉАНА СРБИЈЕ КОЈИ ИМАЈУ БОРАВИШТЕ У ИЗРАЕЛУ",
+          "url": "https://telaviv.mfa.gov.rs/mediji/aktivnosti/prijavljivanje-drzavljana-srbije-sa-boravistem-u-izraelu-za-glasanje-na-predsednickim-izborima",
+          "title": "ПРИЈАВЉИВАЊЕ ДРЖАВЉАНА СРБИЈЕ СА БОРАВИШТЕМ У ИЗРАЕЛУ ЗА ГЛАСАЊЕ НА ПРЕДСЕДНИЧКИМ ИЗБОРИМА",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:38:29Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:44:30Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "srb.emb.israel@mfa.rs"
+          ]
         }
       }
     ],
@@ -1996,11 +2177,17 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "Jl. HOS Cokroaminoto 109,Menteng 10310ЏАКАРТА ПУСАТИНДОНЕЗИЈА",
         "isResident": true,
         "electionNotice": {
-          "url": "https://jakarta.mfa.gov.rs/mediji/aktuelnosti",
-          "title": "ОБАВЕШТЕЊЕ О ПРИЈАВИ ЗА ГЛАСАЊЕ НА ПРЕДСТОЈЕЋИМ ПАРЛАМЕНТАРНИМ ИЗБОРИМА 25. ОКТОБРА 2026. ГОДИНЕ",
+          "url": "https://jakarta.mfa.gov.rs/mediji/aktivnosti/prijava-za-glasanje-u-inostranstvu-za-predsednicke-izbore-27-decembra-2026",
+          "title": "ПРИЈАВА ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ ЗА ПРЕДСЕДНИЧКЕ ИЗБОРЕ 27. ДЕЦЕМБРА 2026.",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-15T14:41:27Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:42:32Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "consular.jakarta@mfa.rs",
+            "embjakarta@serbian-embassy.org",
+            "srb.emb.indonesia@mfa.rs"
+          ]
         }
       }
     ],
@@ -2046,12 +2233,23 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-ir-emb-main",
         "embassy": "Ambasada Republike Srbije (Iran)",
         "embassyCyr": "Амбасада Републике Србије (Иран)",
-        "email": "konzularno@serbiatehran.com",
-        "electionContactApproval": "unconfirmed",
+        "email": "embassy@serbiatehran.com",
+        "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://tehran.mfa.gov.rs",
         "address": "No. 3, 4th Alley, North Mohammad Reza Shajarian St.,Shahrak e Qods (Gharb), Tehran, IRAN",
-        "isResident": true
+        "isResident": true,
+        "electionNotice": {
+          "url": "https://tehran.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
+          "electionYear": "2026",
+          "observedAt": "2026-11-29T01:44:29Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "embassy@serbiatehran.com"
+          ]
+        }
       }
     ],
     "aliases": [
@@ -2080,11 +2278,15 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "consular.london@mfa.rs",
         "coveringStationId": "st-gb-emb-main",
         "electionNotice": {
-          "url": "https://london.mfa.gov.rs/lat/mediji/najave-i-obavestenja/prijavljivanje-za-glasanje-na-izborima-25-oktobra-2026-godine",
-          "title": "PRIJAVLjIVANjE ZA GLASANjE NA IZBORIMA  25. OKTOBRA 2026. GODINE",
+          "url": "https://london.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:38:28Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:39:45Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "izbori.london@mfa.rs"
+          ]
         }
       }
     ],
@@ -2105,7 +2307,7 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-nonres-is",
         "embassy": "Ambasada Republike Srbije (Norveška) (pokriva Island)",
         "embassyCyr": "Амбасада Републике Србије (Норвешка) (покрива Исланд)",
-        "email": "izbori.oslo2026@mfa.rs",
+        "email": "izbori.oslo@mfa.rs",
         "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://www.oslo.mfa.gov.rs",
@@ -2114,11 +2316,15 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "ambasada@serbianembassy.no",
         "coveringStationId": "st-no-emb-main",
         "electionNotice": {
-          "url": "https://oslo.mfa.gov.rs/mediji/aktivnosti/izbori-za-narodne-poslanike-narodne-skupstine-republike-srbije-2026-prijem-zahteva-za-glasanje-u-inostranstvu",
-          "title": "ИЗБОРИ ЗА НАРОДНЕ ПОСЛАНИКЕ НАРОДНЕ СКУПШТИНЕ РЕПУБЛИКЕ СРБИЈЕ 2026 - пријем захтева за гласање у иностранству",
+          "url": "https://oslo.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ - ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:38:29Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:40:00Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "izbori.oslo@mfa.rs"
+          ]
         }
       }
     ],
@@ -2148,11 +2354,17 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "consular.jakarta@mfa.rs",
         "coveringStationId": "st-id-emb-main",
         "electionNotice": {
-          "url": "https://jakarta.mfa.gov.rs/mediji/aktuelnosti",
-          "title": "ОБАВЕШТЕЊЕ О ПРИЈАВИ ЗА ГЛАСАЊЕ НА ПРЕДСТОЈЕЋИМ ПАРЛАМЕНТАРНИМ ИЗБОРИМА 25. ОКТОБРА 2026. ГОДИНЕ",
+          "url": "https://jakarta.mfa.gov.rs/mediji/aktivnosti/prijava-za-glasanje-u-inostranstvu-za-predsednicke-izbore-27-decembra-2026",
+          "title": "ПРИЈАВА ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ ЗА ПРЕДСЕДНИЧКЕ ИЗБОРЕ 27. ДЕЦЕМБРА 2026.",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-15T14:41:27Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:42:32Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "consular.jakarta@mfa.rs",
+            "embjakarta@serbian-embassy.org",
+            "srb.emb.indonesia@mfa.rs"
+          ]
         }
       }
     ],
@@ -2180,11 +2392,16 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "Via dei Monti Parioli 2000197 РИМИТАЛИЈА",
         "isResident": true,
         "electionNotice": {
-          "url": "https://roma.mfa.gov.rs/mediji/najave-i-obavestenja/prijavljivanje-za-glasanje-na-izborima-25-oktobra-2026-godine-10-septembar-2026-godine",
-          "title": "ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ НА ИЗБОРИМА 25. ОКТОБРА 2026. ГОДИНЕ",
+          "url": "https://roma.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:37:59Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:43:56Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "izbori.rim@mfa.rs",
+            "srb.office.valletta@mfa.rs"
+          ]
         }
       },
       {
@@ -2198,11 +2415,15 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "Strada del Friuli 5434136 ТРСТИТАЛИЈА",
         "isResident": true,
         "electionNotice": {
-          "url": "https://trieste.mfa.gov.rs/mediji/aktivnosti/razgovor-konzula-zerana-paunovica-sa-prefektom-i-kvestorom-udina",
-          "title": "ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "url": "https://trieste.mfa.gov.rs/mediji/najave-i-obavestenja/izdavanje-potvrda-studentima",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ - ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T19:24:37Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:44:52Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "izboritrst@gmail.com"
+          ]
         }
       },
       {
@@ -2216,11 +2437,15 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "Via Pantano 220122 МИЛАНОИТАЛИЈА",
         "isResident": true,
         "electionNotice": {
-          "url": "https://milano.mfa.gov.rs/mediji/aktivnosti/prijavljivanje-za-glasanje-na-parlamentarnim-izborima-25-oktobra-2026-godine",
-          "title": "ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ НА ПАРЛАМЕНТАРНИМ ИЗБОРИМА 25. ОКТОБРА 2026. ГОДИНЕ",
+          "url": "https://milano.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:37:58Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:43:06Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "pi@gkrsmi.it"
+          ]
         }
       }
     ],
@@ -2248,14 +2473,7 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "5ta Avenida, No. 4406, entre 44 y 46,Miramar Playa,ХАВАНА,КУБА",
         "isResident": false,
         "coverageSourceEmail": "officesrbhav@gmail.com",
-        "coveringStationId": "st-cu-emb-main",
-        "electionNotice": {
-          "url": "https://havana.mfa.gov.rs/mediji/najave-i-obavestenja/izbori-prijavljivanje-za-glasanje-u-inostranstvu-11-sep-2026-0",
-          "title": "Izbori: Prijavljivanje za glasanje u inostranstvu 11. sep 2026.",
-          "electionYear": "2026",
-          "observedAt": "2026-09-16T01:00:00Z",
-          "emailStatus": "no-email-extracted"
-        }
+        "coveringStationId": "st-cu-emb-main"
       }
     ],
     "aliases": [
@@ -2282,11 +2500,15 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "4-16-12 Takanawa,Minato-ku108-0074 ТОКИОЈАПАН",
         "isResident": true,
         "electionNotice": {
-          "url": "https://tokyo.mfa.gov.rs/mediji/najave-i-obavestenja/ostvarivanje-birackog-prava-na-izborima-25-oktobra",
-          "title": "ОСТВАРИВАЊE БИРАЧКОГ ПРАВА НА ИЗБОРИМА 25. ОКТОБРА",
+          "url": "https://tokyo.mfa.gov.rs/mediji/najave-i-obavestenja/ostvarivanje-birackog-prava-na-izborima-27-decembra",
+          "title": "ОСТВАРИВАЊE БИРАЧКОГ ПРАВА НА ИЗБОРИМА 27. ДЕЦЕМБРА",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:37:59Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:44:46Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "srb.emb.japan@mfa.rs"
+          ]
         }
       }
     ],
@@ -2339,8 +2561,7 @@ export const COUNTRIES: VotingCountry[] = [
         "isElectionContactConfirmed": false,
         "website": "",
         "address": "10 Vazgen Sargsyan St. 0010 Yerevan Piazza Grande Business Center, 1st floor, office 109",
-        "isResident": true,
-        "electionNoticeStatus": "not-published"
+        "isResident": true
       }
     ],
     "aliases": [
@@ -2387,18 +2608,22 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-za-emb-main",
         "embassy": "Ambasada Republike Srbije (Južna Afrika)",
         "embassyCyr": "Амбасада Републике Србије (Јужна Африка)",
-        "email": "info@srbembassy.org.za",
+        "email": "konzul@srbembassy.org.za",
         "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://pretoria.mfa.gov.rs",
         "address": "Marais163,Brooklyn 0181, P.O.B 13026HATFIELD 0028ПреторијаЈужна Африка",
         "isResident": true,
         "electionNotice": {
-          "url": "https://pretoria.mfa.gov.rs/mediji/aktivnosti/izbori-prijavljivanje-za-glasanje-u-inostranstvu",
-          "title": "ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "url": "https://pretoria.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ (АМБАСАДА Р. СРБИЈЕ У ПРЕТОРИЈИ)",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:38:01Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:43:39Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "konzul@srbembassy.org.za"
+          ]
         }
       }
     ],
@@ -2426,11 +2651,15 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "22nd Floor, Booyoung Taepyeong Building,55 Sejong-daero,Jung-guСЕУЛРЕПУБЛИКА КОРЕЈА",
         "isResident": true,
         "electionNotice": {
-          "url": "https://seoul.mfa.gov.rs/mediji/aktivnosti/ostvarivanje-birackog-prava-na-izborima-25-oktobra",
-          "title": "ОСТВАРИВАЊE БИРАЧКОГ ПРАВА НА ИЗБОРИМА 25. ОКТОБРА",
+          "url": "https://seoul.mfa.gov.rs/mediji/najave-i-obavestenja/ostvarivanje-birackog-prava-na-izborima-27-decembra-2026",
+          "title": "ОСТВАРИВАЊE БИРАЧКОГ ПРАВА НА ИЗБОРИМА 27. ДЕЦЕМБРА 2026.",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:38:29Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:44:08Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "srb.emb.repkorea@mfa.rs"
+          ]
         }
       }
     ],
@@ -2452,7 +2681,7 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-nonres-ss",
         "embassy": "Ambasada Republike Srbije (Kenija) (pokriva Južni Sudan)",
         "embassyCyr": "Амбасада Републике Србије (Кенија) (покрива Јужни Судан)",
-        "email": "srb.emb.kenya@mfa.rs",
+        "email": "srb.consular.kenya@mfa.rs",
         "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://nairobi.mfa.gov.rs",
@@ -2461,11 +2690,15 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "srb.emb.kenya@mfa.rs",
         "coveringStationId": "st-ke-emb-main",
         "electionNotice": {
-          "url": "https://nairobi.mfa.gov.rs/lat/mediji/aktivnosti/obavestenje-o-prijavi-za-glasanje-u-inostranstvu",
-          "title": "Obaveštenje o prijavi za glasanje u inostranstvu",
+          "url": "https://nairobi.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-15T14:45:50Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:43:16Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "srb.consular.kenya@mfa.rs"
+          ]
         }
       }
     ],
@@ -2493,11 +2726,15 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "Sariarka 6010000 АстанаРепублика Казахстан",
         "isResident": true,
         "electionNotice": {
-          "url": "https://astana.mfa.gov.rs/mediji/najave-i-obavestenja/izbori-za-narodne-poslanike-25-10-2026-prijavljivanje-za-glasanje-u-inostranstvu",
-          "title": "Избори за народне посланике 25.10.2026.- пријављивање за гласање у иностранству",
+          "url": "https://astana.mfa.gov.rs/mediji/aktivnosti/izbori-za-predsednika-republike-srbije-27-12-2026-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ИЗБОРИ ЗА ПРЕДСЕДНИКА РЕПУБЛИКЕ СРБИЈЕ 27.12.2026.- ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-14T13:12:20Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:40:49Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "amb.astana@mail.ru"
+          ]
         }
       }
     ],
@@ -2527,11 +2764,17 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "consular.jakarta@mfa.rs",
         "coveringStationId": "st-id-emb-main",
         "electionNotice": {
-          "url": "https://jakarta.mfa.gov.rs/mediji/aktuelnosti",
-          "title": "ОБАВЕШТЕЊЕ О ПРИЈАВИ ЗА ГЛАСАЊЕ НА ПРЕДСТОЈЕЋИМ ПАРЛАМЕНТАРНИМ ИЗБОРИМА 25. ОКТОБРА 2026. ГОДИНЕ",
+          "url": "https://jakarta.mfa.gov.rs/mediji/aktivnosti/prijava-za-glasanje-u-inostranstvu-za-predsednicke-izbore-27-decembra-2026",
+          "title": "ПРИЈАВА ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ ЗА ПРЕДСЕДНИЧКЕ ИЗБОРЕ 27. ДЕЦЕМБРА 2026.",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-15T14:41:27Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:42:32Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "consular.jakarta@mfa.rs",
+            "embjakarta@serbian-embassy.org",
+            "srb.emb.indonesia@mfa.rs"
+          ]
         }
       }
     ],
@@ -2579,36 +2822,44 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-ca-emb-main",
         "embassy": "Ambasada Republike Srbije (Kanada)",
         "embassyCyr": "Амбасада Републике Србије (Канада)",
-        "email": "consular.ottawa@mfa.rs",
+        "email": "izbori.ottawa@mfa.rs",
         "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://ottawa.mfa.gov.rs",
         "address": "21, Blackburn AvenueОТАВА Онтарио K1N 8A2КАНАДА",
         "isResident": true,
         "electionNotice": {
-          "url": "https://ottawa.mfa.gov.rs/mediji/najave-i-obavestenja/obavestenje-o-izborima-za-narodne-poslanike-narodne-skupstine-republike-srbije",
-          "title": "Обавештење о изборима за народне посланике Народне скупштине Републике Србије",
+          "url": "https://ottawa.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:38:28Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:43:37Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "izbori.ottawa@mfa.rs"
+          ]
         }
       },
       {
         "id": "st-ca-cons-toronto",
         "embassy": "Generalni konzulat Republike Srbije (Toronto)",
         "embassyCyr": "Генерални конзулат Републике Србије (Торонто)",
-        "email": "izbori@rogers.com",
-        "electionContactApproval": "source-confirmed",
-        "isElectionContactConfirmed": true,
+        "email": "izboripredsednik2026@rogers.com",
+        "electionContactApproval": "operator-approved",
+        "isElectionContactConfirmed": false,
         "website": "https://toronto.mfa.gov.rs",
         "address": "40 Eglinton Avenue East, 7 floor,unit 701 M4P 3A2ТОРОНТО, ON M4P 3A2КАНАДА",
         "isResident": true,
         "electionNotice": {
-          "url": "https://toronto.mfa.gov.rs/mediji/aktivnosti/parlamentarni-izbori-25-10-2026",
-          "title": "Обавештење о изборима за народне посланике Народне скупштине Републике Србије",
+          "url": "https://toronto.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "Председнички избори – пријављивање за гласање у иностранству",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:37:54Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:44:47Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "izboripredsednik2026@rogers.com"
+          ]
         }
       }
     ],
@@ -2634,14 +2885,7 @@ export const COUNTRIES: VotingCountry[] = [
         "isElectionContactConfirmed": false,
         "website": "https://doha.mfa.gov.rs",
         "address": "Zone 66, West Bay, Um Al Seneem no.5,Doha, Qatar, P.O. Box 22195,Катар",
-        "isResident": true,
-        "electionNotice": {
-          "url": "https://doha.mfa.gov.rs/mediji/aktivnosti/prijava-za-glasanje-na-parlamentarnim-izborima-koji-ce-biti-odrzani-25-oktobra-2026-godine",
-          "title": "ПРИЈАВA ЗА ГЛАСАЊЕ НА ПАРЛАМЕНТАРНИМ ИЗБОРИМА КОЈИ ЋЕ БИТИ ОДРЖАНИ 25. ОКТОБРА 2026. ГОДИНЕ",
-          "electionYear": "2026",
-          "observedAt": "2026-09-12T19:24:39Z",
-          "emailStatus": "email-extracted"
-        }
+        "isResident": true
       }
     ],
     "aliases": [
@@ -2661,18 +2905,22 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-ke-emb-main",
         "embassy": "Ambasada Republike Srbije (Kenija)",
         "embassyCyr": "Амбасада Републике Србије (Кенија)",
-        "email": "srb.emb.kenya@mfa.rs",
+        "email": "srb.consular.kenya@mfa.rs",
         "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://nairobi.mfa.gov.rs",
         "address": "Fortis Tower, Woodvale Grove, 6th floor,00100 НАЈРОБИ,КЕНИЈА",
         "isResident": true,
         "electionNotice": {
-          "url": "https://nairobi.mfa.gov.rs/lat/mediji/aktivnosti/obavestenje-o-prijavi-za-glasanje-u-inostranstvu",
-          "title": "Obaveštenje o prijavi za glasanje u inostranstvu",
+          "url": "https://nairobi.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-15T14:45:50Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:43:16Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "srb.consular.kenya@mfa.rs"
+          ]
         }
       }
     ],
@@ -2700,11 +2948,15 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "San Li Tun, Dong 6 Jie 1100600 ПЕКИНГН.Р. КИНА",
         "isResident": true,
         "electionNotice": {
-          "url": "https://beijing.mfa.gov.rs/mediji/aktivnosti/obavestenje-za-upis-u-biracki-spisak-za-glasanje-u-inostranstvu",
-          "title": "ОБАВЕШТЕЊЕ ЗА УПИС У БИРАЧКИ СПИСАК ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "url": "https://beijing.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:37:55Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:41:11Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "srb.emb.china@mfa.rs"
+          ]
         }
       },
       {
@@ -2718,11 +2970,15 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "Rm, 801, No.1, Lane 60, Lyon Garden,Ronghua East Road, Gu Bei New Area,ШАНГАЈ 201103Н.Р. КИНА",
         "isResident": true,
         "electionNotice": {
-          "url": "https://shanghai.mfa.gov.rs/mediji/najave-i-obavestenja/parlamentarni-izbori-2026",
-          "title": "Парламентарни избори 2026",
+          "url": "https://shanghai.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "Председнички избори: пријављивање за гласање у иностранству",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T19:24:39Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:44:08Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "srb.cons.shanghai@mfa.rs"
+          ]
         }
       }
     ],
@@ -2750,11 +3006,15 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "2, Vasilissis Olgas Street1101 НИКОЗИЈА КИПАР",
         "isResident": true,
         "electionNotice": {
-          "url": "https://nicosia.mfa.gov.rs/mediji/najave-i-obavestenja/izbori-prijavljivanje-za-glasanje-u-inostranstvu",
-          "title": "ИЗБОРИ: ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "url": "https://nicosia.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ: ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T19:24:39Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:43:37Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "izbori.nikozija@mfa.rs"
+          ]
         }
       }
     ],
@@ -2784,11 +3044,15 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "konzularno.moskva@mfa.rs",
         "coveringStationId": "st-ru-emb-main",
         "electionNotice": {
-          "url": "https://moskva.mfa.gov.rs/mediji/aktivnosti/parlamentarni-izbori-u-republici-srbiji-25-oktobar-2026-godine",
-          "title": "ПАРЛАМЕНТАРНИ ИЗБОРИ У РЕПУБЛИЦИ СРБИЈИ 25. ОКТОБРА 2026. ГОДИНЕ",
+          "url": "https://moskva.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-2026-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ 2026 - ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T19:24:40Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:39:46Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "konzularno.moskva@mfa.rs"
+          ]
         }
       }
     ],
@@ -2820,11 +3084,16 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "srb.emb.australia@mfa.rs",
         "coveringStationId": "st-au-emb-main",
         "electionNotice": {
-          "url": "https://canberra.mfa.gov.rs/mediji/najave-i-obavestenja/izbori-prijavljivanje-za-glasanje-u-inostranstvu",
-          "title": "ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "url": "https://canberra.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:37:57Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:41:47Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "consular.canberra@mfa.rs",
+            "srb.cons.sydney@mfa.rs"
+          ]
         }
       }
     ],
@@ -2845,20 +3114,24 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-nonres-co",
         "embassy": "Ambasada Republike Srbije (SAD) (pokriva Kolumbija)",
         "embassyCyr": "Амбасада Републике Србије (Сједињене Америчке Државе) (покрива Колумбија)",
-        "email": "izbori@serbiaembusa.org",
-        "electionContactApproval": "source-confirmed",
-        "isElectionContactConfirmed": true,
+        "email": "izbori.washington@mfa.rs",
+        "electionContactApproval": "operator-approved",
+        "isElectionContactConfirmed": false,
         "website": "https://washington.mfa.gov.rs",
         "address": "1333 16th St NWВашингтон,DC 20036",
         "isResident": false,
         "coverageSourceEmail": "info@serbiaembusa.org",
         "coveringStationId": "st-us-emb-main",
         "electionNotice": {
-          "url": "https://washington.mfa.gov.rs/mediji/najave-i-obavestenja/obavestenje-o-prijavi-za-glasanje-u-inostranstvu",
+          "url": "https://washington.mfa.gov.rs/mediji/najave-i-obavestenja/obavestenje-o-prijavi-za-glasanje-u-inostranstvu-0",
           "title": "Обавештење о пријави за гласање у иностранству",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:38:01Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:45:10Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "izbori.washington@mfa.rs"
+          ]
         }
       }
     ],
@@ -2879,7 +3152,7 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-nonres-cr",
         "embassy": "Ambasada Republike Srbije (Meksiko) (pokriva Kostarika)",
         "embassyCyr": "Амбасада Републике Србије (Мексико) (покрива Костарика)",
-        "email": "embajadaserbiaenmexico@gmail.com",
+        "email": "cons.serbia.mex@gmail.com",
         "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://mexico.mfa.gov.rs",
@@ -2888,11 +3161,15 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "embajadaserbiaenmexico@gmail.com",
         "coveringStationId": "st-mx-emb-main",
         "electionNotice": {
-          "url": "https://mexico.mfa.gov.rs/mediji/najave-i-obavestenja/parlamentarni-izbori-u-srbiji-25-oktobra-2026-godine-ostvarivanje-birackog-prava-u-inostranstvu",
-          "title": "Парламентарни избори у Србији, 25. октобра 2026. године - Остваривање бирачког права у иностранству",
+          "url": "https://mexico.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:38:29Z",
-          "emailStatus": "no-email-extracted"
+          "observedAt": "2026-11-29T01:43:00Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "cons.serbia.mex@gmail.com"
+          ]
         }
       }
     ],
@@ -2918,14 +3195,7 @@ export const COUNTRIES: VotingCountry[] = [
         "isElectionContactConfirmed": false,
         "website": "https://havana.mfa.gov.rs",
         "address": "5ta Avenida, No. 4406, entre 44 y 46,Miramar Playa,ХАВАНА,КУБА",
-        "isResident": true,
-        "electionNotice": {
-          "url": "https://havana.mfa.gov.rs/mediji/najave-i-obavestenja/izbori-prijavljivanje-za-glasanje-u-inostranstvu-11-sep-2026-0",
-          "title": "Izbori: Prijavljivanje za glasanje u inostranstvu 11. sep 2026.",
-          "electionYear": "2026",
-          "observedAt": "2026-09-16T01:00:00Z",
-          "emailStatus": "no-email-extracted"
-        }
+        "isResident": true
       }
     ],
     "aliases": [
@@ -2997,7 +3267,7 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-nonres-ls",
         "embassy": "Ambasada Republike Srbije (Južna Afrika) (pokriva Lesoto)",
         "embassyCyr": "Амбасада Републике Србије (Јужна Африка) (покрива Лесото)",
-        "email": "info@srbembassy.org.za",
+        "email": "konzul@srbembassy.org.za",
         "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://pretoria.mfa.gov.rs",
@@ -3006,11 +3276,15 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "info@srbembassy.org.za",
         "coveringStationId": "st-za-emb-main",
         "electionNotice": {
-          "url": "https://pretoria.mfa.gov.rs/mediji/aktivnosti/izbori-prijavljivanje-za-glasanje-u-inostranstvu",
-          "title": "ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "url": "https://pretoria.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ (АМБАСАДА Р. СРБИЈЕ У ПРЕТОРИЈИ)",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:38:01Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:43:39Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "konzul@srbembassy.org.za"
+          ]
         }
       }
     ],
@@ -3040,11 +3314,15 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "srb.emb.latvia@mfa.rs",
         "coveringStationId": "st-se-emb-main",
         "electionNotice": {
-          "url": "https://stockholm.mfa.gov.rs/mediji/najave-i-obavestenja/raspisivanje-izbora-za-narodne-poslanike-republike-srbije",
-          "title": "Расписивање избора за народне посланике Републике Србије",
+          "url": "https://stockholm.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "Расписани избори за председника Републике Србије",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:38:29Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:44:21Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "izbori.se@mfa.rs"
+          ]
         }
       },
       {
@@ -3060,11 +3338,15 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "srb.emb.sweden@mfa.rs",
         "coveringStationId": "st-se-emb-main",
         "electionNotice": {
-          "url": "https://stockholm.mfa.gov.rs/mediji/najave-i-obavestenja/raspisivanje-izbora-za-narodne-poslanike-republike-srbije",
-          "title": "Расписивање избора за народне посланике Републике Србије",
+          "url": "https://stockholm.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "Расписани избори за председника Републике Србије",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T19:19:51Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:44:21Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "izbori.se@mfa.rs"
+          ]
         }
       }
     ],
@@ -3092,11 +3374,15 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "Jounieh-Kaslik Roundabout,Etoile Center (Zara Building),2nd floor,Lebanon",
         "isResident": true,
         "electionNotice": {
-          "url": "https://beirut.mfa.gov.rs/lat/mediji/aktivnosti/izbori-prijavljivanje-za-glasanje-u-inostranstvu",
-          "title": "Izbori: Prijavljivanje za glasanje u inostranstvu",
+          "url": "https://beirut.mfa.gov.rs/mediji/aktivnosti/predesednicki-izbori-prijavljivanje-za-glasanje",
+          "title": "Предеседнички избори: Пријављивање за гласање",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-15T14:45:50Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:41:20Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "beirut.dkp@gmail.com"
+          ]
         }
       }
     ],
@@ -3144,18 +3430,22 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-ly-emb-main",
         "embassy": "Ambasada Republike Srbije (Libija)",
         "embassyCyr": "Амбасада Републике Србије (Либија)",
-        "email": "srb.emb.libya@mfa.rs",
+        "email": "embassyofserbiainlibia@gmail.com",
         "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://www.tripoli.mfa.gov.rs",
         "address": "Kvart Ben Ašur, Abdal Ben Salam P.O.Box 1087 ТРИПОЛИ ЛИБИЈА",
         "isResident": true,
         "electionNotice": {
-          "url": "https://tripoli.mfa.gov.rs/mediji/aktivnosti/obavestenje-za-drzavljane-republike-srbije-koji-borave-u-drzavi-libiji-o-ostvarivanju-birackog-prava-na-izborima-koji-ce-biti-odrzani-25-oktobra-2026",
-          "title": "ОБАВЕШТЕЊЕ ЗА ДРЖАВЉАНЕ РЕПУБЛИКЕ СРБИЈЕ КОЈИ БОРАВЕ У ДРЖАВИ ЛИБИЈИ О ОСТВАРИВАЊУ БИРАЧКОГ ПРАВА НА ИЗБОРИМА КОЈИ ЋЕ БИТИ ОДРЖАНИ 25. ОКТОБРА 2026. Г.",
+          "url": "https://tripoli.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T19:24:39Z",
-          "emailStatus": "no-email-extracted"
+          "observedAt": "2026-11-29T01:40:16Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "embassyofserbiainlibia@gmail.com"
+          ]
         }
       }
     ],
@@ -3185,11 +3475,15 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "embassy.warsaw@mfa.rs",
         "coveringStationId": "st-pl-emb-main",
         "electionNotice": {
-          "url": "https://warsaw.mfa.gov.rs/mediji/aktivnosti/prijava-za-glasanje-na-parlamentarnim-izborima-koji-ce-biti-odrzani-25-oktobra-2026-godine",
-          "title": "ПРИЈАВA ЗА ГЛАСАЊЕ НА ПАРЛАМЕНТАРНИМ ИЗБОРИМА КОЈИ ЋЕ БИТИ ОДРЖАНИ 25. ОКТОБРА 2026. ГОДИНЕ",
+          "url": "https://warsaw.mfa.gov.rs/mediji/aktivnosti/prijava-za-glasanje-na-predsednickim-izborima-nedelja-27-decembar-2026-godine",
+          "title": "ПРИЈАВA ЗА ГЛАСАЊЕ НА ПРЕДСЕДНИЧКИМ ИЗБОРИМА, недеља, 27. децембар 2026. године",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:38:01Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:45:04Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "consular.warsaw@mfa.rs"
+          ]
         }
       }
     ],
@@ -3210,7 +3504,7 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-nonres-li",
         "embassy": "Ambasada Republike Srbije (Švajcarska) (pokriva Lihtenštajn)",
         "embassyCyr": "Амбасада Републике Србије (Швајцарска) (покрива Лихтенштајн)",
-        "email": "konzul@ambasadasrbije.ch",
+        "email": "izbori.bern@mfa.rs",
         "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://berne.mfa.gov.rs",
@@ -3219,11 +3513,15 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "info@ambasadasrbije.ch",
         "coveringStationId": "st-ch-emb-main",
         "electionNotice": {
-          "url": "https://berne.mfa.gov.rs/mediji/aktivnosti/obavestenje-o-prijavi-za-glasanje-u-inostranstvu",
-          "title": "ОБАВЕШТЕЊЕ О ПРИЈАВИ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "url": "https://berne.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – пријављивање за гласање у иностранству",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:37:55Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:41:22Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "izbori.bern@mfa.rs"
+          ]
         }
       }
     ],
@@ -3253,11 +3551,15 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "konzularno.brisel@mfa.rs",
         "coveringStationId": "st-be-emb-main",
         "electionNotice": {
-          "url": "https://brussels.mfa.gov.rs/mediji/najave-i-obavestenja/raspisivanje-izbora-za-narodne-poslanike",
-          "title": "Рaсписивање избора за народне посланике",
+          "url": "https://brussels.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "Председнички избори - Пријављивање за гласање у иностранству",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:37:54Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:41:34Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "izbori.brisel@mfa.rs"
+          ]
         }
       }
     ],
@@ -3278,7 +3580,7 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-nonres-mg",
         "embassy": "Ambasada Republike Srbije (Južna Afrika) (pokriva Madagaskar)",
         "embassyCyr": "Амбасада Републике Србије (Јужна Африка) (покрива Мадагаскар)",
-        "email": "info@srbembassy.org.za",
+        "email": "konzul@srbembassy.org.za",
         "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://pretoria.mfa.gov.rs",
@@ -3287,11 +3589,15 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "info@srbembassy.org.za",
         "coveringStationId": "st-za-emb-main",
         "electionNotice": {
-          "url": "https://pretoria.mfa.gov.rs/mediji/aktivnosti/izbori-prijavljivanje-za-glasanje-u-inostranstvu",
-          "title": "ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "url": "https://pretoria.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ (АМБАСАДА Р. СРБИЈЕ У ПРЕТОРИЈИ)",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:38:01Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:43:39Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "konzul@srbembassy.org.za"
+          ]
         }
       }
     ],
@@ -3319,11 +3625,15 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "Dozsa Gyorgy ut 92/b H-1068 БУДИМПЕШТА МАЂАРСКА",
         "isResident": true,
         "electionNotice": {
-          "url": "https://budapest.mfa.gov.rs/mediji/najave-i-obavestenja/izbori-za-narodne-poslanike-2026",
-          "title": "Избори за народне посланике 2026",
+          "url": "https://budapest.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-14T13:12:20Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:39:46Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "budapest-consulat@serbiaemb.t-online.hu"
+          ]
         }
       }
     ],
@@ -3344,7 +3654,7 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-nonres-mw",
         "embassy": "Ambasada Republike Srbije (Južna Afrika) (pokriva Malavi)",
         "embassyCyr": "Амбасада Републике Србије (Јужна Африка) (покрива Малави)",
-        "email": "info@srbembassy.org.za",
+        "email": "konzul@srbembassy.org.za",
         "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://pretoria.mfa.gov.rs",
@@ -3353,11 +3663,15 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "info@srbembassy.org.za",
         "coveringStationId": "st-za-emb-main",
         "electionNotice": {
-          "url": "https://pretoria.mfa.gov.rs/mediji/aktivnosti/izbori-prijavljivanje-za-glasanje-u-inostranstvu",
-          "title": "ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "url": "https://pretoria.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ (АМБАСАДА Р. СРБИЈЕ У ПРЕТОРИЈИ)",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:38:01Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:43:39Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "konzul@srbembassy.org.za"
+          ]
         }
       }
     ],
@@ -3414,11 +3728,17 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "consular.jakarta@mfa.rs",
         "coveringStationId": "st-id-emb-main",
         "electionNotice": {
-          "url": "https://jakarta.mfa.gov.rs/mediji/aktuelnosti",
-          "title": "ОБАВЕШТЕЊЕ О ПРИЈАВИ ЗА ГЛАСАЊЕ НА ПРЕДСТОЈЕЋИМ ПАРЛАМЕНТАРНИМ ИЗБОРИМА 25. ОКТОБРА 2026. ГОДИНЕ",
+          "url": "https://jakarta.mfa.gov.rs/mediji/aktivnosti/prijava-za-glasanje-u-inostranstvu-za-predsednicke-izbore-27-decembra-2026",
+          "title": "ПРИЈАВА ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ ЗА ПРЕДСЕДНИЧКЕ ИЗБОРЕ 27. ДЕЦЕМБРА 2026.",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-15T14:41:27Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:42:32Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "consular.jakarta@mfa.rs",
+            "embjakarta@serbian-embassy.org",
+            "srb.emb.indonesia@mfa.rs"
+          ]
         }
       }
     ],
@@ -3446,14 +3766,7 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "42, rue des Frères Benali Abdellah (ex rue Parmentier)B.P.366, HYDRAАЛЖИР",
         "isResident": false,
         "coverageSourceEmail": "ambasada@ambserbie-alger.com",
-        "coveringStationId": "st-dz-emb-main",
-        "electionNotice": {
-          "url": "https://alger.mfa.gov.rs/mediji/aktivnosti/prijavljivanje-za-glasanje-na-izborima-25-oktobra-2026-godine",
-          "title": "ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ НА ИЗБОРИМА 25. ОКТОБРА 2026. ГОДИНЕ",
-          "electionYear": "2026",
-          "observedAt": "2026-09-12T12:37:58Z",
-          "emailStatus": "email-extracted"
-        }
+        "coveringStationId": "st-dz-emb-main"
       }
     ],
     "aliases": [
@@ -3480,11 +3793,16 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "Europa Centre, Level 3, Office 18/a, Triq Sant` Anna 58, Floriana, FRN,1400 Malta",
         "isResident": true,
         "electionNotice": {
-          "url": "https://roma.mfa.gov.rs/mediji/najave-i-obavestenja/prijavljivanje-za-glasanje-na-izborima-25-oktobra-2026-godine-10-septembar-2026-godine",
-          "title": "ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ НА ИЗБОРИМА 25. ОКТОБРА 2026. ГОДИНЕ",
+          "url": "https://roma.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:37:59Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:43:56Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "izbori.rim@mfa.rs",
+            "srb.office.valletta@mfa.rs"
+          ]
         }
       }
     ],
@@ -3512,11 +3830,15 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "24, Rue El Kadi Ahmed MoulineSouissiРАБАТМАРОКОB.P.5014",
         "isResident": true,
         "electionNotice": {
-          "url": "https://rabat.mfa.gov.rs/mediji/aktivnosti/obavestenje-o-izborima-za-narodne-poslanike-narodne-skupstine-republike-srbije",
-          "title": "Обавештење о изборима за народне посланике Народне скупштине Републике Србије",
+          "url": "https://rabat.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-13T16:07:33Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:43:40Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "ambrsrabat@gmail.com"
+          ]
         }
       }
     ],
@@ -3546,11 +3868,15 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "srb.emb.japan@mfa.rs",
         "coveringStationId": "st-jp-emb-main",
         "electionNotice": {
-          "url": "https://tokyo.mfa.gov.rs/mediji/najave-i-obavestenja/ostvarivanje-birackog-prava-na-izborima-25-oktobra",
-          "title": "ОСТВАРИВАЊE БИРАЧКОГ ПРАВА НА ИЗБОРИМА 25. ОКТОБРА",
+          "url": "https://tokyo.mfa.gov.rs/mediji/najave-i-obavestenja/ostvarivanje-birackog-prava-na-izborima-27-decembra",
+          "title": "ОСТВАРИВАЊE БИРАЧКОГ ПРАВА НА ИЗБОРИМА 27. ДЕЦЕМБРА",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:37:59Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:44:46Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "srb.emb.japan@mfa.rs"
+          ]
         }
       }
     ],
@@ -3581,11 +3907,15 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "ambrsrabat@gmail.com",
         "coveringStationId": "st-ma-emb-main",
         "electionNotice": {
-          "url": "https://rabat.mfa.gov.rs/mediji/aktivnosti/obavestenje-o-izborima-za-narodne-poslanike-narodne-skupstine-republike-srbije",
-          "title": "Обавештење о изборима за народне посланике Народне скупштине Републике Србије",
+          "url": "https://rabat.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-13T16:07:33Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:43:40Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "ambrsrabat@gmail.com"
+          ]
         }
       }
     ],
@@ -3606,7 +3936,7 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-nonres-mu",
         "embassy": "Ambasada Republike Srbije (Južna Afrika) (pokriva Mauricijus)",
         "embassyCyr": "Амбасада Републике Србије (Јужна Африка) (покрива Маурицијус)",
-        "email": "info@srbembassy.org.za",
+        "email": "konzul@srbembassy.org.za",
         "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://pretoria.mfa.gov.rs",
@@ -3615,11 +3945,15 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "info@srbembassy.org.za",
         "coveringStationId": "st-za-emb-main",
         "electionNotice": {
-          "url": "https://pretoria.mfa.gov.rs/mediji/aktivnosti/izbori-prijavljivanje-za-glasanje-u-inostranstvu",
-          "title": "ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "url": "https://pretoria.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ (АМБАСАДА Р. СРБИЈЕ У ПРЕТОРИЈИ)",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:38:01Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:43:39Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "konzul@srbembassy.org.za"
+          ]
         }
       }
     ],
@@ -3640,18 +3974,22 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-mx-emb-main",
         "embassy": "Ambasada Republike Srbije (Meksiko)",
         "embassyCyr": "Амбасада Републике Србије (Мексико)",
-        "email": "embajadaserbiaenmexico@gmail.com",
+        "email": "cons.serbia.mex@gmail.com",
         "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://mexico.mfa.gov.rs",
         "address": "Av. Montanas Rocallosas No.515Lomas de Chapultepec11000 МЕКСИКО, Д.Ф.МЕКСИКО",
         "isResident": true,
         "electionNotice": {
-          "url": "https://mexico.mfa.gov.rs/mediji/najave-i-obavestenja/parlamentarni-izbori-u-srbiji-25-oktobra-2026-godine-ostvarivanje-birackog-prava-u-inostranstvu",
-          "title": "Парламентарни избори у Србији, 25. октобра 2026. године - Остваривање бирачког права у иностранству",
+          "url": "https://mexico.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:38:29Z",
-          "emailStatus": "no-email-extracted"
+          "observedAt": "2026-11-29T01:43:00Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "cons.serbia.mex@gmail.com"
+          ]
         }
       }
     ],
@@ -3681,11 +4019,15 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "srb.emb.japan@mfa.rs",
         "coveringStationId": "st-jp-emb-main",
         "electionNotice": {
-          "url": "https://tokyo.mfa.gov.rs/mediji/najave-i-obavestenja/ostvarivanje-birackog-prava-na-izborima-25-oktobra",
-          "title": "ОСТВАРИВАЊE БИРАЧКОГ ПРАВА НА ИЗБОРИМА 25. ОКТОБРА",
+          "url": "https://tokyo.mfa.gov.rs/mediji/najave-i-obavestenja/ostvarivanje-birackog-prava-na-izborima-27-decembra",
+          "title": "ОСТВАРИВАЊE БИРАЧКОГ ПРАВА НА ИЗБОРИМА 27. ДЕЦЕМБРА",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:37:59Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:44:46Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "srb.emb.japan@mfa.rs"
+          ]
         }
       }
     ],
@@ -3731,7 +4073,7 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-nonres-mz",
         "embassy": "Ambasada Republike Srbije (Južna Afrika) (pokriva Mozambik)",
         "embassyCyr": "Амбасада Републике Србије (Јужна Африка) (покрива Мозамбик)",
-        "email": "info@srbembassy.org.za",
+        "email": "konzul@srbembassy.org.za",
         "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://pretoria.mfa.gov.rs",
@@ -3740,11 +4082,15 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "info@srbembassy.org.za",
         "coveringStationId": "st-za-emb-main",
         "electionNotice": {
-          "url": "https://pretoria.mfa.gov.rs/mediji/aktivnosti/izbori-prijavljivanje-za-glasanje-u-inostranstvu",
-          "title": "ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "url": "https://pretoria.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ (АМБАСАДА Р. СРБИЈЕ У ПРЕТОРИЈИ)",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:38:01Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:43:39Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "konzul@srbembassy.org.za"
+          ]
         }
       }
     ],
@@ -3774,11 +4120,16 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "consulate.bucharest@mfa.rs",
         "coveringStationId": "st-ro-emb-main",
         "electionNotice": {
-          "url": "https://bucharest.mfa.gov.rs/mediji/najave-i-obavestenja/parlamentarni-izbori-25-10-2026-godine",
-          "title": "ПАРЛАМЕНТАРНИ ИЗБОРИ 25.10.2026. ГОДИНЕ",
+          "url": "https://bucharest.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ - ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-16T01:02:46Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:41:34Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "consulate.bucharest@mfa.rs",
+            "srb.emb.romania@mfa.rs"
+          ]
         }
       }
     ],
@@ -3799,7 +4150,7 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-nonres-mc-paris-mfa-gov-rs",
         "embassy": "Ambasada Republike Srbije (Francuska) (pokriva Monako)",
         "embassyCyr": "Амбасада Републике Србије (Француска) (покрива Монако)",
-        "email": "izbori.pariz@mfa.rs",
+        "email": "predsednicki.izbori-pariz@mfa.rs",
         "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://www.paris.mfa.gov.rs",
@@ -3808,11 +4159,15 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "ambassade.paris@mfa.rs",
         "coveringStationId": "st-fr-emb-main-paris-mfa-gov-rs",
         "electionNotice": {
-          "url": "https://paris.mfa.gov.rs/lat/mediji/aktivnosti/izbori-prijavljivanje-za-glasanje-u-inostranstvu",
-          "title": "Izbori: Prijavljivanje za glasanje u inostranstvu",
+          "url": "https://paris.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-15T14:45:50Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:40:07Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "predsednicki.izbori-pariz@mfa.rs"
+          ]
         }
       }
     ],
@@ -3842,11 +4197,15 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "embserbia@embserbia.cn",
         "coveringStationId": "st-cn-emb-main",
         "electionNotice": {
-          "url": "https://beijing.mfa.gov.rs/mediji/aktivnosti/obavestenje-za-upis-u-biracki-spisak-za-glasanje-u-inostranstvu",
-          "title": "ОБАВЕШТЕЊЕ ЗА УПИС У БИРАЧКИ СПИСАК ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "url": "https://beijing.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:37:55Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:41:11Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "srb.emb.china@mfa.rs"
+          ]
         }
       }
     ],
@@ -3876,11 +4235,15 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "srb.emb.angola@mfa.rs",
         "coveringStationId": "st-ao-emb-main",
         "electionNotice": {
-          "url": "https://luanda.mfa.gov.rs/mediji/najave-i-obavestenja/izbori-za-narodne-poslanike-narodne-skupstine-republike-srbije-2026-godine",
-          "title": "Избори за народне посланике Народне скупштине Републике Србије 2026. године",
+          "url": "https://luanda.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-14T13:12:20Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:42:50Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "srb.emb.angola@mfa.rs"
+          ]
         }
       }
     ],
@@ -3910,11 +4273,16 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "srb.emb.australia@mfa.rs",
         "coveringStationId": "st-au-emb-main",
         "electionNotice": {
-          "url": "https://canberra.mfa.gov.rs/mediji/najave-i-obavestenja/izbori-prijavljivanje-za-glasanje-u-inostranstvu",
-          "title": "ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "url": "https://canberra.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:37:57Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:41:47Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "consular.canberra@mfa.rs",
+            "srb.cons.sydney@mfa.rs"
+          ]
         }
       }
     ],
@@ -3942,11 +4310,15 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "Taubert Strasse 18D-14193 БЕРЛИННЕМАЧКА",
         "isResident": true,
         "electionNotice": {
-          "url": "https://berlin.mfa.gov.rs/mediji/aktivnosti/prijava-za-glasanje-na-parlamentarnim-izborima-nedelja-25-10-2026-godine",
-          "title": "ПРИЈАВА ЗА ГЛАСАЊЕ НА ПАРЛАМЕНТАРНИМ ИЗБОРИМА - недеља, 25.10.2026. године",
+          "url": "https://berlin.mfa.gov.rs/mediji/aktivnosti/prijava-za-glasanje-na-predsednickim-izborima-nedelja-5-12-2026-godine",
+          "title": "ПРИЈАВА ЗА ГЛАСАЊЕ НА ПРЕДСЕДНИЧКИМ ИЗБОРИМА - недеља, 27.12.2026. године",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:37:57Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:41:22Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "izbori@botschaft-serbien.de"
+          ]
         }
       },
       {
@@ -3960,11 +4332,15 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "Taubenstrasse 4D-70199 ШТУТГАРТНЕМАЧКА",
         "isResident": true,
         "electionNotice": {
-          "url": "https://stuttgart.mfa.gov.rs/mediji/aktivnosti/raspisivanje-izbora-za-narodne-poslanike",
-          "title": "Расписивање избора за народне посланике",
+          "url": "https://stuttgart.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:38:28Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:44:27Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "izbori.stuttgart@mfa.rs"
+          ]
         }
       },
       {
@@ -3978,11 +4354,15 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "Harvestehuder Weg 101D-20149 ХАМБУРГНЕМАЧКА",
         "isResident": true,
         "electionNotice": {
-          "url": "https://hamburg.mfa.gov.rs/mediji/aktivnosti/prijava-za-glasanje-na-parlamentarnim-izborima-nedelja-25-10-2026-godine",
-          "title": "ПРИЈАВА ЗА ГЛАСАЊЕ НА ПАРЛАМЕНТАРНИМ ИЗБОРИМА - недеља, 25.10.2026. године",
+          "url": "https://hamburg.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:37:56Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:42:13Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "izbori@gkrshamburg.de"
+          ]
         }
       },
       {
@@ -3996,47 +4376,59 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "Thueringer Strasse 3D-60316 ФРАНКФУРТНЕМАЧКА",
         "isResident": true,
         "electionNotice": {
-          "url": "https://frankfurt.mfa.gov.rs/mediji/najave-i-obavestenja/obavestavaju-se-biraci-koji-imaju-boraviste-u-inostranstvu-o-ostvarivanju-birackog-prava-na-izborima-koji-ce-biti-odrzani-25-oktobra-2026-godine",
-          "title": "ПАРЛАМЕНТАРНИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "url": "https://frankfurt.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:37:55Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:42:11Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "izbori@gksrbfra.de"
+          ]
         }
       },
       {
         "id": "st-de-cons-minhen",
         "embassy": "Generalni konzulat Republike Srbije (Minhen)",
         "embassyCyr": "Генерални конзулат Републике Србије (Минхен)",
-        "email": "gk.muenchen@mfa.rs",
-        "electionContactApproval": "source-confirmed",
-        "isElectionContactConfirmed": true,
+        "email": "izbori.minhen@mfa.rs",
+        "electionContactApproval": "operator-approved",
+        "isElectionContactConfirmed": false,
         "website": "https://munich.mfa.gov.rs",
         "address": "Bohmerwaldplatz 2D-81679 МИНХЕННЕМАЧКА",
         "isResident": true,
         "electionNotice": {
-          "url": "https://munich.mfa.gov.rs/mediji/aktivnosti/prijava-za-izbore-25-10-2026",
-          "title": "Пријава за изборе 25.10.2026. године",
+          "url": "https://munich.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "Председнички избори - пријављивање за гласање у иностранству",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:37:56Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:43:14Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "izbori.minhen@mfa.rs"
+          ]
         }
       },
       {
         "id": "st-de-cons-diseldorf",
         "embassy": "Generalni konzulat Republike Srbije (Diseldorf)",
         "embassyCyr": "Генерални конзулат Републике Србије (Диселдорф)",
-        "email": "izbori.diseldorf@mfa.rs",
+        "email": "pr.izbori.diseldorf@mfa.rs",
         "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://duesseldorf.mfa.gov.rs",
         "address": "Klosterstrasse 79D-40211 ДИСЕЛДОРФНЕМАЧКА",
         "isResident": true,
         "electionNotice": {
-          "url": "https://duesseldorf.mfa.gov.rs/mediji/aktivnosti/izbori-za-narodne-poslanike-prijem-zahteva-za-glasanje-u-inostranstvu",
-          "title": "Избори за народне посланике – пријем захтева за гласање у иностранству",
+          "url": "https://duesseldorf.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ - ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:38:28Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:42:03Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "pr.izbori.diseldorf@mfa.rs"
+          ]
         }
       }
     ],
@@ -4136,7 +4528,7 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-nonres-ni",
         "embassy": "Ambasada Republike Srbije (Meksiko) (pokriva Nikaragva)",
         "embassyCyr": "Амбасада Републике Србије (Мексико) (покрива Никарагва)",
-        "email": "embajadaserbiaenmexico@gmail.com",
+        "email": "cons.serbia.mex@gmail.com",
         "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://mexico.mfa.gov.rs",
@@ -4145,11 +4537,15 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "embajadaserbiaenmexico@gmail.com",
         "coveringStationId": "st-mx-emb-main",
         "electionNotice": {
-          "url": "https://mexico.mfa.gov.rs/mediji/najave-i-obavestenja/parlamentarni-izbori-u-srbiji-25-oktobra-2026-godine-ostvarivanje-birackog-prava-u-inostranstvu",
-          "title": "Парламентарни избори у Србији, 25. октобра 2026. године - Остваривање бирачког права у иностранству",
+          "url": "https://mexico.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:38:29Z",
-          "emailStatus": "no-email-extracted"
+          "observedAt": "2026-11-29T01:43:00Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "cons.serbia.mex@gmail.com"
+          ]
         }
       }
     ],
@@ -4179,11 +4575,16 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "srb.emb.australia@mfa.rs",
         "coveringStationId": "st-au-emb-main",
         "electionNotice": {
-          "url": "https://canberra.mfa.gov.rs/mediji/najave-i-obavestenja/izbori-prijavljivanje-za-glasanje-u-inostranstvu",
-          "title": "ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "url": "https://canberra.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:37:57Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:41:47Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "consular.canberra@mfa.rs",
+            "srb.cons.sydney@mfa.rs"
+          ]
         }
       }
     ],
@@ -4204,18 +4605,22 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-no-emb-main",
         "embassy": "Ambasada Republike Srbije (Norveška)",
         "embassyCyr": "Амбасада Републике Србије (Норвешка)",
-        "email": "izbori.oslo2026@mfa.rs",
-        "electionContactApproval": "source-confirmed",
-        "isElectionContactConfirmed": true,
+        "email": "izbori.oslo@mfa.rs",
+        "electionContactApproval": "operator-approved",
+        "isElectionContactConfirmed": false,
         "website": "https://www.oslo.mfa.gov.rs",
         "address": "Munkedamsveien 59B0270 ОСЛОНОРВЕШКА",
         "isResident": true,
         "electionNotice": {
-          "url": "https://oslo.mfa.gov.rs/mediji/aktivnosti/izbori-za-narodne-poslanike-narodne-skupstine-republike-srbije-2026-prijem-zahteva-za-glasanje-u-inostranstvu",
-          "title": "ИЗБОРИ ЗА НАРОДНЕ ПОСЛАНИКЕ НАРОДНЕ СКУПШТИНЕ РЕПУБЛИКЕ СРБИЈЕ 2026 - пријем захтева за гласање у иностранству",
+          "url": "https://oslo.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ - ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:38:29Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:40:00Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "izbori.oslo@mfa.rs"
+          ]
         }
       }
     ],
@@ -4264,7 +4669,7 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-nonres-om",
         "embassy": "Ambasada Republike Srbije (Egipat) (pokriva Oman)",
         "embassyCyr": "Амбасада Републике Србије (Египат) (покрива Оман)",
-        "email": "serbia@serbiaeg.com",
+        "email": "serbia.cairo@mfa.rs",
         "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://cairo.mfa.gov.rs",
@@ -4273,11 +4678,15 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "serbia@serbiaeg.com",
         "coveringStationId": "st-eg-emb-main",
         "electionNotice": {
-          "url": "https://cairo.mfa.gov.rs/mediji/aktivnosti/obavestenje-o-izborima-za-narodne-poslanike-narodne-skupstine-republike-srbije",
-          "title": "Обавештење о изборима за народне посланике Народне скупштине Републике Србије",
+          "url": "https://cairo.mfa.gov.rs/mediji/aktivnosti/poseta-delegacije-ministarstva-poljoprivrede-sumarstva-i-vodoprivrede-r-srbije-ar-egipat",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ 2026 – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-13T16:07:31Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:41:41Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "serbia.cairo@mfa.rs"
+          ]
         }
       }
     ],
@@ -4298,14 +4707,25 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-nonres-pk",
         "embassy": "Ambasada Republike Srbije (Iran) (pokriva Pakistan)",
         "embassyCyr": "Амбасада Републике Србије (Иран) (покрива Пакистан)",
-        "email": "konzularno@serbiatehran.com",
-        "electionContactApproval": "unconfirmed",
+        "email": "embassy@serbiatehran.com",
+        "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://tehran.mfa.gov.rs",
         "address": "No. 3, 4th Alley, North Mohammad Reza Shajarian St.,Shahrak e Qods (Gharb), Tehran, IRAN",
         "isResident": false,
         "coverageSourceEmail": "konzularno@serbiatehran.com",
-        "coveringStationId": "st-ir-emb-main"
+        "coveringStationId": "st-ir-emb-main",
+        "electionNotice": {
+          "url": "https://tehran.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
+          "electionYear": "2026",
+          "observedAt": "2026-11-29T01:44:29Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "embassy@serbiatehran.com"
+          ]
+        }
       }
     ],
     "aliases": [
@@ -4334,11 +4754,15 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "srb.emb.japan@mfa.rs",
         "coveringStationId": "st-jp-emb-main",
         "electionNotice": {
-          "url": "https://tokyo.mfa.gov.rs/mediji/najave-i-obavestenja/ostvarivanje-birackog-prava-na-izborima-25-oktobra",
-          "title": "ОСТВАРИВАЊE БИРАЧКОГ ПРАВА НА ИЗБОРИМА 25. ОКТОБРА",
+          "url": "https://tokyo.mfa.gov.rs/mediji/najave-i-obavestenja/ostvarivanje-birackog-prava-na-izborima-27-decembra",
+          "title": "ОСТВАРИВАЊE БИРАЧКОГ ПРАВА НА ИЗБОРИМА 27. ДЕЦЕМБРА",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:37:59Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:44:46Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "srb.emb.japan@mfa.rs"
+          ]
         }
       }
     ],
@@ -4359,7 +4783,7 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-nonres-ps",
         "embassy": "Ambasada Republike Srbije (Egipat) (pokriva Palestina)",
         "embassyCyr": "Амбасада Републике Србије (Египат) (покрива Палестина)",
-        "email": "serbia@serbiaeg.com",
+        "email": "serbia.cairo@mfa.rs",
         "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://cairo.mfa.gov.rs",
@@ -4368,11 +4792,15 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "serbia@serbiaeg.com",
         "coveringStationId": "st-eg-emb-main",
         "electionNotice": {
-          "url": "https://cairo.mfa.gov.rs/mediji/aktivnosti/obavestenje-o-izborima-za-narodne-poslanike-narodne-skupstine-republike-srbije",
-          "title": "Обавештење о изборима за народне посланике Народне скупштине Републике Србије",
+          "url": "https://cairo.mfa.gov.rs/mediji/aktivnosti/poseta-delegacije-ministarstva-poljoprivrede-sumarstva-i-vodoprivrede-r-srbije-ar-egipat",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ 2026 – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-13T16:07:31Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:41:41Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "serbia.cairo@mfa.rs"
+          ]
         }
       }
     ],
@@ -4393,7 +4821,7 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-nonres-pa",
         "embassy": "Ambasada Republike Srbije (Meksiko) (pokriva Panama)",
         "embassyCyr": "Амбасада Републике Србије (Мексико) (покрива Панама)",
-        "email": "embajadaserbiaenmexico@gmail.com",
+        "email": "cons.serbia.mex@gmail.com",
         "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://mexico.mfa.gov.rs",
@@ -4402,11 +4830,15 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "embajadaserbiaenmexico@gmail.com",
         "coveringStationId": "st-mx-emb-main",
         "electionNotice": {
-          "url": "https://mexico.mfa.gov.rs/mediji/najave-i-obavestenja/parlamentarni-izbori-u-srbiji-25-oktobra-2026-godine-ostvarivanje-birackog-prava-u-inostranstvu",
-          "title": "Парламентарни избори у Србији, 25. октобра 2026. године - Остваривање бирачког права у иностранству",
+          "url": "https://mexico.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:38:29Z",
-          "emailStatus": "no-email-extracted"
+          "observedAt": "2026-11-29T01:43:00Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "cons.serbia.mex@gmail.com"
+          ]
         }
       }
     ],
@@ -4436,11 +4868,16 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "srb.emb.australia@mfa.rs",
         "coveringStationId": "st-au-emb-main",
         "electionNotice": {
-          "url": "https://canberra.mfa.gov.rs/mediji/najave-i-obavestenja/izbori-prijavljivanje-za-glasanje-u-inostranstvu",
-          "title": "ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "url": "https://canberra.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:37:57Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:41:47Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "consular.canberra@mfa.rs",
+            "srb.cons.sydney@mfa.rs"
+          ]
         }
       }
     ],
@@ -4470,11 +4907,15 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "consulado.argentina@mfa.rs",
         "coveringStationId": "st-ar-emb-main",
         "electionNotice": {
-          "url": "https://buenosaires.mfa.gov.rs/mediji/aktivnosti/ambasador-lazic-predao-akreditivna-pisma-predsedniku-paragvaja",
-          "title": "Избори 2026: Пријављивање за гласање у иностранству",
+          "url": "https://buenosaires.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "Председнички избори: пријављивање за гласање у иностранству",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-13T16:07:31Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:41:35Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "consulado.argentina@mfa.rs"
+          ]
         }
       }
     ],
@@ -4504,11 +4945,15 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "consulado.argentina@mfa.rs",
         "coveringStationId": "st-ar-emb-main",
         "electionNotice": {
-          "url": "https://buenosaires.mfa.gov.rs/mediji/aktivnosti/ambasador-lazic-predao-akreditivna-pisma-predsedniku-paragvaja",
-          "title": "Избори 2026: Пријављивање за гласање у иностранству",
+          "url": "https://buenosaires.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "Председнички избори: пријављивање за гласање у иностранству",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-13T16:07:31Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:41:35Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "consulado.argentina@mfa.rs"
+          ]
         }
       }
     ],
@@ -4536,11 +4981,15 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "Aleja Róż 500-556 ВАРШАВАПОЉСКА",
         "isResident": true,
         "electionNotice": {
-          "url": "https://warsaw.mfa.gov.rs/mediji/aktivnosti/prijava-za-glasanje-na-parlamentarnim-izborima-koji-ce-biti-odrzani-25-oktobra-2026-godine",
-          "title": "ПРИЈАВA ЗА ГЛАСАЊЕ НА ПАРЛАМЕНТАРНИМ ИЗБОРИМА КОЈИ ЋЕ БИТИ ОДРЖАНИ 25. ОКТОБРА 2026. ГОДИНЕ",
+          "url": "https://warsaw.mfa.gov.rs/mediji/aktivnosti/prijava-za-glasanje-na-predsednickim-izborima-nedelja-27-decembar-2026-godine",
+          "title": "ПРИЈАВA ЗА ГЛАСАЊЕ НА ПРЕДСЕДНИЧКИМ ИЗБОРИМА, недеља, 27. децембар 2026. године",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:38:01Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:45:04Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "consular.warsaw@mfa.rs"
+          ]
         }
       }
     ],
@@ -4568,11 +5017,16 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "Rua de Alcolena 11 1400 – 004 ЛИСАБОН ПОРТУГАЛ",
         "isResident": true,
         "electionNotice": {
-          "url": "https://lisbon.mfa.gov.rs/mediji/aktivnosti/obavestenje-o-prijavi-za-glasanje-u-inostranstvu",
+          "url": "https://lisbon.mfa.gov.rs/mediji/najave-i-obavestenja/obavestenje-o-prijavi-za-glasanje-u-inostranstvu",
           "title": "Обавештење о пријави за гласање у иностранству",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T19:24:39Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:39:51Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "serviaemba@netcabo.pt",
+            "srb.emb.portugal@mfa.rs"
+          ]
         }
       }
     ],
@@ -4621,7 +5075,7 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-nonres-rw",
         "embassy": "Ambasada Republike Srbije (Kenija) (pokriva Ruanda)",
         "embassyCyr": "Амбасада Републике Србије (Кенија) (покрива Руанда)",
-        "email": "srb.emb.kenya@mfa.rs",
+        "email": "srb.consular.kenya@mfa.rs",
         "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://nairobi.mfa.gov.rs",
@@ -4630,11 +5084,15 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "srb.emb.kenya@mfa.rs",
         "coveringStationId": "st-ke-emb-main",
         "electionNotice": {
-          "url": "https://nairobi.mfa.gov.rs/lat/mediji/aktivnosti/obavestenje-o-prijavi-za-glasanje-u-inostranstvu",
-          "title": "Obaveštenje o prijavi za glasanje u inostranstvu",
+          "url": "https://nairobi.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-15T14:45:50Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:43:16Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "srb.consular.kenya@mfa.rs"
+          ]
         }
       }
     ],
@@ -4662,11 +5120,16 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "General Eremia Grigorescu nr. 12БукурештРумунија",
         "isResident": true,
         "electionNotice": {
-          "url": "https://bucharest.mfa.gov.rs/mediji/najave-i-obavestenja/parlamentarni-izbori-25-10-2026-godine",
-          "title": "ПАРЛАМЕНТАРНИ ИЗБОРИ 25.10.2026. ГОДИНЕ",
+          "url": "https://bucharest.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ - ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T19:24:40Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:41:34Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "consulate.bucharest@mfa.rs",
+            "srb.emb.romania@mfa.rs"
+          ]
         }
       },
       {
@@ -4680,11 +5143,15 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "Str.Remus No 4ТЕМИШВАРРУМУНИЈА",
         "isResident": true,
         "electionNotice": {
-          "url": "https://timisoara.mfa.gov.rs/mediji/aktivnosti/parlamentarni-izbori-25-10-2026",
-          "title": "ПАРЛАМЕНТАРНИ ИЗБОРИ 25.10.2026.",
+          "url": "https://timisoara.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:38:01Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:44:39Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "srb.cons.timisoara@mfa.rs"
+          ]
         }
       }
     ],
@@ -4712,11 +5179,15 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "Mosfiljmovskaja 46 R-119285 МОСКВА РУСКА ФЕДЕРАЦИЈА",
         "isResident": true,
         "electionNotice": {
-          "url": "https://moskva.mfa.gov.rs/mediji/aktivnosti/parlamentarni-izbori-u-republici-srbiji-25-oktobar-2026-godine",
-          "title": "ПАРЛАМЕНТАРНИ ИЗБОРИ У РЕПУБЛИЦИ СРБИЈИ 25. ОКТОБРА 2026. ГОДИНЕ",
+          "url": "https://moskva.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-2026-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ 2026 - ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T19:24:40Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:39:46Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "konzularno.moskva@mfa.rs"
+          ]
         }
       }
     ],
@@ -4747,11 +5218,16 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "srb.emb.australia@mfa.rs",
         "coveringStationId": "st-au-emb-main",
         "electionNotice": {
-          "url": "https://canberra.mfa.gov.rs/mediji/najave-i-obavestenja/izbori-prijavljivanje-za-glasanje-u-inostranstvu",
-          "title": "ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "url": "https://canberra.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:37:57Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:41:47Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "consular.canberra@mfa.rs",
+            "srb.cons.sydney@mfa.rs"
+          ]
         }
       }
     ],
@@ -4781,11 +5257,16 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "srb.emb.italy@mfa.rs",
         "coveringStationId": "st-it-emb-main",
         "electionNotice": {
-          "url": "https://roma.mfa.gov.rs/mediji/najave-i-obavestenja/prijavljivanje-za-glasanje-na-izborima-25-oktobra-2026-godine-10-septembar-2026-godine",
-          "title": "ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ НА ИЗБОРИМА 25. ОКТОБРА 2026. ГОДИНЕ",
+          "url": "https://roma.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:37:59Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:43:56Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "izbori.rim@mfa.rs",
+            "srb.office.valletta@mfa.rs"
+          ]
         }
       }
     ],
@@ -4815,11 +5296,15 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "srb.emb.angola@mfa.rs",
         "coveringStationId": "st-ao-emb-main",
         "electionNotice": {
-          "url": "https://luanda.mfa.gov.rs/mediji/najave-i-obavestenja/izbori-za-narodne-poslanike-narodne-skupstine-republike-srbije-2026-godine",
-          "title": "Избори за народне посланике Народне скупштине Републике Србије 2026. године",
+          "url": "https://luanda.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-14T13:12:20Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:42:50Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "srb.emb.angola@mfa.rs"
+          ]
         }
       }
     ],
@@ -4865,20 +5350,24 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-nonres-lc",
         "embassy": "Ambasada Republike Srbije (SAD) (pokriva Sveta Lucija)",
         "embassyCyr": "Амбасада Републике Србије (Сједињене Америчке Државе) (покрива Света Луција)",
-        "email": "izbori@serbiaembusa.org",
-        "electionContactApproval": "source-confirmed",
-        "isElectionContactConfirmed": true,
+        "email": "izbori.washington@mfa.rs",
+        "electionContactApproval": "operator-approved",
+        "isElectionContactConfirmed": false,
         "website": "https://washington.mfa.gov.rs",
         "address": "1333 16th St NWВашингтон,DC 20036",
         "isResident": false,
         "coverageSourceEmail": "info@serbiaembusa.org",
         "coveringStationId": "st-us-emb-main",
         "electionNotice": {
-          "url": "https://washington.mfa.gov.rs/mediji/najave-i-obavestenja/obavestenje-o-prijavi-za-glasanje-u-inostranstvu",
+          "url": "https://washington.mfa.gov.rs/mediji/najave-i-obavestenja/obavestenje-o-prijavi-za-glasanje-u-inostranstvu-0",
           "title": "Обавештење о пријави за гласање у иностранству",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:38:01Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:45:10Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "izbori.washington@mfa.rs"
+          ]
         }
       }
     ],
@@ -4899,20 +5388,24 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-nonres-vc",
         "embassy": "Ambasada Republike Srbije (SAD) (pokriva Sveti Vinsent i Grenadini)",
         "embassyCyr": "Амбасада Републике Србије (Сједињене Америчке Државе) (покрива Свети Винсент и Гренадини)",
-        "email": "izbori@serbiaembusa.org",
-        "electionContactApproval": "source-confirmed",
-        "isElectionContactConfirmed": true,
+        "email": "izbori.washington@mfa.rs",
+        "electionContactApproval": "operator-approved",
+        "isElectionContactConfirmed": false,
         "website": "https://washington.mfa.gov.rs",
         "address": "1333 16th St NWВашингтон,DC 20036",
         "isResident": false,
         "coverageSourceEmail": "info@serbiaembusa.org",
         "coveringStationId": "st-us-emb-main",
         "electionNotice": {
-          "url": "https://washington.mfa.gov.rs/mediji/najave-i-obavestenja/obavestenje-o-prijavi-za-glasanje-u-inostranstvu",
+          "url": "https://washington.mfa.gov.rs/mediji/najave-i-obavestenja/obavestenje-o-prijavi-za-glasanje-u-inostranstvu-0",
           "title": "Обавештење о пријави за гласање у иностранству",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:38:01Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:45:10Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "izbori.washington@mfa.rs"
+          ]
         }
       }
     ],
@@ -4942,11 +5435,15 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "embserbia@embserbia.cn",
         "coveringStationId": "st-cn-emb-main",
         "electionNotice": {
-          "url": "https://beijing.mfa.gov.rs/mediji/aktivnosti/obavestenje-za-upis-u-biracki-spisak-za-glasanje-u-inostranstvu",
-          "title": "ОБАВЕШТЕЊЕ ЗА УПИС У БИРАЧКИ СПИСАК ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "url": "https://beijing.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:37:55Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:41:11Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "srb.emb.china@mfa.rs"
+          ]
         }
       }
     ],
@@ -4975,11 +5472,15 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "Самоилова бр. 34, СКОПЉЕСЕВЕРНА МАКЕДОНИЈА",
         "isResident": true,
         "electionNotice": {
-          "url": "https://skopje.mfa.gov.rs/mediji/aktivnosti/parlamentarni-izbori-2026",
-          "title": "Парламентарни избори 2026",
+          "url": "https://skopje.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:37:59Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:44:11Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "consulate.skopje@mfa.rs"
+          ]
         }
       }
     ],
@@ -5000,7 +5501,7 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-nonres-sc",
         "embassy": "Ambasada Republike Srbije (Kenija) (pokriva Sejšeli)",
         "embassyCyr": "Амбасада Републике Србије (Кенија) (покрива Сејшели)",
-        "email": "srb.emb.kenya@mfa.rs",
+        "email": "srb.consular.kenya@mfa.rs",
         "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://nairobi.mfa.gov.rs",
@@ -5009,11 +5510,15 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "srb.emb.kenya@mfa.rs",
         "coveringStationId": "st-ke-emb-main",
         "electionNotice": {
-          "url": "https://nairobi.mfa.gov.rs/lat/mediji/aktivnosti/obavestenje-o-prijavi-za-glasanje-u-inostranstvu",
-          "title": "Obaveštenje o prijavi za glasanje u inostranstvu",
+          "url": "https://nairobi.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-15T14:45:50Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:43:16Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "srb.consular.kenya@mfa.rs"
+          ]
         }
       }
     ],
@@ -5043,11 +5548,15 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "ambrsrabat@gmail.com",
         "coveringStationId": "st-ma-emb-main",
         "electionNotice": {
-          "url": "https://rabat.mfa.gov.rs/mediji/aktivnosti/obavestenje-o-izborima-za-narodne-poslanike-narodne-skupstine-republike-srbije",
-          "title": "Обавештење о изборима за народне посланике Народне скупштине Републике Србије",
+          "url": "https://rabat.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-13T16:07:33Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:43:40Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "ambrsrabat@gmail.com"
+          ]
         }
       }
     ],
@@ -5068,20 +5577,24 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-nonres-kn",
         "embassy": "Ambasada Republike Srbije (SAD) (pokriva Sent Kits i Nevis)",
         "embassyCyr": "Амбасада Републике Србије (Сједињене Америчке Државе) (покрива Сент Китс и Невис)",
-        "email": "izbori@serbiaembusa.org",
-        "electionContactApproval": "source-confirmed",
-        "isElectionContactConfirmed": true,
+        "email": "izbori.washington@mfa.rs",
+        "electionContactApproval": "operator-approved",
+        "isElectionContactConfirmed": false,
         "website": "https://washington.mfa.gov.rs",
         "address": "1333 16th St NWВашингтон,DC 20036",
         "isResident": false,
         "coverageSourceEmail": "info@serbiaembusa.org",
         "coveringStationId": "st-us-emb-main",
         "electionNotice": {
-          "url": "https://washington.mfa.gov.rs/mediji/najave-i-obavestenja/obavestenje-o-prijavi-za-glasanje-u-inostranstvu",
+          "url": "https://washington.mfa.gov.rs/mediji/najave-i-obavestenja/obavestenje-o-prijavi-za-glasanje-u-inostranstvu-0",
           "title": "Обавештење о пријави за гласање у иностранству",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:38:01Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:45:10Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "izbori.washington@mfa.rs"
+          ]
         }
       }
     ],
@@ -5138,11 +5651,17 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "consular.jakarta@mfa.rs",
         "coveringStationId": "st-id-emb-main",
         "electionNotice": {
-          "url": "https://jakarta.mfa.gov.rs/mediji/aktuelnosti",
-          "title": "ОБАВЕШТЕЊЕ О ПРИЈАВИ ЗА ГЛАСАЊЕ НА ПРЕДСТОЈЕЋИМ ПАРЛАМЕНТАРНИМ ИЗБОРИМА 25. ОКТОБРА 2026. ГОДИНЕ",
+          "url": "https://jakarta.mfa.gov.rs/mediji/aktivnosti/prijava-za-glasanje-u-inostranstvu-za-predsednicke-izbore-27-decembra-2026",
+          "title": "ПРИЈАВА ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ ЗА ПРЕДСЕДНИЧКЕ ИЗБОРЕ 27. ДЕЦЕМБРА 2026.",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-15T14:41:27Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:42:32Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "consular.jakarta@mfa.rs",
+            "embjakarta@serbian-embassy.org",
+            "srb.emb.indonesia@mfa.rs"
+          ]
         }
       }
     ],
@@ -5188,36 +5707,44 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-us-emb-main",
         "embassy": "Ambasada Republike Srbije (SAD)",
         "embassyCyr": "Амбасада Републике Србије (Сједињене Америчке Државе)",
-        "email": "izbori@serbiaembusa.org",
-        "electionContactApproval": "source-confirmed",
-        "isElectionContactConfirmed": true,
+        "email": "izbori.washington@mfa.rs",
+        "electionContactApproval": "operator-approved",
+        "isElectionContactConfirmed": false,
         "website": "https://washington.mfa.gov.rs",
         "address": "1333 16th St NWВашингтон,DC 20036",
         "isResident": true,
         "electionNotice": {
-          "url": "https://washington.mfa.gov.rs/mediji/najave-i-obavestenja/obavestenje-o-prijavi-za-glasanje-u-inostranstvu",
+          "url": "https://washington.mfa.gov.rs/mediji/najave-i-obavestenja/obavestenje-o-prijavi-za-glasanje-u-inostranstvu-0",
           "title": "Обавештење о пријави за гласање у иностранству",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:38:01Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:45:10Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "izbori.washington@mfa.rs"
+          ]
         }
       },
       {
         "id": "st-us-cons-ikago",
         "embassy": "Generalni konzulat Republike Srbije (Čikago)",
         "embassyCyr": "Генерални конзулат Републике Србије (Чикаго)",
-        "email": "izbori.cikago2026@mfa.rs",
+        "email": "predsednicki.izbori26@mfa.rs",
         "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://chicago.mfa.gov.rs",
         "address": "201 East Ohio Street, Suite 200ЧИКАГО, IL 60611, САД",
         "isResident": true,
         "electionNotice": {
-          "url": "https://chicago.mfa.gov.rs/mediji/aktivnosti/obavestenje-o-prijavi-za-glasanje-u-inostranstvu",
-          "title": "ОБАВЕШТЕЊЕ О ПРИЈАВИ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "url": "https://chicago.mfa.gov.rs/mediji/najave-i-obavestenja/obavestenje-o-prijavi-za-glasanje-u-inostranstvu",
+          "title": "Обавештење о пријави за гласање у иностранству на председничким изборима у Републици Србији",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:38:29Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:41:52Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "predsednicki.izbori26@mfa.rs"
+          ]
         }
       },
       {
@@ -5231,11 +5758,15 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "62 West 45th Street, 7 Floor,ЊУЈОРК, NY 10036, САД",
         "isResident": true,
         "electionNotice": {
-          "url": "https://newyork.mfa.gov.rs/mediji/najave-i-obavestenja/obavestenje-o-prijavi-za-glasanje-u-inostranstvu",
-          "title": "ОБАВЕШТЕЊЕ О ПРИЈАВИ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "url": "https://newyork.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:38:29Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:43:34Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "izbori.njujork@mfa.rs"
+          ]
         }
       }
     ],
@@ -5266,18 +5797,22 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-sk-emb-main",
         "embassy": "Ambasada Republike Srbije (Slovačka)",
         "embassyCyr": "Амбасада Републике Србије (Словачка)",
-        "email": "consular.bratislava@mfa.rs",
+        "email": "izbori.bratislava@mfa.rs",
         "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://www.bratislava.mfa.gov.rs",
         "address": "Budkova 38 81104 БРАТИСЛАВА СЛОВАЧКА РЕПУБЛИКА",
         "isResident": true,
         "electionNotice": {
-          "url": "https://bratislava.mfa.gov.rs/lat/mediji/najave-i-obavestenja/izbori-prijavljivanje-za-glasanje-u-inostranstvu",
-          "title": "Izbori: Prijavljivanje za glasanje u inostranstvu",
+          "url": "https://bratislava.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-15T14:45:50Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:39:48Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "izbori.bratislava@mfa.rs"
+          ]
         }
       }
     ],
@@ -5298,18 +5833,22 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-si-emb-main",
         "embassy": "Ambasada Republike Srbije (Slovenija)",
         "embassyCyr": "Амбасада Републике Србије (Словенија)",
-        "email": "embassy.ljubljana@mfa.rs",
+        "email": "izbori.ljubljana@mfa.rs",
         "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://ljubljana.mfa.gov.rs",
         "address": "Ciril - Metodov trg 1 1000 ЉУБЉАНА СЛОВЕНИЈА",
         "isResident": true,
         "electionNotice": {
-          "url": "https://ljubljana.mfa.gov.rs/mediji/najave-i-obavestenja/izbori-za-narodne-poslanike-25-10-2026-prijavljivanje-za-glasanje-u-inostranstvu",
-          "title": "Избори за народне посланике 25.10.2026- пријављивање за гласање у иностранству",
+          "url": "https://ljubljana.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T19:24:40Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:42:47Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "izbori.ljubljana@mfa.rs"
+          ]
         }
       }
     ],
@@ -5339,11 +5878,16 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "srb.emb.australia@mfa.rs",
         "coveringStationId": "st-au-emb-main",
         "electionNotice": {
-          "url": "https://canberra.mfa.gov.rs/mediji/najave-i-obavestenja/izbori-prijavljivanje-za-glasanje-u-inostranstvu",
-          "title": "ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "url": "https://canberra.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:37:57Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:41:47Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "consular.canberra@mfa.rs",
+            "srb.cons.sydney@mfa.rs"
+          ]
         }
       }
     ],
@@ -5364,7 +5908,7 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-nonres-so",
         "embassy": "Ambasada Republike Srbije (Kenija) (pokriva Somalija)",
         "embassyCyr": "Амбасада Републике Србије (Кенија) (покрива Сомалија)",
-        "email": "srb.emb.kenya@mfa.rs",
+        "email": "srb.consular.kenya@mfa.rs",
         "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://nairobi.mfa.gov.rs",
@@ -5373,11 +5917,15 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "srb.emb.kenya@mfa.rs",
         "coveringStationId": "st-ke-emb-main",
         "electionNotice": {
-          "url": "https://nairobi.mfa.gov.rs/lat/mediji/aktivnosti/obavestenje-o-prijavi-za-glasanje-u-inostranstvu",
-          "title": "Obaveštenje o prijavi za glasanje u inostranstvu",
+          "url": "https://nairobi.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-15T14:45:50Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:43:16Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "srb.consular.kenya@mfa.rs"
+          ]
         }
       }
     ],
@@ -5426,7 +5974,7 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-nonres-sd",
         "embassy": "Ambasada Republike Srbije (Egipat) (pokriva Sudan)",
         "embassyCyr": "Амбасада Републике Србије (Египат) (покрива Судан)",
-        "email": "serbia@serbiaeg.com",
+        "email": "serbia.cairo@mfa.rs",
         "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://cairo.mfa.gov.rs",
@@ -5435,11 +5983,15 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "serbia@serbiaeg.com",
         "coveringStationId": "st-eg-emb-main",
         "electionNotice": {
-          "url": "https://cairo.mfa.gov.rs/mediji/aktivnosti/obavestenje-o-izborima-za-narodne-poslanike-narodne-skupstine-republike-srbije",
-          "title": "Обавештење о изборима за народне посланике Народне скупштине Републике Србије",
+          "url": "https://cairo.mfa.gov.rs/mediji/aktivnosti/poseta-delegacije-ministarstva-poljoprivrede-sumarstva-i-vodoprivrede-r-srbije-ar-egipat",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ 2026 – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-13T16:07:31Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:41:41Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "serbia.cairo@mfa.rs"
+          ]
         }
       }
     ],
@@ -5460,20 +6012,24 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-nonres-sr",
         "embassy": "Ambasada Republike Srbije (SAD) (pokriva Surinam)",
         "embassyCyr": "Амбасада Републике Србије (Сједињене Америчке Државе) (покрива Суринам)",
-        "email": "izbori@serbiaembusa.org",
-        "electionContactApproval": "source-confirmed",
-        "isElectionContactConfirmed": true,
+        "email": "izbori.washington@mfa.rs",
+        "electionContactApproval": "operator-approved",
+        "isElectionContactConfirmed": false,
         "website": "https://washington.mfa.gov.rs",
         "address": "1333 16th St NWВашингтон,DC 20036",
         "isResident": false,
         "coverageSourceEmail": "info@serbiaembusa.org",
         "coveringStationId": "st-us-emb-main",
         "electionNotice": {
-          "url": "https://washington.mfa.gov.rs/mediji/najave-i-obavestenja/obavestenje-o-prijavi-za-glasanje-u-inostranstvu",
+          "url": "https://washington.mfa.gov.rs/mediji/najave-i-obavestenja/obavestenje-o-prijavi-za-glasanje-u-inostranstvu-0",
           "title": "Обавештење о пријави за гласање у иностранству",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:38:01Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:45:10Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "izbori.washington@mfa.rs"
+          ]
         }
       }
     ],
@@ -5503,11 +6059,17 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "consular.jakarta@mfa.rs",
         "coveringStationId": "st-id-emb-main",
         "electionNotice": {
-          "url": "https://jakarta.mfa.gov.rs/mediji/aktuelnosti",
-          "title": "ОБАВЕШТЕЊЕ О ПРИЈАВИ ЗА ГЛАСАЊЕ НА ПРЕДСТОЈЕЋИМ ПАРЛАМЕНТАРНИМ ИЗБОРИМА 25. ОКТОБРА 2026. ГОДИНЕ",
+          "url": "https://jakarta.mfa.gov.rs/mediji/aktivnosti/prijava-za-glasanje-u-inostranstvu-za-predsednicke-izbore-27-decembra-2026",
+          "title": "ПРИЈАВА ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ ЗА ПРЕДСЕДНИЧКЕ ИЗБОРЕ 27. ДЕЦЕМБРА 2026.",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-15T14:41:27Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:42:32Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "consular.jakarta@mfa.rs",
+            "embjakarta@serbian-embassy.org",
+            "srb.emb.indonesia@mfa.rs"
+          ]
         }
       }
     ],
@@ -5528,18 +6090,22 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-tz-emb-main",
         "embassy": "Ambasada Republike Srbije (Tanzanija)",
         "embassyCyr": "Амбасада Републике Србије (Танзанија)",
-        "email": "srb.emb.kenya@mfa.rs",
+        "email": "srb.consular.kenya@mfa.rs",
         "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://nairobi.mfa.gov.rs",
         "address": "Fortis Tower, Woodvale Grove, 6th floor,00100 НАЈРОБИ,КЕНИЈА",
         "isResident": true,
         "electionNotice": {
-          "url": "https://nairobi.mfa.gov.rs/lat/mediji/aktivnosti/obavestenje-o-prijavi-za-glasanje-u-inostranstvu",
-          "title": "Obaveštenje o prijavi za glasanje u inostranstvu",
+          "url": "https://nairobi.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-15T14:45:50Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:43:16Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "srb.consular.kenya@mfa.rs"
+          ]
         }
       }
     ],
@@ -5569,11 +6135,15 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "konzularno.moskva@mfa.rs",
         "coveringStationId": "st-ru-emb-main",
         "electionNotice": {
-          "url": "https://moskva.mfa.gov.rs/mediji/aktivnosti/parlamentarni-izbori-u-republici-srbiji-25-oktobar-2026-godine",
-          "title": "ПАРЛАМЕНТАРНИ ИЗБОРИ У РЕПУБЛИЦИ СРБИЈИ 25. ОКТОБРА 2026. ГОДИНЕ",
+          "url": "https://moskva.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-2026-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ 2026 - ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T19:24:40Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:39:46Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "konzularno.moskva@mfa.rs"
+          ]
         }
       }
     ],
@@ -5630,11 +6200,16 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "srb.emb.australia@mfa.rs",
         "coveringStationId": "st-au-emb-main",
         "electionNotice": {
-          "url": "https://canberra.mfa.gov.rs/mediji/najave-i-obavestenja/izbori-prijavljivanje-za-glasanje-u-inostranstvu",
-          "title": "ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "url": "https://canberra.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:37:57Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:41:47Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "consular.canberra@mfa.rs",
+            "srb.cons.sydney@mfa.rs"
+          ]
         }
       }
     ],
@@ -5655,20 +6230,24 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-nonres-tt",
         "embassy": "Ambasada Republike Srbije (SAD) (pokriva Trinidad i Tobago)",
         "embassyCyr": "Амбасада Републике Србије (Сједињене Америчке Државе) (покрива Тринидад и Тобаго)",
-        "email": "izbori@serbiaembusa.org",
-        "electionContactApproval": "source-confirmed",
-        "isElectionContactConfirmed": true,
+        "email": "izbori.washington@mfa.rs",
+        "electionContactApproval": "operator-approved",
+        "isElectionContactConfirmed": false,
         "website": "https://washington.mfa.gov.rs",
         "address": "1333 16th St NWВашингтон,DC 20036",
         "isResident": false,
         "coverageSourceEmail": "info@serbiaembusa.org",
         "coveringStationId": "st-us-emb-main",
         "electionNotice": {
-          "url": "https://washington.mfa.gov.rs/mediji/najave-i-obavestenja/obavestenje-o-prijavi-za-glasanje-u-inostranstvu",
+          "url": "https://washington.mfa.gov.rs/mediji/najave-i-obavestenja/obavestenje-o-prijavi-za-glasanje-u-inostranstvu-0",
           "title": "Обавештење о пријави за гласање у иностранству",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:38:01Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:45:10Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "izbori.washington@mfa.rs"
+          ]
         }
       }
     ],
@@ -5698,11 +6277,16 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "srb.emb.australia@mfa.rs",
         "coveringStationId": "st-au-emb-main",
         "electionNotice": {
-          "url": "https://canberra.mfa.gov.rs/mediji/najave-i-obavestenja/izbori-prijavljivanje-za-glasanje-u-inostranstvu",
-          "title": "ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "url": "https://canberra.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:37:57Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:41:47Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "consular.canberra@mfa.rs",
+            "srb.cons.sydney@mfa.rs"
+          ]
         }
       }
     ],
@@ -5730,11 +6314,15 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "4, Rue du Lac Majeur, 1053 - Les Berges du Lac ТУНИС",
         "isResident": true,
         "electionNotice": {
-          "url": "https://tunis.mfa.gov.rs/mediji/aktivnosti/obavestenje-za-drzavljane-republike-srbije-koji-borave-u-republici-tunis-o-ostvarivanju-birackog-prava-na-izborima-koji-ce-biti-odrzani-25-oktobra",
-          "title": "ОБАВЕШТЕЊЕ ЗА ДРЖАВЉАНЕ РЕПУБЛИКЕ СРБИЈЕ КОЈИ БОРАВЕ У РЕПУБЛИЦИ ТУНИС О ОСТВАРИВАЊУ БИРАЧКОГ ПРАВА НА ИЗБОРИМА КОЈИ ЋЕ БИТИ ОДРЖАНИ 25. ОКТОБРА 2026. ГОДИНЕ",
+          "url": "https://tunis.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-16T01:00:00Z",
-          "emailStatus": "no-email-extracted"
+          "observedAt": "2026-11-29T01:40:27Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "amb.serbia@gnet.tn"
+          ]
         }
       }
     ],
@@ -5764,11 +6352,15 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "konzularno.moskva@mfa.rs",
         "coveringStationId": "st-ru-emb-main",
         "electionNotice": {
-          "url": "https://moskva.mfa.gov.rs/mediji/aktivnosti/parlamentarni-izbori-u-republici-srbiji-25-oktobar-2026-godine",
-          "title": "ПАРЛАМЕНТАРНИ ИЗБОРИ У РЕПУБЛИЦИ СРБИЈИ 25. ОКТОБРА 2026. ГОДИНЕ",
+          "url": "https://moskva.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-2026-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ 2026 - ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T19:24:40Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:39:46Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "konzularno.moskva@mfa.rs"
+          ]
         }
       }
     ],
@@ -5789,18 +6381,22 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-tr-emb-main",
         "embassy": "Ambasada Republike Srbije (Turska)",
         "embassyCyr": "Амбасада Републике Србије (Турска)",
-        "email": "embserank@gmail.com",
-        "electionContactApproval": "unconfirmed",
+        "email": "consular.srb.ankara@gmail.com",
+        "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://ankara.mfa.gov.rs",
         "address": "Амбасада Републике СрбијеYazanlar Sokak No. 1P.K.2806691 KavaklidereАнкараТурска",
         "isResident": true,
         "electionNotice": {
-          "url": "https://ankara.mfa.gov.rs/mediji/najave-i-obavestenja/izbori-prijavljivanje-za-glasanje-u-inostranstvu",
-          "title": "Избори: Пријављивање за гласање у иностранству",
+          "url": "https://ankara.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T19:24:40Z",
-          "emailStatus": "no-email-extracted"
+          "observedAt": "2026-11-29T01:40:49Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "consular.srb.ankara@gmail.com"
+          ]
         }
       },
       {
@@ -5814,11 +6410,15 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "Sümbül Sk. No: 2,Levent Mah. Besiktas,34330 Istanbul, Turkey",
         "isResident": true,
         "electionNotice": {
-          "url": "https://istanbul.mfa.gov.rs/mediji/aktivnosti/izbori-prijavljivanje-za-glasanje-u-inostranstvu",
-          "title": "Избори: Пријављивање за гласање у иностранству",
+          "url": "https://istanbul.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T19:24:40Z",
-          "emailStatus": "no-email-extracted"
+          "observedAt": "2026-11-29T01:42:33Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "konzulat.istanbul@mfa.rs"
+          ]
         }
       }
     ],
@@ -5839,7 +6439,7 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-nonres-ug",
         "embassy": "Ambasada Republike Srbije (Kenija) (pokriva Uganda)",
         "embassyCyr": "Амбасада Републике Србије (Кенија) (покрива Уганда)",
-        "email": "srb.emb.kenya@mfa.rs",
+        "email": "srb.consular.kenya@mfa.rs",
         "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://nairobi.mfa.gov.rs",
@@ -5848,11 +6448,15 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "srb.emb.kenya@mfa.rs",
         "coveringStationId": "st-ke-emb-main",
         "electionNotice": {
-          "url": "https://nairobi.mfa.gov.rs/lat/mediji/aktivnosti/obavestenje-o-prijavi-za-glasanje-u-inostranstvu",
-          "title": "Obaveštenje o prijavi za glasanje u inostranstvu",
+          "url": "https://nairobi.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-15T14:45:50Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:43:16Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "srb.consular.kenya@mfa.rs"
+          ]
         }
       }
     ],
@@ -5882,11 +6486,15 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "konzularno.moskva@mfa.rs",
         "coveringStationId": "st-ru-emb-main",
         "electionNotice": {
-          "url": "https://moskva.mfa.gov.rs/mediji/aktivnosti/parlamentarni-izbori-u-republici-srbiji-25-oktobar-2026-godine",
-          "title": "ПАРЛАМЕНТАРНИ ИЗБОРИ У РЕПУБЛИЦИ СРБИЈИ 25. ОКТОБРА 2026. ГОДИНЕ",
+          "url": "https://moskva.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-2026-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ 2026 - ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T19:24:40Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:39:46Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "konzularno.moskva@mfa.rs"
+          ]
         }
       }
     ],
@@ -5915,11 +6523,15 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "Mushref area, sector W31Al Rafee streetVilla number 06(opposite of Novotel hotel)АБУ ДАБИУЈЕДИЊЕНИ АРАПСКИ ЕМИРАТИ",
         "isResident": true,
         "electionNotice": {
-          "url": "https://abudhabi.mfa.gov.rs/mediji/aktivnosti/izbori-2026-obavestenje-za-birace",
-          "title": "ИЗБОРИ 2026 - Обавештење за бираче",
+          "url": "https://abudhabi.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-2026-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ 2026 - Пријављивање за гласање у иностранству",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:38:28Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:40:49Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "izbori.abudhabi@mfa.rs"
+          ]
         }
       }
     ],
@@ -5947,11 +6559,15 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "28 Belgrave Square ЛОНДОН SW1X 8QB ВЕЛИКА БРИТАНИЈА",
         "isResident": true,
         "electionNotice": {
-          "url": "https://london.mfa.gov.rs/lat/mediji/najave-i-obavestenja/prijavljivanje-za-glasanje-na-izborima-25-oktobra-2026-godine",
-          "title": "PRIJAVLjIVANjE ZA GLASANjE NA IZBORIMA  25. OKTOBRA 2026. GODINE",
+          "url": "https://london.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:38:28Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:39:45Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "izbori.london@mfa.rs"
+          ]
         }
       }
     ],
@@ -5997,7 +6613,7 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-nonres-km",
         "embassy": "Ambasada Republike Srbije (Kenija) (pokriva Unija Komora)",
         "embassyCyr": "Амбасада Републике Србије (Кенија) (покрива Унија Комора)",
-        "email": "srb.emb.kenya@mfa.rs",
+        "email": "srb.consular.kenya@mfa.rs",
         "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://nairobi.mfa.gov.rs",
@@ -6006,11 +6622,15 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "srb.emb.kenya@mfa.rs",
         "coveringStationId": "st-ke-emb-main",
         "electionNotice": {
-          "url": "https://nairobi.mfa.gov.rs/lat/mediji/aktivnosti/obavestenje-o-prijavi-za-glasanje-u-inostranstvu",
-          "title": "Obaveštenje o prijavi za glasanje u inostranstvu",
+          "url": "https://nairobi.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-15T14:45:50Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:43:16Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "srb.consular.kenya@mfa.rs"
+          ]
         }
       }
     ],
@@ -6040,11 +6660,15 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "consulado.argentina@mfa.rs",
         "coveringStationId": "st-ar-emb-main",
         "electionNotice": {
-          "url": "https://buenosaires.mfa.gov.rs/mediji/aktivnosti/ambasador-lazic-predao-akreditivna-pisma-predsedniku-paragvaja",
-          "title": "Избори 2026: Пријављивање за гласање у иностранству",
+          "url": "https://buenosaires.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "Председнички избори: пријављивање за гласање у иностранству",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-13T16:07:31Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:41:35Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "consulado.argentina@mfa.rs"
+          ]
         }
       }
     ],
@@ -6074,11 +6698,17 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "consular.jakarta@mfa.rs",
         "coveringStationId": "st-id-emb-main",
         "electionNotice": {
-          "url": "https://jakarta.mfa.gov.rs/mediji/aktuelnosti",
-          "title": "ОБАВЕШТЕЊЕ О ПРИЈАВИ ЗА ГЛАСАЊЕ НА ПРЕДСТОЈЕЋИМ ПАРЛАМЕНТАРНИМ ИЗБОРИМА 25. ОКТОБРА 2026. ГОДИНЕ",
+          "url": "https://jakarta.mfa.gov.rs/mediji/aktivnosti/prijava-za-glasanje-u-inostranstvu-za-predsednicke-izbore-27-decembra-2026",
+          "title": "ПРИЈАВА ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ ЗА ПРЕДСЕДНИЧКЕ ИЗБОРЕ 27. ДЕЦЕМБРА 2026.",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-15T14:41:27Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:42:32Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "consular.jakarta@mfa.rs",
+            "embjakarta@serbian-embassy.org",
+            "srb.emb.indonesia@mfa.rs"
+          ]
         }
       }
     ],
@@ -6106,11 +6736,15 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "Kulosaarentie 3600570 ХЕЛСИНКИФИНСКА",
         "isResident": true,
         "electionNotice": {
-          "url": "https://helsinki.mfa.gov.rs/mediji/najave-i-obavestenja/vazno-obavestenje-izbori-2026",
-          "title": "ВАЖНО ОБАВЕШТЕЊЕ - ИЗБОРИ 2026.",
+          "url": "https://helsinki.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ: пријављивање за гласање у иностранству",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:37:58Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:42:21Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "info@serbianembassy.fi"
+          ]
         }
       }
     ],
@@ -6140,11 +6774,16 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "srb.emb.australia@mfa.rs",
         "coveringStationId": "st-au-emb-main",
         "electionNotice": {
-          "url": "https://canberra.mfa.gov.rs/mediji/najave-i-obavestenja/izbori-prijavljivanje-za-glasanje-u-inostranstvu",
-          "title": "ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "url": "https://canberra.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:37:57Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:41:47Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "consular.canberra@mfa.rs",
+            "srb.cons.sydney@mfa.rs"
+          ]
         }
       }
     ],
@@ -6165,36 +6804,44 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-fr-emb-main-paris-mfa-gov-rs",
         "embassy": "Ambasada Republike Srbije (Francuska)",
         "embassyCyr": "Амбасада Републике Србије (Француска)",
-        "email": "izbori.pariz@mfa.rs",
+        "email": "predsednicki.izbori-pariz@mfa.rs",
         "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://www.paris.mfa.gov.rs",
         "address": "5, Rue Leonard de Vinci 75116 ПАРИЗ ФРАНЦУСКА",
         "isResident": true,
         "electionNotice": {
-          "url": "https://paris.mfa.gov.rs/lat/mediji/aktivnosti/izbori-prijavljivanje-za-glasanje-u-inostranstvu",
-          "title": "Izbori: Prijavljivanje za glasanje u inostranstvu",
+          "url": "https://paris.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-15T14:45:50Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:40:07Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "predsednicki.izbori-pariz@mfa.rs"
+          ]
         }
       },
       {
         "id": "st-fr-cons-strazbur",
         "embassy": "Generalni konzulat Republike Srbije (Strazbur)",
         "embassyCyr": "Генерални конзулат Републике Србије (Стразбур)",
-        "email": "consulate.strasbourg@mfa.rs",
+        "email": "izbori.strazbur@mfa.rs",
         "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://www.strasbourg.mfa.gov.rs",
         "address": "26, Avenue de la Forêt Noire 67000 СТРАЗБУР ФРАНЦУСКА",
         "isResident": true,
         "electionNotice": {
-          "url": "https://strasbourg.mfa.gov.rs/mediji/najave-i-obavestenja/izbori-prijavljivanje-za-glasanje-u-inostranstvu",
-          "title": "Избори: Пријављивање за гласање у иностранству",
+          "url": "https://strasbourg.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu-0",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-14T13:12:20Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:40:11Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "izbori.strazbur@mfa.rs"
+          ]
         }
       }
     ],
@@ -6222,14 +6869,7 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "5ta Avenida, No. 4406, entre 44 y 46,Miramar Playa,ХАВАНА,КУБА",
         "isResident": false,
         "coverageSourceEmail": "officesrbhav@gmail.com",
-        "coveringStationId": "st-cu-emb-main",
-        "electionNotice": {
-          "url": "https://havana.mfa.gov.rs/mediji/najave-i-obavestenja/izbori-prijavljivanje-za-glasanje-u-inostranstvu-11-sep-2026-0",
-          "title": "Izbori: Prijavljivanje za glasanje u inostranstvu 11. sep 2026.",
-          "electionYear": "2026",
-          "observedAt": "2026-09-16T01:00:00Z",
-          "emailStatus": "no-email-extracted"
-        }
+        "coveringStationId": "st-cu-emb-main"
       }
     ],
     "aliases": [
@@ -6249,18 +6889,22 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-nl-emb-main",
         "embassy": "Ambasada Republike Srbije (Holandija)",
         "embassyCyr": "Амбасада Републике Србије (Холандија)",
-        "email": "konzularno.hag@mfa.rs",
-        "electionContactApproval": "source-confirmed",
-        "isElectionContactConfirmed": true,
+        "email": "izbori.hag@mfa.rs",
+        "electionContactApproval": "operator-approved",
+        "isElectionContactConfirmed": false,
         "website": "https://thehague.mfa.gov.rs",
         "address": "Burgemeester van Karnebeeklaan 192585 ХАГ ХОЛАНДИЈА",
         "isResident": true,
         "electionNotice": {
-          "url": "https://thehague.mfa.gov.rs/mediji/aktivnosti/parlamentarni-izbori-25-10-2026",
-          "title": "ПАРЛАМЕНТАРНИ ИЗБОРИ 25.10.2026.",
+          "url": "https://thehague.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-27-decembra-2026-godine",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ 27. ДЕЦЕМБРА 2026. ГОДИНЕ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:38:00Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:44:34Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "izbori.hag@mfa.rs"
+          ]
         }
       }
     ],
@@ -6281,7 +6925,7 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-nonres-hn",
         "embassy": "Ambasada Republike Srbije (Meksiko) (pokriva Honduras)",
         "embassyCyr": "Амбасада Републике Србије (Мексико) (покрива Хондурас)",
-        "email": "embajadaserbiaenmexico@gmail.com",
+        "email": "cons.serbia.mex@gmail.com",
         "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://mexico.mfa.gov.rs",
@@ -6290,11 +6934,15 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "embajadaserbiaenmexico@gmail.com",
         "coveringStationId": "st-mx-emb-main",
         "electionNotice": {
-          "url": "https://mexico.mfa.gov.rs/mediji/najave-i-obavestenja/parlamentarni-izbori-u-srbiji-25-oktobra-2026-godine-ostvarivanje-birackog-prava-u-inostranstvu",
-          "title": "Парламентарни избори у Србији, 25. октобра 2026. године - Остваривање бирачког права у иностранству",
+          "url": "https://mexico.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:38:29Z",
-          "emailStatus": "no-email-extracted"
+          "observedAt": "2026-11-29T01:43:00Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "cons.serbia.mex@gmail.com"
+          ]
         }
       }
     ],
@@ -6322,11 +6970,15 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "Јабуковац 2310000 ЗАГРЕБРЕПУБЛИКА ХРВАТСКА",
         "isResident": true,
         "electionNotice": {
-          "url": "https://zagreb.mfa.gov.rs/mediji/aktivnosti/izbori-prijavljivanje-za-glasanje-u-inostranstvu",
-          "title": "Избори: Пријављивање за гласање у иностранству",
+          "url": "https://zagreb.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T19:24:41Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:45:38Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "konzularno.zagreb@mfa.rs"
+          ]
         }
       },
       {
@@ -6340,11 +6992,15 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "Еразма Барчића 951000 РИЈЕКАХРВАТСКА",
         "isResident": true,
         "electionNotice": {
-          "url": "https://rijeka.mfa.gov.rs/mediji/najave-i-obavestenja/izbori-prijavljivanje-za-glasanje-u-inostranstvu",
-          "title": "ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "url": "https://rijeka.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ - ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T19:24:41Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:43:55Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "izboririjeka2026@gmail.com"
+          ]
         }
       },
       {
@@ -6358,11 +7014,15 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "Ивана Гундулића 19ВУКОВАРХРВАТСКА",
         "isResident": true,
         "electionNotice": {
-          "url": "https://vukovar.mfa.gov.rs/mediji/najave-i-obavestenja/obavestenje-izbori-za-narodne-poslanike",
-          "title": "OБАВЕШТЕЊЕ - ИЗБОРИ ЗА НАРОДНЕ ПОСЛАНИКЕ",
+          "url": "https://vukovar.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T19:24:41Z",
-          "emailStatus": "no-email-extracted"
+          "observedAt": "2026-11-29T01:45:05Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "generalni.konzulat@gk-srbije-vukovar.hr"
+          ]
         }
       }
     ],
@@ -6410,18 +7070,22 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-me-emb-main",
         "embassy": "Ambasada Republike Srbije (Crna Gora)",
         "embassyCyr": "Амбасада Републике Србије (Црна Гора)",
-        "email": "embassy.podgorica@mfa.rs",
+        "email": "konzularno.podgorica@mfa.rs",
         "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://podgorica.mfa.gov.rs",
         "address": "Булевар Ивана Црнојевића бр. 10,ПОДГОРИЦАЦРНА ГОРА",
         "isResident": true,
         "electionNotice": {
-          "url": "https://podgorica.mfa.gov.rs/mediji/aktivnosti/saopstenje-za-javnost-izbori-u-republici-srbiji",
-          "title": "САОПШТЕЊЕ ЗА ЈАВНОСТ, ИЗБОРИ У РЕПУБЛИЦИ СРБИЈИ",
+          "url": "https://podgorica.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-u-srbiji-prijavljivanje-za-glasanje",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ У СРБИЈИ- ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T19:24:41Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:43:37Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "konzularno.podgorica@mfa.rs"
+          ]
         }
       },
       {
@@ -6435,11 +7099,15 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "Trg Hercega Stjepana (Belavista) 1585340 ХЕРЦЕГ НОВИЦРНА ГОРА",
         "isResident": true,
         "electionNotice": {
-          "url": "https://hercegnovi.mfa.gov.rs/mediji/aktivnosti/izbori-prijavljivanje-za-glasanje-u-inostranstvu-14-sep-2026",
-          "title": "Избори: Пријављивање за гласање у иностранству 2026.",
+          "url": "https://hercegnovi.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-u-srbiji-prijavljivanje-za-glasanje",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ У СРБИЈИ - ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-16T01:00:00Z",
-          "emailStatus": "no-email-extracted"
+          "observedAt": "2026-11-29T01:42:21Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "gkh.novi@mfa.rs"
+          ]
         }
       }
     ],
@@ -6494,11 +7162,15 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "118 00 ПРАГ 1, Mostecka 15 ЧЕШКА РЕПУБЛИКА",
         "isResident": true,
         "electionNotice": {
-          "url": "https://prague.mfa.gov.rs/mediji/najave-i-obavestenja/prijava-za-glasanje-na-parlamentarnim-izborima-koji-ce-biti-odrzani-25-oktobra-2026-godine",
-          "title": "ПРИЈАВA ЗА ГЛАСАЊЕ НА ПАРЛАМЕНТАРНИМ ИЗБОРИМА КОЈИ ЋЕ БИТИ ОДРЖАНИ 25. ОКТОБРА 2026. ГОДИНЕ",
+          "url": "https://prague.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T19:24:41Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:40:07Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "konzularno.prag@mfa.rs"
+          ]
         }
       }
     ],
@@ -6544,7 +7216,7 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-nonres-dj",
         "embassy": "Ambasada Republike Srbije (Kenija) (pokriva Džibuti)",
         "embassyCyr": "Амбасада Републике Србије (Кенија) (покрива Џибути)",
-        "email": "srb.emb.kenya@mfa.rs",
+        "email": "srb.consular.kenya@mfa.rs",
         "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://nairobi.mfa.gov.rs",
@@ -6553,11 +7225,15 @@ export const COUNTRIES: VotingCountry[] = [
         "coverageSourceEmail": "srb.emb.kenya@mfa.rs",
         "coveringStationId": "st-ke-emb-main",
         "electionNotice": {
-          "url": "https://nairobi.mfa.gov.rs/lat/mediji/aktivnosti/obavestenje-o-prijavi-za-glasanje-u-inostranstvu",
-          "title": "Obaveštenje o prijavi za glasanje u inostranstvu",
+          "url": "https://nairobi.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-15T14:45:50Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:43:16Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "srb.consular.kenya@mfa.rs"
+          ]
         }
       }
     ],
@@ -6578,36 +7254,44 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-ch-emb-main",
         "embassy": "Ambasada Republike Srbije (Švajcarska)",
         "embassyCyr": "Амбасада Републике Србије (Швајцарска)",
-        "email": "konzul@ambasadasrbije.ch",
+        "email": "izbori.bern@mfa.rs",
         "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://berne.mfa.gov.rs",
         "address": "Seminarstrasse 5CH-3006 БЕРНШВАЈЦАРСКА",
         "isResident": true,
         "electionNotice": {
-          "url": "https://berne.mfa.gov.rs/mediji/aktivnosti/obavestenje-o-prijavi-za-glasanje-u-inostranstvu",
-          "title": "ОБАВЕШТЕЊЕ О ПРИЈАВИ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "url": "https://berne.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – пријављивање за гласање у иностранству",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:37:55Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:41:22Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "izbori.bern@mfa.rs"
+          ]
         }
       },
       {
         "id": "st-ch-cons-cirih",
         "embassy": "Generalni konzulat Republike Srbije (Cirih)",
         "embassyCyr": "Генерални конзулат Републике Србије (Цирих)",
-        "email": "srb.cons.zurich@mfa.rs",
+        "email": "izbori.cirih@mfa.rs",
         "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://www.zurich.mfa.gov.rs",
         "address": "Alfred-Escher-Strasse 4, 8002 ЦИРИХ ШВАЈЦАРСКА",
         "isResident": true,
         "electionNotice": {
-          "url": "https://zurich.mfa.gov.rs/mediji/aktivnosti/izbori-prijavljivanje-za-glasanje-u-inostranstvu",
-          "title": "Избори: Пријављивање за гласање у иностранству",
+          "url": "https://zurich.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-14T13:12:20Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:40:28Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "izbori.cirih@mfa.rs"
+          ]
         }
       }
     ],
@@ -6635,11 +7319,15 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "Hantverkargatan 26,3rd floorBox 529 101 30СТОКХОЛМШВЕДСКА",
         "isResident": true,
         "electionNotice": {
-          "url": "https://stockholm.mfa.gov.rs/mediji/najave-i-obavestenja/raspisivanje-izbora-za-narodne-poslanike-republike-srbije",
-          "title": "Расписивање избора за народне посланике Републике Србије",
+          "url": "https://stockholm.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "Расписани избори за председника Републике Србије",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:38:29Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:44:21Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "izbori.se@mfa.rs"
+          ]
         }
       }
     ],
@@ -6660,18 +7348,22 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-es-emb-main",
         "embassy": "Ambasada Republike Srbije (Španija)",
         "embassyCyr": "Амбасада Републике Србије (Шпанија)",
-        "email": "konz.madrid@mfa.rs",
-        "electionContactApproval": "source-confirmed",
-        "isElectionContactConfirmed": true,
+        "email": "izborizapr.madrid@mfa.rs",
+        "electionContactApproval": "operator-approved",
+        "isElectionContactConfirmed": false,
         "website": "https://madrid.mfa.gov.rs",
         "address": "c/Velazquez 3, Piso 228001 МАДРИДШПАНИЈА",
         "isResident": true,
         "electionNotice": {
-          "url": "https://madrid.mfa.gov.rs/mediji/aktivnosti/parlamentarni-izbori-2026-obavestenje-za-birace-koji-imaju-boraviste-u-k-spaniji-o-ostvarivanju-birackog-prava-na-izborima-za-narodne-poslanike",
-          "title": "Избори за народне посланике 2026 -  ОБАВЕШТЕЊЕ за бираче који имају боравиште у К. Шпанији о остваривању бирачког права",
+          "url": "https://madrid.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
           "electionYear": "2026",
-          "observedAt": "2026-09-12T12:37:58Z",
-          "emailStatus": "email-extracted"
+          "observedAt": "2026-11-29T01:42:56Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "izborizapr.madrid@mfa.rs"
+          ]
         }
       }
     ],

@@ -12,7 +12,7 @@ test('registration email follows the chosen script for either signature mode and
   for (const script of ['latin', 'cyrillic'] as const) for (const isWetInkSignature of [false, true]) {
     const markup = renderToStaticMarkup(React.createElement(ScriptProvider, { initialScript: script },
       React.createElement(StepExportAndSubmit, {
-        formData: { fullName, parentName: 'Test', jmbg: '0101990710008', serbianAddress: 'Test', foreignAddress: 'Test', stationName: station.embassyCyr, signingDate: '14.09.2026.', phone: '+381601234567', email: 'qa@example.com', signaturePngDataUrl: '' },
+        formData: { fullName, parentName: 'Test', jmbg: '0101990710008', serbianAddress: 'Test', stationName: station.embassyCyr, signingDate: '14.09.2026.', phone: '+381601234567', email: 'qa@example.com', signaturePngDataUrl: '' },
         station, countryName: 'Singapur', countryNameCyr: 'Сингапур', countryCode: 'SG', isWetInkSignature,
         onBack: () => undefined, onReset: () => undefined,
       }),
