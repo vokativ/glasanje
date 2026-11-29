@@ -2,7 +2,7 @@
 
 > ### Избори за председника Републике 27. децембра 2026.
 >
-> Алат се поново припрема за **изборе за председника Републике Србије 27. децембра 2026. године**. Законски рок за пријаву за гласање из иностранства је **5. децембар 2026. у 24:00 (поноћ по времену у Србији)**. Док оператер не врати јавне домене, они и даље преусмеравају на информативну страницу ([docs/index.html](docs/index.html)); стање је описано у [docs/retirement.md](docs/retirement.md) и [docs/deployment.md](docs/deployment.md).
+> Алат је у раду за **изборе за председника Републике Србије 27. децембра 2026. године**. Законски рок за пријаву за гласање из иностранства је **5. децембар 2026. у 24:00 (поноћ по времену у Србији)**. Сајт је у раду на [korakdoglasa.org](https://korakdoglasa.org/) (`.com` и `.rs` служе исту апликацију); стање је описано у [docs/retirement.md](docs/retirement.md) и [docs/deployment.md](docs/deployment.md).
 >
 > Званични извори: [обавештење МСП-а](https://www.mfa.gov.rs/mediji/vesti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu), [обавештење МДУЛС-а](https://mduls.gov.rs/obavestenja/obavestavaju-se-biraci-koji-imaju-boraviste-u-inostranstvu-o-ostvarivanju-birackog-prava-na-izborima-koji-ce-biti-odrzani-27-12-2026-godine/) и [званични образац захтева](https://www.mfa.gov.rs/sites/default/files/inline-files/Zahtev-za-glasanje.doc).
 >
