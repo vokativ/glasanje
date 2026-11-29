@@ -26,7 +26,7 @@ export function buildMissionInquiryUrl(
     return null;
   }
   const t = (text: string) => translateStaticText(script, text);
-  const subject = `${t('Upit o prijavi za glasanje 2026.')} — ${countryName}`;
+  const subject = `${t('Upit o prijavi za glasanje — predsednički izbori 27.12.2026.')} — ${countryName}`;
   const body = [
     t('Poštovani,'),
     `${t('Državljanin/državljanka sam Republike Srbije. Država u kojoj boravim:')} ${countryName}.`,

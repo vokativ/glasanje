@@ -5044,6 +5044,10 @@
         },
         "_operatorNote": "Maintainer explicitly approved on 2026-11-29 first approval of the submission address printed in the presidential notice https://tehran.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu."
       }
+    },
+    "st-kw-emb-main": {
+      "email": "embrskw@gmail.com",
+      "_correctionNote": "The MFA directory prints two addresses back to back (embrskw@gmail.com and serbkonzkw@gmail.com) and the scrape fused them into the invalid embrskw@gmail.comserbkonzkw. The first printed address is used as the general contact; the second is serbkonzkw@gmail.com. This does not approve a recipient."
     }
   },
   "countryOverrides": {}

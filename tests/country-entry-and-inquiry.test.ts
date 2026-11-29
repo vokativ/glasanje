@@ -1,3 +1,4 @@
+import { CURRENT_ELECTION_ID } from '../src/lib/deadline';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, test } from 'bun:test';
@@ -82,7 +83,7 @@ describe('Mission inquiry drafts', () => {
           const url = new URL(href!);
           expect(url.pathname).toBe(station.email.trim());
           expect([...url.searchParams.keys()]).toEqual(['subject', 'body']);
-          expect(url.searchParams.get('subject')).toBe(`${script === 'latin' ? 'Upit o prijavi za glasanje 2026.' : 'Упит о пријави за гласање 2026.'} — ${label}`);
+          expect(url.searchParams.get('subject')).toBe(`${script === 'latin' ? 'Upit o prijavi za glasanje — predsednički izbori 27.12.2026.' : 'Упит о пријави за гласање — председнички избори 27.12.2026.'} — ${label}`);
           const body = url.searchParams.get('body')!;
           expect(body).toContain(`${script === 'latin' ? 'Država u kojoj boravim:' : 'Држава у којој боравим:'} ${label}.`);
           expect(body.startsWith(script === 'latin' ? 'Poštovani,' : 'Поштовани,')).toBe(true);
@@ -117,7 +118,7 @@ describe('Mission inquiry drafts', () => {
     const url = new URL(buildMissionInquiryUrl(hercegNovi, countryName, 'cyrillic')!);
     expect(url.pathname).toBe(hercegNovi.email);
     expect([...url.searchParams.keys()]).toEqual(['subject', 'body']);
-    expect(url.searchParams.get('subject')).toBe(`Упит о пријави за гласање 2026. — ${countryName}`);
+    expect(url.searchParams.get('subject')).toBe(`Упит о пријави за гласање — председнички избори 27.12.2026. — ${countryName}`);
     expect(url.searchParams.get('body')).toContain(`Држава у којој боравим: ${countryName}.`);
   });
 
@@ -143,5 +144,27 @@ describe('Mission inquiry drafts', () => {
     expect(markup).toContain(`href="mailto:${station.email}?subject=`);
     expect(markup).toContain('Pitajte misiju za uputstvo');
     expect(markup).toContain('Poruku pregledate i šaljete sami.');
+  });
+
+  test('every inquiry variant names the presidential election and 5 December, never October or parliament', () => {
+    const notice = (emailStatus: 'email-extracted' | 'no-email-extracted') => ({
+      url: 'https://mission.example/izbori', title: 'Predsednički izbori', electionId: CURRENT_ELECTION_ID,
+      electionYear: '2026', observedAt: '2026-11-29T00:00:00Z', emailStatus, emails: emailStatus === 'email-extracted' ? ['izbori@mission.example'] : [],
+    });
+    const base = { email: 'general@mission.example', electionContactApproval: 'unconfirmed' as const };
+    for (const station of [base, { ...base, electionNotice: notice('email-extracted') }, { ...base, electionNotice: notice('no-email-extracted') },
+      { ...base, electionNotice: { ...notice('email-extracted'), electionId: '2026-parliamentary' } }]) {
+      for (const script of ['latin', 'cyrillic'] as const) {
+        const url = new URL(buildMissionInquiryUrl(station, script === 'latin' ? 'Nepal' : 'Непал', script)!);
+        // The recipient is the station's general address and only that.
+        expect(url.pathname).toBe('general@mission.example');
+        const text = `${url.searchParams.get('subject')}\n${url.searchParams.get('body')}`;
+        expect(text).toContain(script === 'latin' ? '27.12.2026.' : '27.12.2026.');
+        expect(text).toContain(script === 'latin' ? '5. decembar 2026.' : '5. децембар 2026.');
+        expect(text).toContain(script === 'latin' ? 'predsedničk' : 'председничк');
+        expect(/oktob|октоб|parlament|парламент|25\. ?okt|народн/i.test(text)).toBe(false);
+        expect(text).not.toContain('izbori@mission.example');
+      }
+    }
   });
 });
