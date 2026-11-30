@@ -1,0 +1,104 @@
+name: Verify election recipients
+
+# Read-only daily check that every published election recipient is still on its
+# official mission notice. Drift opens or updates one issue for operator review;
+# the job never edits data, approvals or overrides and never commits or pushes.
+# Scheduled workflows run only from the default branch.
+on:
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: verify-recipients
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ISSUE_LABEL: recipient-verification
+      OUT_DIR: verification-output
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: python3 -m pip install beautifulsoup4 pypdf
+
+      - name: Verify recipients
+        id: verify
+        run: |
+          mkdir -p "$OUT_DIR"
+          set +e
+          python3 scripts/verify_election_recipients.py --mx \
+            --json "$OUT_DIR/recipient-verification.json" \
+            --summary "$OUT_DIR/recipient-verification.md"
+          code=$?
+          set -e
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          # 0 = no drift, 2 = drift (reported below), anything else = job error
+          if [ "$code" -ne 0 ] && [ "$code" -ne 2 ]; then
+            echo "::error::verify_election_recipients.py exited with $code"
+          fi
+
+      - name: Write step summary
+        if: always()
+        run: |
+          if [ -f "$OUT_DIR/recipient-verification.md" ]; then
+            cat "$OUT_DIR/recipient-verification.md" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Recipient verification produced no summary." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: recipient-verification
+          path: verification-output/
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Open or update drift issue
+        if: steps.verify.outputs.exit_code == '2'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          fingerprint="$(jq -r '.driftFingerprint' "$OUT_DIR/recipient-verification.json")"
+          gh label create "$ISSUE_LABEL" --color D93F0B \
+            --description "Daily check of published election recipients" 2>/dev/null || true
+          {
+            echo "Drift found by the daily recipient verification: [workflow run]($RUN_URL)."
+            echo "<!-- recipient-verification-fingerprint: $fingerprint -->"
+            echo
+            echo "This is for operator review only. The job never withdraws or downgrades a recipient; \`fetch-failed\` and \`text-unverifiable\` are not evidence of invalidity."
+            echo
+            head -c 55000 "$OUT_DIR/recipient-verification.md"
+          } > "$OUT_DIR/issue-body.md"
+          number=$(gh issue list --label "$ISSUE_LABEL" --state open --limit 1 \
+            --json number --jq '.[0].number // empty')
+          if [ -z "$number" ]; then
+            gh issue create --label "$ISSUE_LABEL" \
+              --title "Election recipient verification: drift detected" \
+              --body-file "$OUT_DIR/issue-body.md"
+          elif gh issue view "$number" --json body,comments \
+              --jq '[.body, (.comments[].body)] | join("\n")' | grep -qF "recipient-verification-fingerprint: $fingerprint"; then
+            echo "Issue #$number already reports this drift."
+          else
+            gh issue comment "$number" --body-file "$OUT_DIR/issue-body.md"
+          fi
+
+      - name: Fail on drift or error
+        if: steps.verify.outputs.exit_code != '0'
+        run: exit 1

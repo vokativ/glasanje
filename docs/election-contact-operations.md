@@ -102,6 +102,26 @@ Svako izvršavanje dobija nov `runId` i sopstvene nepromenljive artefakte; ne pr
 
 Za bilo koju stanicu, nepodržani medij koji je izričito potreban kao ciljani dokaz ostaje neuspešna akvizicija dok se javni sadržaj iz tog izvora ne može pribaviti; režim dubokog ponavljanja ga ne može premostiti. Veze ka samo otkrivenim prilozima ne preuzimaju se automatski.
 
+## Redovno skeniranje stanica bez izbornog primaoca
+
+`scripts/scan_missing_recipients.py` traži nova izborna obaveštenja i adrese za slanje samo kod misija koje nemaju upotrebljivog izbornog primaoca za `CURRENT_ELECTION_ID` (`electionContactApproval` nije `source-confirmed` ni `operator-approved`). To je izviđanje, a ne pregled: ne odobrava, ne primenjuje i ne menja održavane podatke. Ne poziva `--review`, `--apply` ni `--import-reviews`, ne piše u repozitorijumske `data/` datoteke i prekida se (izlaz različit od nule) ako se `data/overrides.json` ipak promeni.
+
+```bash
+python3 scripts/scan_missing_recipients.py --select-only        # samo izbor i plan, bez mreže
+python3 scripts/scan_missing_recipients.py --station STATION_ID  # jedna odgovorna misija
+python3 scripts/scan_missing_recipients.py --summary out.md --json out.json
+```
+
+Izbor prati odgovornu misiju: nerezidentna stanica čija je razrešena pokrivajuća misija upotrebljiva ne smatra se nedostajućom; nerezidentna stanica razrešena na nepotvrđenu misiju skenira se preko te misije, jednom, a zavisne stanice se samo navode. Samostalni konzulati se računaju pojedinačno. Stanice bez HTTPS sajta (`no-site`) ne mogu se skenirati i izlistane su u izveštaju. Redovi sa `_excludeFromPublic` se ne uzimaju u obzir.
+
+Skripta poziva postojeći `run_election_contacts.py` u inkrementalnom režimu sa izričitim `--station` za izabrane misije, `--max-hosts` jednakim broju domaćina u skupu i ograničenim `--max-pages` (podrazumevano 20 stranica po domaćinu, najviše 5 domaćina po pozivu; skup se deli u više poziva). Radi u izolovanom radnom direktorijumu (podrazumevano `tmp/recipient-scan/`, sa podacima i `data/election_runs/<runId>/` unutar njega); trajni `data/election_candidates.json` i `data/election_crawl_state.json` se kopiraju samo ako već pripadaju tekućem izboru i nikada se ne ažuriraju. Zbog toga zaključavanje i `runId` artefakti ne dodiruju repozitorijumske podatke.
+
+Izveštaj (`report/summary.md` i `report/report.json`) po skeniranoj misiji navodi obaveštenja opažena u tom prolazu (URL, naslov, `emailStatus`, izdvojene adrese) i kandidate, a upoređuje ih sa stanjem pre prolaza: održavanim `electionNotice` za tekući izbor i trajnim skladištem istog izbora. Obaveštenje je `new` (nepoznat URL), `changed` (poznat URL, ali drugačiji status ili adrese) ili `known`; kandidat je `new` ili `known`. Neuspesi prenosa, ograničenja budžeta/dubine, nepokušani domaćini i stanice bez sajta navode se kao ograničenja i prolaz tada nije potpun; „ništa nije opaženo“ nije dokaz da obaveštenje ne postoji. Prolaz koji se završi vraća 0 i kada nema nalaza; nenulti izlaz označava stvarnu grešku izvršavanja (zaključan tok, pad faze, izmenjen `overrides.json`).
+
+Nalaz je trag, a ne odobrenje: `email-extracted` ne potvrđuje primaoca, a `no-email-extracted` ne isključuje adresu u slici ili prilogu. Svaki nalaz ide redovnim putem opisanim u ovom dokumentu: ciljani prolaz, jedan primarni pregled i zaseban `--apply`, ili izričita odluka operatera sa strukturisanim poreklom. Nerezidentne zemlje se rešavaju tek posle odobrenja pokrivajuće misije.
+
+`.github/workflows/scan-missing-recipients.yml` pokreće skeniranje na svakih 6 sati (`0 */6 * * *`) i ručno (`workflow_dispatch`), sa dozvolama `contents: read` i `issues: write` i zaštitom od preklapanja. Ne upisuje i ne šalje podatke. Otprema direktorijume prolaza i izveštaj kao artefakte, upisuje sažetak u `$GITHUB_STEP_SUMMARY`, a kada postoje novi nalazi, otvara ili dopunjuje jedno otvoreno pitanje (issue) sa oznakom `recipient-scan`; isti skup nalaza (isti `recipient-scan-fingerprint`) ne dodaje novi komentar. Raspored (`schedule`) GitHub izvršava samo sa podrazumevane grane, pa izmene radnog toka važe tek posle spajanja u nju. CI kopija nema trajno stanje između prolaza, pa nalaz koji još nije uvršten u održavane podatke ostaje „nov“ dok se ne primeni redovnim putem.
+
 ## AI pregled i autorizacija
 
 Kandidat može biti promovisan samo uz **jedan stvaran, dovršen primarni AI pregled** po politici `data/election_reviewers.json`. Prihvaćeni pregled mora vezati kandidata, skup kandidata za stanicu, izvor i tačne javne citate za tri stvari: aktuelni izbor, adresu za prijavu i identitet stanice. Paket i pregled sadrže stvarni identitet/odgovor poziva kada je dostupan; ne upisivati niti prepisivati ime modela koje nije stvarno prijavljeno.
@@ -197,6 +217,34 @@ bun run contacts:full -- --election-id 2026-parliamentary
 ```
 
 Ona koristi `--mode full --max-pages 3000 --max-hosts 0` i zato pravi nov `runId` i nov skup artefakata. Pregledati njegove pokazatelje pokrivenosti pre nego što se radi pregled ili promocija. Ne tumačiti raniji inkrementalni izveštaj kao dokaz potpunog ciklusa niti mešati njihove pakete i izveštaje.
+
+## Dnevna provera odobrenih primalaca
+
+`scripts/verify_election_recipients.py` svakog dana proverava da li je objavljeni primalac još na zvaničnom obaveštenju misije. Obuhvata svaku stanicu sa upotrebljivim izbornim primaocem (`source-confirmed` ili `operator-approved`) iz generisanog `data/missions_canonical.json`. Samo čita: ne menja `data/*.json`, `data/overrides.json`, odobrenja niti `src/data/missions.ts`, i nikada ne povlači niti snižava primaoca. Neuspešno preuzimanje, nedostajući tekst ili slika/prilog nisu dokaz da je primalac neispravan.
+
+```bash
+python3 scripts/verify_election_recipients.py --mx \
+  --json tmp/recipients.json --summary tmp/recipients.md
+python3 scripts/verify_election_recipients.py --station STATION_ID --limit 3
+```
+
+Svaki jedinstveni URL obaveštenja preuzima se najviše jednom (bez ponavljanja), uz razmak od najmanje 2 s između zahteva ka istom domaćinu (svi `mfa.gov.rs` poddomeni dele isti razmak) i nasumičan dodatak do 1 s, rok 20 s i isti `User-Agent` kao crawler. Nerezidentne stanice sa istim primaocem i istim obaveštenjem kao pokrivajuća misija ne preuzimaju se posebno: prijavljuju se pod matičnom misijom uz broj zavisnih stanica. Nezavisni konzulati i posebne kancelarije (npr. Malta u objavi Rima) proveravaju se pojedinačno, a deljeno obaveštenje se i tada preuzima jednom. `--station` (ponovljiv; zavisna stanica bira svoju matičnu grupu) i `--limit` služe za probne prolaze. `--mx` dodatno traži MX zapis domena primaoca (samo stdlib; informativno).
+
+Ishodi po primaocu:
+
+| Ishod | Značenje |
+| --- | --- |
+| `present` | Adresa se vidljivo nalazi u tekstu obaveštenja (bez obzira na veličinu slova). `mailto:` odredišta se proveravaju odvojeno: razlika između prikazane adrese i odredišta veze (`mailto-mismatch`) ili adresa samo u vezi (`mailto-only`) beleži se kao nesklad, a ne kao neuspeh. |
+| `missing-from-notice` | Obaveštenje je ranije imalo `email-extracted` sa ovim primaocem u `emails`, a novoizdvojeni tekst ga više ne sadrži. To je pravi signal promene; izveštaj navodi i nove adrese u obaveštenju. |
+| `text-unverifiable` | Sačuvano obaveštenje je `no-email-extracted` ili primalac nikada nije bio među izdvojenim adresama (slika/prilog), ili strana nema dovoljno teksta; proverena je samo dostupnost. |
+| `fetch-failed` | HTTP greška, istek roka, nepodržan medij ili neuspelo izdvajanje teksta. Ograničenje alata, ne poništenje primaoca; sam po sebi ne daje grešku zadatka. |
+| `notice-gone` | HTTP 404/410 ili preusmeravanje na početnu stranu. Upozorenje za ljudski pregled. |
+| `no-notice-url` | Odobren primalac nema aktuelnu vezu ka obaveštenju (npr. odobren za raniji izbor); samo se prijavljuje. |
+| `prior-election-notice` | `electionId` obaveštenja nije `CURRENT_ELECTION_ID`; proverava se samo dostupnost, bez ocene primaoca. |
+
+Izlazni kod: `0` bez odstupanja, `2` kada postoji `missing-from-notice` ili `notice-gone`, `1` za neispravan ulaz ili argumente. Markdown sažetak i JSON sadrže brojeve po ishodu i tabelu svega što nije `present`.
+
+Tok `.github/workflows/verify-recipients.yml` pokreće proveru jednom dnevno (`schedule`) i ručno (`workflow_dispatch`), šalje izveštaje kao artefakt i u `GITHUB_STEP_SUMMARY`. Kada postoji odstupanje, otvara jedan GitHub issue sa oznakom `recipient-verification` ili dodaje komentar na već otvoren, a ako otvoreni issue već sadrži isti otisak odstupanja (`driftFingerprint` u JSON-u), ne dodaje ponovni komentar; o ishodu odlučuje operater, a izmena ide kroz uobičajeni održavani put. Tok ima samo `contents: read` i `issues: write` i nikada ne commit-uje niti push-uje. GitHub zakazani tokovi rade samo sa podrazumevane grane, pa promena rasporeda ili skripte važi tek kada je spojena na nju.
 
 ## Artefakti, greške i čuvanje
 
