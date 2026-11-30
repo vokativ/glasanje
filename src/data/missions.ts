@@ -6646,7 +6646,7 @@ export const COUNTRIES: VotingCountry[] = [
         "email": "ambars@ukr.net",
         "electionContactApproval": "unconfirmed",
         "isElectionContactConfirmed": false,
-        "website": "https://kiev.mfa.gov.rs",
+        "website": "https://kyiv.mfa.gov.rs",
         "address": "Улица Богдана Хмељницког 48, трећи спрат01045 КИЈЕВУКРАЈИНА",
         "isResident": true
       }

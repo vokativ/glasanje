@@ -1542,6 +1542,10 @@
       },
       "_operatorNote": "Covering-mission decision of 2026-11-29: this station is covered by st-us-emb-main (MFA coverage relationship: https://www.mfa.gov.rs/predstavnistva/predstavnistva-srbije-u-svetu/drzave-pokrivene-na-nerezidencijalnoj-osnovi); it uses the covering mission's recipient and presidential notice https://washington.mfa.gov.rs/mediji/najave-i-obavestenja/obavestenje-o-prijavi-za-glasanje-u-inostranstvu-0. Maintainer approval in conversation."
     },
+    "st-ua-emb-main": {
+      "website": "https://kyiv.mfa.gov.rs",
+      "_operatorNote": "Website corrected 2026-11-30: the live MFA Ukraine country page (https://www.mfa.gov.rs/spoljna-politika/bilateralna-saradnja/ukrajina/ambasade-konzulati) links https://kyiv.mfa.gov.rs/, and https://kiev.mfa.gov.rs/ answers 301 to it. Recipient, approval and notice are unchanged."
+    },
     "st-us-emb-main": {
       "electionEmail": "izbori.washington@mfa.rs",
       "_electionContactProvenance": {
