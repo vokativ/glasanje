@@ -2879,7 +2879,18 @@
           "isElectionContactConfirmed": false,
           "website": "https://doha.mfa.gov.rs",
           "address": "Zone 66, West Bay, Um Al Seneem no.5,Doha, Qatar, P.O. Box 22195,Катар",
-          "isResident": true
+          "isResident": true,
+          "electionNotice": {
+            "url": "https://doha.mfa.gov.rs/mediji/aktivnosti/prijava-za-glasanje-na-parlamentarnim-izborima-koji-ce-biti-odrzani-25-oktobra-2026-godine",
+            "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+            "electionId": "2026-presidential",
+            "electionYear": "2026",
+            "observedAt": "2026-11-30T08:03:24Z",
+            "emailStatus": "email-extracted",
+            "emails": [
+              "izbori.ambrs.doha@gmail.com"
+            ]
+          }
         }
       ],
       "aliases": [

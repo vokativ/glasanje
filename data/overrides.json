@@ -4033,12 +4033,15 @@
     },
     "st-qa-emb-main": {
       "electionNotice": {
-        "electionId": "2026-parliamentary",
         "url": "https://doha.mfa.gov.rs/mediji/aktivnosti/prijava-za-glasanje-na-parlamentarnim-izborima-koji-ce-biti-odrzani-25-oktobra-2026-godine",
-        "title": "ПРИЈАВA ЗА ГЛАСАЊЕ НА ПАРЛАМЕНТАРНИМ ИЗБОРИМА КОЈИ ЋЕ БИТИ ОДРЖАНИ 25. ОКТОБРА 2026. ГОДИНЕ",
+        "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+        "electionId": "2026-presidential",
         "electionYear": "2026",
-        "observedAt": "2026-09-12T19:24:39Z",
-        "emailStatus": "email-extracted"
+        "observedAt": "2026-11-30T08:03:24Z",
+        "emailStatus": "email-extracted",
+        "emails": [
+          "izbori.ambrs.doha@gmail.com"
+        ]
       },
       "electionEmail": "izbori.ambrs.doha@gmail.com",
       "_operatorNote": "Maintainer explicitly approved all 17 reviewed recipients in this conversation on 2026-09-12 UTC; see docs/recipient-decisions.md.",
@@ -4052,7 +4055,16 @@
         "sourceUrl": "https://doha.mfa.gov.rs/mediji/aktivnosti/prijava-za-glasanje-na-parlamentarnim-izborima-koji-ce-biti-odrzani-25-oktobra-2026-godine",
         "title": "ПРИЈАВA ЗА ГЛАСАЊЕ НА ПАРЛАМЕНТАРНИМ ИЗБОРИМА КОЈИ ЋЕ БИТИ ОДРЖАНИ 25. ОКТОБРА 2026. ГОДИНЕ",
         "observedAt": "2026-09-12T19:24:39Z"
-      }
+      },
+      "_previousElectionNotice": {
+        "electionId": "2026-parliamentary",
+        "url": "https://doha.mfa.gov.rs/mediji/aktivnosti/prijava-za-glasanje-na-parlamentarnim-izborima-koji-ce-biti-odrzani-25-oktobra-2026-godine",
+        "title": "ПРИЈАВA ЗА ГЛАСАЊЕ НА ПАРЛАМЕНТАРНИМ ИЗБОРИМА КОЈИ ЋЕ БИТИ ОДРЖАНИ 25. ОКТОБРА 2026. ГОДИНЕ",
+        "electionYear": "2026",
+        "observedAt": "2026-09-12T19:24:39Z",
+        "emailStatus": "email-extracted"
+      },
+      "_electionNoticeNote": "The URL slug is a reused parliamentary slug (…parlamentarnim-izborima…25-oktobra-2026-godine), but the page content is the presidential-election notice (27. нов 2026., election of 27 December 2026); the maintainer verified it. Fetched 2026-11-30T08:03:24Z."
     },
     "st-cn-cons-angaj": {
       "electionNotice": {

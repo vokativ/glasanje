@@ -2892,6 +2892,33 @@
       "waybackStatus": "not-requested",
       "reviewedOperativeSentence": "1. електронским путем искључиво на имејл: consulat@ambserbie-alger.com захтев са копијом идентификационог документа се доставља у једном фајлу у PDF формату као прилог имејла",
       "submissionSentencesReviewed": true
+    },
+    {
+      "stationId": "st-qa-emb-main",
+      "url": "https://doha.mfa.gov.rs/mediji/aktivnosti/prijava-za-glasanje-na-parlamentarnim-izborima-koji-ce-biti-odrzani-25-oktobra-2026-godine",
+      "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+      "observedAt": "2026-11-30T08:03:24Z",
+      "snapshotFetchedAt": "2026-11-30T08:03:24Z",
+      "publicationDate": "2026-11-27",
+      "submissionSentences": [
+        "електронским путем на имејл: izbori.ambrs.doha@gmail.com ( захтев са копијом идентификационог документа се доставља"
+      ],
+      "visibleEmails": [
+        "izbori.ambrs.doha@gmail.com"
+      ],
+      "mailtoTargets": [
+        "izbori.ambrs.doha@gmail.com"
+      ],
+      "snapshot": "snapshots/st-qa-emb-main.html",
+      "snapshotSha256": "c85d8e57504d594a37b9ec4d1cf96922387d4a9e7302b4e1d3cd9760a6dd455f",
+      "finalEmails": [
+        "izbori.ambrs.doha@gmail.com"
+      ],
+      "finalNote": "Reused parliamentary slug; the page content is the presidential notice. Fetched directly after the maintainer's verification.",
+      "snapshotStored": true,
+      "waybackStatus": "not-requested",
+      "reviewedOperativeSentence": "електронским путем на имејл: izbori.ambrs.doha@gmail.com ( захтев са копијом идентификационог документа се доставља",
+      "submissionSentencesReviewed": true
     }
   ],
   "submissionSentencesNote": "submissionSentences are extracted heuristically (verbatim lines with an email or send verb). They are not reviewed. Use reviewedOperativeSentence for the reviewed submission line."
