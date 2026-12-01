@@ -12,6 +12,7 @@ import {
   resolveVotingDestinationSelection,
   StepVotingDestination,
 } from '../src/components/StepVotingDestination';
+import { StepVoterRegistry } from '../src/components/StepVoterRegistry';
 import { StepPersonalInfo } from '../src/components/StepPersonalInfo';
 import { generateApplicationPdf, ApplicationFormData } from '../src/lib/pdf';
 import fs from 'fs';
@@ -1019,6 +1020,50 @@ describe('Registration Email Status', () => {
     expect(markup).toContain('Не заборавите проверу бирачког списка');
     expect(markup).toContain('href="https://upit.birackispisak.gov.rs/"');
     expect(markup).toContain('поднесите га заједно са захтевом за гласање у иностранству');
+  });
+
+  test('step 1 offers a prominent registry check with a stale-data warning in both scripts', () => {
+    const render = (script: 'cyrillic' | 'latin') =>
+      renderToStaticMarkup(React.createElement(ScriptProvider, { initialScript: script },
+        React.createElement(StepVoterRegistry, { onProceed: () => undefined }),
+      ));
+    const cyr = render('cyrillic');
+    const lat = render('latin');
+    const links = cyr.match(/<a [^>]*upit\.birackispisak\.gov\.rs[^>]*>/g) ?? [];
+    expect(links.length).toBeGreaterThanOrEqual(2);
+    for (const link of links) {
+      expect(link).toContain('target="_blank"');
+      expect(link).toContain('rel="noopener noreferrer"');
+    }
+    expect(cyr).toContain('✓ Провери<');
+    expect(cyr).toContain('могу бити застарели!');
+    expect(cyr).toContain('обавезно поново поднесите захтев');
+    expect(lat).toContain('✓ Proveri<');
+    expect(lat).toContain('mogu biti zastareli!');
+    expect(lat).toContain('obavezno ponovo podnesite zahtev');
+    expect(lat).toContain('Provera pokazuje samo da li ste upisani');
+  });
+
+  test('step 1 status buttons still advance the flow', () => {
+    let calls = 0;
+    let tree: unknown;
+    const Probe: React.FC = () => {
+      tree = StepVoterRegistry({ onProceed: () => { calls += 1; } });
+      return null;
+    };
+    renderToStaticMarkup(React.createElement(ScriptProvider, { initialScript: 'cyrillic' }, React.createElement(Probe)));
+    const buttons: Array<() => void> = [];
+    const walk = (node: unknown): void => {
+      if (Array.isArray(node)) return node.forEach(walk);
+      if (!React.isValidElement(node)) return;
+      const props = node.props as { onClick?: () => void; children?: unknown };
+      if (node.type === 'button' && props.onClick) buttons.push(props.onClick);
+      walk(props.children);
+    };
+    walk(tree);
+    expect(buttons.length).toBe(2);
+    buttons.forEach((click) => click());
+    expect(calls).toBe(2);
   });
 
   test('marks an unconfirmed recipient explicitly while preserving Latin product brands in Cyrillic', () => {

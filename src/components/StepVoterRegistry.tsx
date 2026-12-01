@@ -1,4 +1,5 @@
 import React from 'react';
+import { MDULS_VOTER_REGISTRY_URL } from '../lib/deadline';
 import { useScript } from '../lib/script';
 
 // This step explains the prerequisite but does not inspect the voter registry. The official lookup
@@ -18,6 +19,31 @@ export const StepVoterRegistry: React.FC<StepVoterRegistryProps> = ({ onProceed 
         {t('Pre podnošenja zahteva za glasanje u inostranstvu, neophodno je da proverite da li ste već upisani u Jedinstveni birački spisak (JBS) Republike Srbije.')}
       </p>
 
+      <div
+        className="alert alert-warning"
+        style={{ border: '3px solid var(--color-danger)', padding: '1.25rem', textAlign: 'center' }}
+      >
+        <h3 style={{ fontSize: 'clamp(1.25rem, 5vw, 1.75rem)', fontWeight: 800, lineHeight: 1.25, color: 'var(--color-danger)', marginBottom: '1rem' }}>
+          {t('Proverite da li ste upisani u birački spisak — ali podaci u spisku mogu biti zastareli!')}
+        </h3>
+        {/* The registry lookup is external; opening it separately avoids transferring identity details through this app. */}
+        <a
+          href={MDULS_VOTER_REGISTRY_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn btn-lg btn-navy btn-block"
+          style={{ fontWeight: 800, fontSize: '1.25rem', justifyContent: 'center' }}
+        >
+          ✓ {t('Proveri')}
+        </a>
+        <p style={{ fontSize: '1rem', fontWeight: 700, marginTop: '1rem', lineHeight: 1.5 }}>
+          {t('Provera pokazuje samo da li ste upisani u Jedinstveni birački spisak. Podaci u spisku nisu blagovremeno ažurirani: kod mnogih birača i dalje stoji prijava za glasanje u inostranstvu iz prethodnih izbora, iako je trebalo da bude vraćena matičaru u Srbiji.')}
+        </p>
+        <p style={{ fontSize: 'clamp(1.2rem, 4.5vw, 1.6rem)', fontWeight: 900, marginTop: '0.75rem', lineHeight: 1.3, color: 'var(--color-danger)', textTransform: 'uppercase' }}>
+          {t('Bez obzira na rezultat provere — čak i ako piše da ste već prijavljeni za glasanje u inostranstvu — obavezno ponovo podnesite zahtev.')}
+        </p>
+      </div>
+
       <details className="alert alert-info">
         <summary style={{ cursor: 'pointer', fontWeight: 700 }}>
           {t('Kako da proverite upis u birački spisak?')}
@@ -28,7 +54,7 @@ export const StepVoterRegistry: React.FC<StepVoterRegistryProps> = ({ onProceed 
         <div style={{ marginTop: '0.75rem' }}>
           {/* The registry lookup is external; opening it separately avoids transferring identity details through this app. */}
           <a
-            href="https://upit.birackispisak.gov.rs/"
+            href={MDULS_VOTER_REGISTRY_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="btn btn-sm btn-navy"
