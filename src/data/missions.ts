@@ -689,13 +689,24 @@ export const COUNTRIES: VotingCountry[] = [
         "embassy": "Ambasada Republike Srbije (Nigerija) (pokriva Benin)",
         "embassyCyr": "Амбасада Републике Србије (Нигерија) (покрива Бенин)",
         "email": "serbconsabuja@gmail.com",
-        "electionContactApproval": "unconfirmed",
+        "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://abuja.mfa.gov.rs",
         "address": "11, Rio Negro Close, off Yedseram StreetMaitama DistrictАБУЏАНИГЕРИЈА",
         "isResident": false,
         "coverageSourceEmail": "serbconsabuja@gmail.com",
-        "coveringStationId": "st-ng-emb-main"
+        "coveringStationId": "st-ng-emb-main",
+        "electionNotice": {
+          "url": "https://abuja.mfa.gov.rs/lat/mediji/najave-i-obavestenja/izbori-za-predsednika-republike-srbije-prijava-za-glasanje",
+          "title": "IZBORI ZA PREDSEDNIKA REPUBLIKE SRBIJE - Prijava za glasanje",
+          "electionId": "2026-presidential",
+          "electionYear": "2026",
+          "observedAt": "2026-12-01T00:44:51Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "serbconsabuja@gmail.com"
+          ]
+        }
       }
     ],
     "aliases": [
@@ -1048,13 +1059,24 @@ export const COUNTRIES: VotingCountry[] = [
         "embassy": "Ambasada Republike Srbije (Nigerija) (pokriva Burkina Faso)",
         "embassyCyr": "Амбасада Републике Србије (Нигерија) (покрива Буркина Фасо)",
         "email": "serbconsabuja@gmail.com",
-        "electionContactApproval": "unconfirmed",
+        "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://abuja.mfa.gov.rs",
         "address": "11, Rio Negro Close, off Yedseram StreetMaitama DistrictАБУЏАНИГЕРИЈА",
         "isResident": false,
         "coverageSourceEmail": "serbconsabuja@gmail.com",
-        "coveringStationId": "st-ng-emb-main"
+        "coveringStationId": "st-ng-emb-main",
+        "electionNotice": {
+          "url": "https://abuja.mfa.gov.rs/lat/mediji/najave-i-obavestenja/izbori-za-predsednika-republike-srbije-prijava-za-glasanje",
+          "title": "IZBORI ZA PREDSEDNIKA REPUBLIKE SRBIJE - Prijava za glasanje",
+          "electionId": "2026-presidential",
+          "electionYear": "2026",
+          "observedAt": "2026-12-01T00:44:51Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "serbconsabuja@gmail.com"
+          ]
+        }
       }
     ],
     "aliases": [
@@ -1309,13 +1331,24 @@ export const COUNTRIES: VotingCountry[] = [
         "embassy": "Ambasada Republike Srbije (Nigerija) (pokriva Gambija)",
         "embassyCyr": "Амбасада Републике Србије (Нигерија) (покрива Гамбија)",
         "email": "serbconsabuja@gmail.com",
-        "electionContactApproval": "unconfirmed",
+        "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://abuja.mfa.gov.rs",
         "address": "11, Rio Negro Close, off Yedseram StreetMaitama DistrictАБУЏАНИГЕРИЈА",
         "isResident": false,
         "coverageSourceEmail": "serbconsabuja@gmail.com",
-        "coveringStationId": "st-ng-emb-main"
+        "coveringStationId": "st-ng-emb-main",
+        "electionNotice": {
+          "url": "https://abuja.mfa.gov.rs/lat/mediji/najave-i-obavestenja/izbori-za-predsednika-republike-srbije-prijava-za-glasanje",
+          "title": "IZBORI ZA PREDSEDNIKA REPUBLIKE SRBIJE - Prijava za glasanje",
+          "electionId": "2026-presidential",
+          "electionYear": "2026",
+          "observedAt": "2026-12-01T00:44:51Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "serbconsabuja@gmail.com"
+          ]
+        }
       }
     ],
     "aliases": [
@@ -2242,11 +2275,22 @@ export const COUNTRIES: VotingCountry[] = [
         "embassy": "Ambasada Republike Srbije (Irak)",
         "embassyCyr": "Амбасада Републике Србије (Ирак)",
         "email": "embsrbag@yahoo.com",
-        "electionContactApproval": "unconfirmed",
+        "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://baghdad.mfa.gov.rs",
         "address": "Jadriyah Mahala 923,Zukak 3, House 3Hay BabilБагдадИрак",
-        "isResident": true
+        "isResident": true,
+        "electionNotice": {
+          "url": "https://baghdad.mfa.gov.rs/lat/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "PREDSEDNIČKI IZBORI - PRIJAVLjIVANjE ZA GLASANjE U INOSTRANSTVU",
+          "electionId": "2026-presidential",
+          "electionYear": "2026",
+          "observedAt": "2026-12-01T00:44:41Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "embsrbag@yahoo.com"
+          ]
+        }
       }
     ],
     "aliases": [
@@ -3285,13 +3329,24 @@ export const COUNTRIES: VotingCountry[] = [
         "embassy": "Ambasada Republike Srbije (Mjanmar) (pokriva Laos)",
         "embassyCyr": "Амбасада Републике Србије (Мјанмар) (покрива Лаос)",
         "email": "serbemb@yangon.net.mm",
-        "electionContactApproval": "unconfirmed",
+        "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://yangon.mfa.gov.rs",
         "address": "114-A Inya Road,Kamayut TownshipЈАНГОНМЈАНМАР",
         "isResident": false,
         "coverageSourceEmail": "serbemb@yangon.net.mm",
-        "coveringStationId": "st-mm-emb-main"
+        "coveringStationId": "st-mm-emb-main",
+        "electionNotice": {
+          "url": "https://yangon.mfa.gov.rs/lat/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "PREDSEDNIČKI IZBORI – PRIJAVLjIVANjE ZA GLASANjE U INOSTRANSTVU",
+          "electionId": "2026-presidential",
+          "electionYear": "2026",
+          "observedAt": "2026-12-01T00:44:46Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "serbemb@yangon.net.mm"
+          ]
+        }
       }
     ],
     "aliases": [
@@ -3448,13 +3503,24 @@ export const COUNTRIES: VotingCountry[] = [
         "embassy": "Ambasada Republike Srbije (Nigerija) (pokriva Liberija)",
         "embassyCyr": "Амбасада Републике Србије (Нигерија) (покрива Либерија)",
         "email": "serbconsabuja@gmail.com",
-        "electionContactApproval": "unconfirmed",
+        "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://abuja.mfa.gov.rs",
         "address": "11, Rio Negro Close, off Yedseram StreetMaitama DistrictАБУЏАНИГЕРИЈА",
         "isResident": false,
         "coverageSourceEmail": "serbconsabuja@gmail.com",
-        "coveringStationId": "st-ng-emb-main"
+        "coveringStationId": "st-ng-emb-main",
+        "electionNotice": {
+          "url": "https://abuja.mfa.gov.rs/lat/mediji/najave-i-obavestenja/izbori-za-predsednika-republike-srbije-prijava-za-glasanje",
+          "title": "IZBORI ZA PREDSEDNIKA REPUBLIKE SRBIJE - Prijava za glasanje",
+          "electionId": "2026-presidential",
+          "electionYear": "2026",
+          "observedAt": "2026-12-01T00:44:51Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "serbconsabuja@gmail.com"
+          ]
+        }
       }
     ],
     "aliases": [
@@ -4104,11 +4170,22 @@ export const COUNTRIES: VotingCountry[] = [
         "embassy": "Ambasada Republike Srbije (Mjanmar)",
         "embassyCyr": "Амбасада Републике Србије (Мјанмар)",
         "email": "serbemb@yangon.net.mm",
-        "electionContactApproval": "unconfirmed",
+        "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://yangon.mfa.gov.rs",
         "address": "114-A Inya Road,Kamayut TownshipЈАНГОНМЈАНМАР",
-        "isResident": true
+        "isResident": true,
+        "electionNotice": {
+          "url": "https://yangon.mfa.gov.rs/lat/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "PREDSEDNIČKI IZBORI – PRIJAVLjIVANjE ZA GLASANjE U INOSTRANSTVU",
+          "electionId": "2026-presidential",
+          "electionYear": "2026",
+          "observedAt": "2026-12-01T00:44:46Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "serbemb@yangon.net.mm"
+          ]
+        }
       }
     ],
     "aliases": [
@@ -4532,13 +4609,24 @@ export const COUNTRIES: VotingCountry[] = [
         "embassy": "Ambasada Republike Srbije (Nigerija) (pokriva Niger)",
         "embassyCyr": "Амбасада Републике Србије (Нигерија) (покрива Нигер)",
         "email": "serbconsabuja@gmail.com",
-        "electionContactApproval": "unconfirmed",
+        "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://abuja.mfa.gov.rs",
         "address": "11, Rio Negro Close, off Yedseram StreetMaitama DistrictАБУЏАНИГЕРИЈА",
         "isResident": false,
         "coverageSourceEmail": "serbconsabuja@gmail.com",
-        "coveringStationId": "st-ng-emb-main"
+        "coveringStationId": "st-ng-emb-main",
+        "electionNotice": {
+          "url": "https://abuja.mfa.gov.rs/lat/mediji/najave-i-obavestenja/izbori-za-predsednika-republike-srbije-prijava-za-glasanje",
+          "title": "IZBORI ZA PREDSEDNIKA REPUBLIKE SRBIJE - Prijava za glasanje",
+          "electionId": "2026-presidential",
+          "electionYear": "2026",
+          "observedAt": "2026-12-01T00:44:51Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "serbconsabuja@gmail.com"
+          ]
+        }
       }
     ],
     "aliases": [
@@ -4559,11 +4647,22 @@ export const COUNTRIES: VotingCountry[] = [
         "embassy": "Ambasada Republike Srbije (Nigerija)",
         "embassyCyr": "Амбасада Републике Србије (Нигерија)",
         "email": "serbconsabuja@gmail.com",
-        "electionContactApproval": "unconfirmed",
+        "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://abuja.mfa.gov.rs",
         "address": "11, Rio Negro Close, off Yedseram StreetMaitama DistrictАБУЏАНИГЕРИЈА",
-        "isResident": true
+        "isResident": true,
+        "electionNotice": {
+          "url": "https://abuja.mfa.gov.rs/lat/mediji/najave-i-obavestenja/izbori-za-predsednika-republike-srbije-prijava-za-glasanje",
+          "title": "IZBORI ZA PREDSEDNIKA REPUBLIKE SRBIJE - Prijava za glasanje",
+          "electionId": "2026-presidential",
+          "electionYear": "2026",
+          "observedAt": "2026-12-01T00:44:51Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "serbconsabuja@gmail.com"
+          ]
+        }
       }
     ],
     "aliases": [
@@ -4697,13 +4796,24 @@ export const COUNTRIES: VotingCountry[] = [
         "embassy": "Ambasada Republike Srbije (Nigerija) (pokriva Obala Slonovače)",
         "embassyCyr": "Амбасада Републике Србије (Нигерија) (покрива Обала Слоноваче)",
         "email": "serbconsabuja@gmail.com",
-        "electionContactApproval": "unconfirmed",
+        "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://abuja.mfa.gov.rs",
         "address": "11, Rio Negro Close, off Yedseram StreetMaitama DistrictАБУЏАНИГЕРИЈА",
         "isResident": false,
         "coverageSourceEmail": "serbconsabuja@gmail.com",
-        "coveringStationId": "st-ng-emb-main"
+        "coveringStationId": "st-ng-emb-main",
+        "electionNotice": {
+          "url": "https://abuja.mfa.gov.rs/lat/mediji/najave-i-obavestenja/izbori-za-predsednika-republike-srbije-prijava-za-glasanje",
+          "title": "IZBORI ZA PREDSEDNIKA REPUBLIKE SRBIJE - Prijava za glasanje",
+          "electionId": "2026-presidential",
+          "electionYear": "2026",
+          "observedAt": "2026-12-01T00:44:51Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "serbconsabuja@gmail.com"
+          ]
+        }
       }
     ],
     "aliases": [
@@ -5671,13 +5781,24 @@ export const COUNTRIES: VotingCountry[] = [
         "embassy": "Ambasada Republike Srbije (Nigerija) (pokriva Sijera Leone)",
         "embassyCyr": "Амбасада Републике Србије (Нигерија) (покрива Сијера Леоне)",
         "email": "serbconsabuja@gmail.com",
-        "electionContactApproval": "unconfirmed",
+        "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://abuja.mfa.gov.rs",
         "address": "11, Rio Negro Close, off Yedseram StreetMaitama DistrictАБУЏАНИГЕРИЈА",
         "isResident": false,
         "coverageSourceEmail": "serbconsabuja@gmail.com",
-        "coveringStationId": "st-ng-emb-main"
+        "coveringStationId": "st-ng-emb-main",
+        "electionNotice": {
+          "url": "https://abuja.mfa.gov.rs/lat/mediji/najave-i-obavestenja/izbori-za-predsednika-republike-srbije-prijava-za-glasanje",
+          "title": "IZBORI ZA PREDSEDNIKA REPUBLIKE SRBIJE - Prijava za glasanje",
+          "electionId": "2026-presidential",
+          "electionYear": "2026",
+          "observedAt": "2026-12-01T00:44:51Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "serbconsabuja@gmail.com"
+          ]
+        }
       }
     ],
     "aliases": [
@@ -6220,13 +6341,24 @@ export const COUNTRIES: VotingCountry[] = [
         "embassy": "Ambasada Republike Srbije (Nigerija) (pokriva Togo)",
         "embassyCyr": "Амбасада Републике Србије (Нигерија) (покрива Того)",
         "email": "serbconsabuja@gmail.com",
-        "electionContactApproval": "unconfirmed",
+        "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://abuja.mfa.gov.rs",
         "address": "11, Rio Negro Close, off Yedseram StreetMaitama DistrictАБУЏАНИГЕРИЈА",
         "isResident": false,
         "coverageSourceEmail": "serbconsabuja@gmail.com",
-        "coveringStationId": "st-ng-emb-main"
+        "coveringStationId": "st-ng-emb-main",
+        "electionNotice": {
+          "url": "https://abuja.mfa.gov.rs/lat/mediji/najave-i-obavestenja/izbori-za-predsednika-republike-srbije-prijava-za-glasanje",
+          "title": "IZBORI ZA PREDSEDNIKA REPUBLIKE SRBIJE - Prijava za glasanje",
+          "electionId": "2026-presidential",
+          "electionYear": "2026",
+          "observedAt": "2026-12-01T00:44:51Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "serbconsabuja@gmail.com"
+          ]
+        }
       }
     ],
     "aliases": [
