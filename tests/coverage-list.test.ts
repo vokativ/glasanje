@@ -34,9 +34,9 @@ test('the static list exposes every country and distinguishes partial mission co
   const summary = (code: string) => markup.split(`id="coverage-country-${code}"`)[1].split('</summary>')[0];
   expect(summary('AT')).toContain('coverage-status--confirmed');
   expect(summary('SG')).toContain('coverage-status--confirmed');
-  expect(summary('NP')).toContain('coverage-status--unconfirmed');
+  expect(summary('CM')).toContain('coverage-status--unconfirmed');
   // Notices of the earlier (parliamentary) election are not current notices.
-  expect(summary('LK')).toContain('coverage-status--unconfirmed');
+  expect(summary('CG')).toContain('coverage-status--unconfirmed');
   expect(summary('BA')).toContain('coverage-status--confirmed');
   // Montenegro's two missions are both approved; any country that is only partly approved
   // shows its approved/total count.

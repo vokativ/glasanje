@@ -450,14 +450,25 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-nonres-bd",
         "embassy": "Ambasada Republike Srbije (Indija) (pokriva Bangladeš)",
         "embassyCyr": "Амбасада Републике Србије (Индија) (покрива Бангладеш)",
-        "email": "embassyofserbiadelhi@hotmail.com",
-        "electionContactApproval": "unconfirmed",
+        "email": "embassyofserbianewdelhi@hotmail.com",
+        "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://newdelhi.mfa.gov.rs",
         "address": "3/50 G Niti Marg Chanakyapuri110021 ЊУ ДЕЛХИИНДИЈА",
         "isResident": false,
         "coverageSourceEmail": "embassyofserbiadelhi@hotmail.com",
-        "coveringStationId": "st-in-emb-main"
+        "coveringStationId": "st-in-emb-main",
+        "electionNotice": {
+          "url": "https://newdelhi.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
+          "electionYear": "2026",
+          "observedAt": "2026-12-01T13:31:40Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "embassyofserbianewdelhi@hotmail.com"
+          ]
+        }
       }
     ],
     "aliases": [
@@ -1134,14 +1145,25 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-nonres-bt",
         "embassy": "Ambasada Republike Srbije (Indija) (pokriva Butan)",
         "embassyCyr": "Амбасада Републике Србије (Индија) (покрива Бутан)",
-        "email": "embassyofserbiadelhi@hotmail.com",
-        "electionContactApproval": "unconfirmed",
+        "email": "embassyofserbianewdelhi@hotmail.com",
+        "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://newdelhi.mfa.gov.rs",
         "address": "3/50 G Niti Marg Chanakyapuri110021 ЊУ ДЕЛХИИНДИЈА",
         "isResident": false,
         "coverageSourceEmail": "embassyofserbiadelhi@hotmail.com",
-        "coveringStationId": "st-in-emb-main"
+        "coveringStationId": "st-in-emb-main",
+        "electionNotice": {
+          "url": "https://newdelhi.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
+          "electionYear": "2026",
+          "observedAt": "2026-12-01T13:31:40Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "embassyofserbianewdelhi@hotmail.com"
+          ]
+        }
       }
     ],
     "aliases": [
@@ -2211,12 +2233,23 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-in-emb-main",
         "embassy": "Ambasada Republike Srbije (Indija)",
         "embassyCyr": "Амбасада Републике Србије (Индија)",
-        "email": "embassyofserbiadelhi@hotmail.com",
-        "electionContactApproval": "unconfirmed",
+        "email": "embassyofserbianewdelhi@hotmail.com",
+        "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://newdelhi.mfa.gov.rs",
         "address": "3/50 G Niti Marg Chanakyapuri110021 ЊУ ДЕЛХИИНДИЈА",
-        "isResident": true
+        "isResident": true,
+        "electionNotice": {
+          "url": "https://newdelhi.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
+          "electionYear": "2026",
+          "observedAt": "2026-12-01T13:31:40Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "embassyofserbianewdelhi@hotmail.com"
+          ]
+        }
       }
     ],
     "aliases": [
@@ -3802,14 +3835,25 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-nonres-mv",
         "embassy": "Ambasada Republike Srbije (Indija) (pokriva Maldivi)",
         "embassyCyr": "Амбасада Републике Србије (Индија) (покрива Малдиви)",
-        "email": "embassyofserbiadelhi@hotmail.com",
-        "electionContactApproval": "unconfirmed",
+        "email": "embassyofserbianewdelhi@hotmail.com",
+        "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://newdelhi.mfa.gov.rs",
         "address": "3/50 G Niti Marg Chanakyapuri110021 ЊУ ДЕЛХИИНДИЈА",
         "isResident": false,
         "coverageSourceEmail": "embassyofserbiadelhi@hotmail.com",
-        "coveringStationId": "st-in-emb-main"
+        "coveringStationId": "st-in-emb-main",
+        "electionNotice": {
+          "url": "https://newdelhi.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
+          "electionYear": "2026",
+          "observedAt": "2026-12-01T13:31:40Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "embassyofserbianewdelhi@hotmail.com"
+          ]
+        }
       }
     ],
     "aliases": [
@@ -4581,14 +4625,25 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-nonres-np",
         "embassy": "Ambasada Republike Srbije (Indija) (pokriva Nepal)",
         "embassyCyr": "Амбасада Републике Србије (Индија) (покрива Непал)",
-        "email": "embassyofserbiadelhi@hotmail.com",
-        "electionContactApproval": "unconfirmed",
+        "email": "embassyofserbianewdelhi@hotmail.com",
+        "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://newdelhi.mfa.gov.rs",
         "address": "3/50 G Niti Marg Chanakyapuri110021 ЊУ ДЕЛХИИНДИЈА",
         "isResident": false,
         "coverageSourceEmail": "embassyofserbiadelhi@hotmail.com",
-        "coveringStationId": "st-in-emb-main"
+        "coveringStationId": "st-in-emb-main",
+        "electionNotice": {
+          "url": "https://newdelhi.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
+          "electionYear": "2026",
+          "observedAt": "2026-12-01T13:31:40Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "embassyofserbianewdelhi@hotmail.com"
+          ]
+        }
       }
     ],
     "aliases": [
@@ -7571,14 +7626,25 @@ export const COUNTRIES: VotingCountry[] = [
         "id": "st-nonres-lk",
         "embassy": "Ambasada Republike Srbije (Indija) (pokriva Šri Lanka)",
         "embassyCyr": "Амбасада Републике Србије (Индија) (покрива Шри Ланка)",
-        "email": "embassyofserbiadelhi@hotmail.com",
-        "electionContactApproval": "unconfirmed",
+        "email": "embassyofserbianewdelhi@hotmail.com",
+        "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://newdelhi.mfa.gov.rs",
         "address": "3/50 G Niti Marg Chanakyapuri110021 ЊУ ДЕЛХИИНДИЈА",
         "isResident": false,
         "coverageSourceEmail": "embassyofserbiadelhi@hotmail.com",
-        "coveringStationId": "st-in-emb-main"
+        "coveringStationId": "st-in-emb-main",
+        "electionNotice": {
+          "url": "https://newdelhi.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+          "electionId": "2026-presidential",
+          "electionYear": "2026",
+          "observedAt": "2026-12-01T13:31:40Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "embassyofserbianewdelhi@hotmail.com"
+          ]
+        }
       }
     ],
     "aliases": [

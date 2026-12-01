@@ -97,16 +97,16 @@ describe('Mission inquiry drafts', () => {
   });
 
   test('uses the resolved covering mission while retaining the selected country in the draft', () => {
-    const afghanistan = COUNTRY_BY_CODE.get('NP')!;
+    const afghanistan = COUNTRY_BY_CODE.get('CM')!;
     const station = afghanistan.stations[0];
-    const tehran = COUNTRY_BY_CODE.get('IN')!.stations[0];
+    const tehran = COUNTRY_BY_CODE.get('CD')!.stations[0];
     expect(station.isResident).toBe(false);
     const url = new URL(buildMissionInquiryUrl(station, afghanistan.label, 'latin')!);
     expect(url.protocol).toBe('mailto:');
     expect(url.pathname).toBe(tehran.email);
-    expect(url.searchParams.get('subject')).toContain('Nepal');
+    expect(url.searchParams.get('subject')).toContain('Kamerun');
     const body = url.searchParams.get('body')!;
-    expect(body).toContain('Država u kojoj boravim: Nepal.');
+    expect(body).toContain('Država u kojoj boravim: Kamerun.');
     expect(body).toContain('Ako je uputstvo već objavljeno');
     expect(body).toContain('člana 16.');
     expect(body).toContain('5. decembar 2026.');
@@ -126,7 +126,7 @@ describe('Mission inquiry drafts', () => {
   });
 
   test('does not offer an inquiry for either approved state or an unusable recipient', () => {
-    const station = COUNTRY_BY_CODE.get('NP')!.stations[0];
+    const station = COUNTRY_BY_CODE.get('CM')!.stations[0];
     for (const electionContactApproval of ['operator-approved', 'source-confirmed'] as const) {
       const approved = { ...station, electionContactApproval };
       expect(buildMissionInquiryUrl(approved, 'Singapur', 'latin')).toBeNull();
@@ -140,7 +140,7 @@ describe('Mission inquiry drafts', () => {
   });
 
   test('labels the general-contact inquiry as a draft the user sends themselves', () => {
-    const station = COUNTRY_BY_CODE.get('NP')!.stations[0];
+    const station = COUNTRY_BY_CODE.get('CM')!.stations[0];
     const markup = renderToStaticMarkup(React.createElement(ScriptProvider, { initialScript: 'latin' },
       React.createElement(MissionInquiryLink, { station, countryName: 'Nepal' }),
     ));

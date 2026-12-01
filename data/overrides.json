@@ -6,6 +6,32 @@
       "_note": "Add a station ID key only after an official election-specific address is published.",
       "electionEmail": ""
     },
+    "st-in-emb-main": {
+      "electionNotice": {
+        "url": "https://newdelhi.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+        "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+        "electionId": "2026-presidential",
+        "electionYear": "2026",
+        "observedAt": "2026-12-01T13:31:40Z",
+        "emailStatus": "email-extracted",
+        "emails": [
+          "embassyofserbianewdelhi@hotmail.com"
+        ]
+      },
+      "electionEmail": "embassyofserbianewdelhi@hotmail.com",
+      "_operatorNote": "Maintainer explicitly approved on 2026-12-01 the submission address printed in the presidential notice https://newdelhi.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu, and its use for the dependent embassies.",
+      "_electionContactProvenance": {
+        "schemaVersion": 2,
+        "authorization": {
+          "type": "operator"
+        },
+        "electionId": "2026-presidential",
+        "electionYear": "2026",
+        "sourceUrl": "https://newdelhi.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+        "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ",
+        "observedAt": "2026-12-01T13:31:40Z"
+      }
+    },
     "st-ao-emb-main": {
       "electionNotice": {
         "url": "https://luanda.mfa.gov.rs/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",

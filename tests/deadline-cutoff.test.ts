@@ -389,7 +389,7 @@ describe('RegistrationEmailStatusPage archive mode', () => {
     expect(html).toContain('coverage-list');
   });
 
-  test('isArchive=true preserves unconfirmed mission emails (e.g. Nepal / New Delhi)', () => {
+  test('isArchive=true preserves unconfirmed mission emails (e.g. Cameroon / Kinshasa)', () => {
     const html = renderToStaticMarkup(
       React.createElement(
         ScriptProvider,
@@ -399,11 +399,11 @@ describe('RegistrationEmailStatusPage archive mode', () => {
     );
 
     // Unconfirmed covering mission email must be visible as public contact
-    expect(html).toContain('embassyofserbiadelhi@hotmail.com');
+    expect(html).toContain('serbambakin@gmail.com');
     expect(html).toContain('Javni kontakt misije:');
     // Pre-composed inquiry composer link and CTA must be omitted in archive mode
     expect(html).not.toContain('Pitajte misiju za uputstvo');
-    expect(html).not.toContain('mailto:embassyofserbiadelhi@hotmail.com');
+    expect(html).not.toContain('mailto:serbambakin@gmail.com');
   });
 
   test('isArchive=false renders active registration view with registration CTAs', () => {
@@ -418,7 +418,7 @@ describe('RegistrationEmailStatusPage archive mode', () => {
     expect(html).toContain('Potvrđene izborne i-mejl adrese');
     expect(html).toContain('Nazad na prijavu za glasanje');
     expect(html).toContain('Započnite prijavu za ovu državu');
-    expect(html).toContain('mailto:embassyofserbiadelhi@hotmail.com');
+    expect(html).toContain('mailto:serbambakin@gmail.com');
   });
 });
 

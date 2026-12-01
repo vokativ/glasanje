@@ -458,7 +458,7 @@ describe('Missions and Coverage Dataset', () => {
         ScriptProvider,
         null,
         React.createElement(StepVotingDestination, {
-          initialData: { countryCode: 'NP' },
+          initialData: { countryCode: 'CM' },
           onBack: () => undefined,
           onNext: () => undefined,
         }),
@@ -724,7 +724,7 @@ describe('Missions and Coverage Dataset', () => {
   });
 
   test('exposes election-contact approval as station metadata', () => {
-    const station = COUNTRY_BY_CODE.get('NP')!.stations[0];
+    const station = COUNTRY_BY_CODE.get('CM')!.stations[0];
 
     expect(station.electionContactApproval).toBe('unconfirmed');
     expect(station.isElectionContactConfirmed).toBe(false);
@@ -1067,7 +1067,7 @@ describe('Registration Email Status', () => {
   });
 
   test('marks an unconfirmed recipient explicitly while preserving Latin product brands in Cyrillic', () => {
-    const station = COUNTRY_BY_CODE.get('NP')!.stations[0];
+    const station = COUNTRY_BY_CODE.get('CM')!.stations[0];
     // Exercise the mobile-only heading with browser file-sharing support.
     const windowDescriptor = Object.getOwnPropertyDescriptor(globalThis, 'window');
     Object.defineProperty(globalThis, 'window', { configurable: true, value: { isSecureContext: true } });
