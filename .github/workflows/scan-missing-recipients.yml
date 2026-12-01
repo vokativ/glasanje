@@ -5,7 +5,7 @@ name: Scan missions without an election recipient
 # (docs/election-contact-operations.md). Scheduled runs execute only on the default branch.
 on:
   schedule:
-    - cron: '0 */6 * * *'
+    - cron: '23 */6 * * *'
   workflow_dispatch:
 
 permissions:
