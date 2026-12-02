@@ -33,18 +33,23 @@ from bs4 import BeautifulSoup  # noqa: E402
 from discover_election_contacts import (  # noqa: E402
     PdfExtractionError,
     Response,
+    clean_text,
+    decode_protected_emails,
     evidence_soup,
     extract_pdf_evidence,
     extract_visible_emails,
     fetch,
+    has_election_context,
     host_variants,
     is_hidden,
+    lookalike_mailboxes,
+    mailto_targets,
+    parse_html,
     visible_text,
 )
 from election_contact_common import (  # noqa: E402
     CURRENT_ELECTION_ID,
     MAILBOX_RE,
-    extract_mailboxes,
     is_mfa_host,
     utc_now,
 )
@@ -62,8 +67,16 @@ CLASSES = (
 DRIFT_CLASSES = frozenset({"missing-from-notice", "notice-gone"})
 EXIT_OK, EXIT_ERROR, EXIT_DRIFT = 0, 1, 2
 MIN_TEXT_CHARS = 100  # shorter text is treated as an extraction limitation
-INVISIBLE_RE = re.compile("[\u00ad\u200b\u200c\u200d\u2060\ufeff]")
+ATTEMPTED_CLASSES = ("present", "missing-from-notice", "text-unverifiable", "fetch-failed", "notice-gone")
+DEGRADED_MIN_UNITS = 5  # fewer attempted notices say nothing about the run as a whole
 HOMEPAGE_SEGMENT_RE = re.compile(r"^(?:lat|cir|sr|en|ru|[a-z]{2}-[a-z]{2,4})$", re.IGNORECASE)
+# A bot-challenge / access-denied page is small and says so near the top; it is a fetch limitation.
+BLOCK_PAGE_RE = re.compile(
+    r"just a moment|checking your browser|attention required|access denied|verify (?:that )?you are (?:a )?human|"
+    r"captcha|enable javascript|unusual traffic|request blocked|ddos protection",
+    re.IGNORECASE,
+)
+BLOCK_PAGE_SCAN_CHARS, BLOCK_PAGE_MAX_CHARS = 600, 3000
 
 Fetcher = Callable[[str, frozenset[str]], Response]
 MxLookup = Callable[[str], Mapping[str, Any]]
@@ -85,6 +98,8 @@ class PageFacts:
         self.page_text = ""
         self.anchors: list[tuple[set[str], set[str]]] = []  # (visible mailboxes, mailto targets)
         self.extraction_error = ""
+        self.media_unreadable = False  # an image/document: reachable, but no text to check
+        self._lookalikes: dict[str, set[str]] | None = None
         if response.error:
             return
         is_pdf = "pdf" in response.content_type or urlsplit(response.url).path.lower().endswith(".pdf")
@@ -95,37 +110,35 @@ class PageFacts:
             except PdfExtractionError as error:
                 self.extraction_error = f"PDF text extraction failed: {error}"
                 return
-            self.content_text = self.page_text = _clean(text)
+            self.content_text = self.page_text = clean_text(text)
         elif "html" in response.content_type:
             self.kind = "html"
             try:
                 self._read_html(response.body)
             except Exception as error:  # parser limitation, not evidence about the notice
                 self.extraction_error = f"HTML text extraction failed: {type(error).__name__}: {error}"
+        elif response.content_type == "text/plain":
+            self.kind = "text"
+            self.content_text = self.page_text = clean_text(response.body.decode("utf-8", "replace"))
         else:
+            self.media_unreadable = True
             self.extraction_error = f"unsupported media type: {response.content_type or 'unknown'}"
 
     def _read_html(self, body: bytes) -> None:
-        full = BeautifulSoup(body, "html.parser")
+        full = parse_html(body)
         for ignored in reversed(full.find_all(["script", "style", "noscript", "template", "svg", "form"])):
             ignored.decompose()
         for hidden in reversed(full.find_all(is_hidden)):
             hidden.decompose()
-        _decode_protected_emails(full)
-        self.page_text = _clean(visible_text(full))
+        decode_protected_emails(full)
+        self.page_text = visible_text(full)
         scoped = evidence_soup(str(full))
         content = scoped.find("main") or scoped.find("article") or scoped.body or scoped
-        self.content_text = _clean(visible_text(content))
+        self.content_text = visible_text(content)
         for anchor in full.find_all("a", href=True):
-            target = urlsplit(str(anchor["href"]).strip())
-            if target.scheme.casefold() != "mailto":
-                continue
-            targets = {
-                part.strip().lower()
-                for part in re.split(r"[,;]", unquote(target.path))
-                if part.strip()
-            }
-            self.anchors.append((set(extract_visible_emails(visible_text(anchor))), targets))
+            href = str(anchor["href"]).strip()
+            if href[:7].casefold() == "mailto:":
+                self.anchors.append((set(extract_visible_emails(visible_text(anchor))), mailto_targets(href)))
 
     @property
     def text_available(self) -> bool:
@@ -134,31 +147,43 @@ class PageFacts:
     def mailto_targets(self) -> set[str]:
         return set().union(*(targets for _, targets in self.anchors)) if self.anchors else set()
 
-    def where(self, mailbox: str) -> str:
-        """Return where the visible mailbox appears: notice-content, page-chrome or ''."""
-        if mailbox in extract_mailboxes(self.content_text):
-            return "notice-content"
-        if mailbox in extract_mailboxes(self.page_text):
-            return "page-chrome"
+    def where(self, mailbox: str, *, disguised: bool = False) -> str:
+        """Return where the mailbox is visible: notice-content, page-chrome or ''.
+
+        `disguised` also accepts the known mailbox written as `name [at] host [dot] tld`.
+        """
+        for scope, text in (("notice-content", self.content_text), ("page-chrome", self.page_text)):
+            if disguised:
+                if disguised_pattern(mailbox).search(text):
+                    return scope
+            elif mailbox in extract_visible_emails(text):
+                return scope
         return ""
 
+    def lookalikes(self, mailbox: str) -> dict[str, set[str]]:
+        """Page spellings that only look like `mailbox` (non-ASCII letters standing in for Latin ones)."""
+        if self._lookalikes is None:
+            self._lookalikes = lookalike_mailboxes(self.page_text)
+        return {mailbox: self._lookalikes[mailbox]} if mailbox in self._lookalikes else {}
 
-def _clean(text: str) -> str:
-    return " ".join(INVISIBLE_RE.sub("", text).split())
+
+_AT = r"\s*(?:[\[({<]\s*at\s*[\])}>]|\bat\b)\s*"
+_DOT = r"\s*(?:[\[({<]\s*dot\s*[\])}>]|\bdot\b|\.)\s*"
 
 
-def _decode_protected_emails(soup) -> None:
-    """Replace Cloudflare email-protection placeholders with their address."""
-    for node in soup.select("[data-cfemail]"):
-        try:
-            raw = bytes.fromhex(str(node["data-cfemail"]))
-            decoded = bytes(byte ^ raw[0] for byte in raw[1:]).decode("utf-8")
-        except (ValueError, IndexError):
-            continue
-        node.string = decoded
-        parent = node.find_parent("a", href=True)
-        if parent is not None and "email-protection" in str(parent["href"]):
-            parent["href"] = f"mailto:{decoded}"
+def disguised_pattern(mailbox: str) -> re.Pattern[str]:
+    """Pattern for one known mailbox written with `[at]`/`(at)`/` at ` and `[dot]`/` dot ` separators."""
+    local, _, domain = mailbox.partition("@")
+    spell = lambda part: _DOT.join(re.escape(label) for label in part.split("."))  # noqa: E731
+    return re.compile(rf"(?<![\w.+%-]){spell(local)}{_AT}{spell(domain)}(?![\w-]|\.[\w-])", re.IGNORECASE)
+
+
+def _lookalike_detail(recipient: str, lookalikes: Mapping[str, Iterable[str]]) -> str:
+    return ", ".join(f"{spelling!r} for {recipient}" for spelling in sorted(lookalikes.get(recipient, ())))
+
+
+def is_x_host(host: str) -> bool:
+    return host.lower().removeprefix("www.") in {"x.com", "twitter.com", "mobile.x.com"}
 
 
 def is_homepage_path(path: str) -> bool:
@@ -410,7 +435,7 @@ def _result(unit: Mapping[str, Any], classification: str, reason: str, **extra: 
     return result
 
 
-def _mailto_discrepancies(facts: PageFacts, recipient: str) -> list[dict[str, str]]:
+def _mailto_discrepancies(facts: PageFacts, recipient: str, shown: bool) -> list[dict[str, str]]:
     found: list[dict[str, str]] = []
     for visible, targets in facts.anchors:
         if recipient in visible and recipient not in targets:
@@ -418,9 +443,16 @@ def _mailto_discrepancies(facts: PageFacts, recipient: str) -> list[dict[str, st
                 "kind": "mailto-mismatch",
                 "detail": f"{recipient} is displayed but its mailto: link targets {', '.join(sorted(targets)) or '(empty)'}",
             })
-    if recipient in facts.mailto_targets() and not facts.where(recipient):
+    if recipient in facts.mailto_targets() and not shown:
         found.append({"kind": "mailto-only", "detail": f"{recipient} appears in a mailto: link but not in the visible text"})
     return found
+
+
+def _same_page(requested: str, final: str) -> bool:
+    def key(url: str) -> tuple[str, str]:
+        parts = urlsplit(url)
+        return (parts.hostname or "").lower().removeprefix("www."), parts.path.rstrip("/")
+    return key(requested) == key(final)
 
 
 def classify(unit: Mapping[str, Any], cache: PageCache) -> dict[str, Any]:
@@ -453,31 +485,49 @@ def classify(unit: Mapping[str, Any], cache: PageCache) -> dict[str, Any]:
     requested_path, final_path = urlsplit(url).path, urlsplit(facts.final_url).path
     if is_homepage_path(final_path) and not is_homepage_path(requested_path):
         return _result(unit, "notice-gone", f"notice redirected to the homepage ({facts.final_url})", **detail)
+    if not _same_page(url, facts.final_url):
+        detail["redirectedTo"] = facts.final_url
+    if facts.media_unreadable:
+        return _result(unit, "text-unverifiable", f"{facts.extraction_error}; text cannot be read automatically; reachable", **detail)
     if facts.extraction_error:
         return _result(unit, "fetch-failed", f"extraction limitation, not invalidation: {facts.extraction_error}", **detail)
 
     stored = {str(email).lower() for email in notice.get("emails") or []}
     previously_listed = notice.get("emailStatus") == "email-extracted" and recipient in stored
     known = stored | {recipient}
-    new_addresses = sorted(
-        email for email in set(extract_visible_emails(facts.content_text)) if email not in known
-    ) if facts.kind == "html" else sorted(
-        email for email in extract_mailboxes(facts.content_text) if email not in known
-    )
+    new_addresses = sorted(email for email in extract_visible_emails(facts.content_text) if email not in known)
+    lookalikes = facts.lookalikes(recipient)
     extra = {**detail, "foundIn": "", "newAddresses": new_addresses, "discrepancies": [],
              "mailtoTargets": sorted(facts.mailto_targets()), "previouslyListed": previously_listed}
 
     found_in = facts.where(recipient)
-    if found_in or recipient in facts.mailto_targets():
-        extra["foundIn"] = found_in or "mailto-only"
-        extra["discrepancies"] = _mailto_discrepancies(facts, recipient)
+    disguised = "" if found_in else facts.where(recipient, disguised=True)
+    if found_in or disguised or recipient in facts.mailto_targets():
+        extra["foundIn"] = found_in or disguised or "mailto-only"
+        extra["discrepancies"] = _mailto_discrepancies(facts, recipient, bool(found_in or disguised))
+        if disguised:
+            extra["discrepancies"].append({
+                "kind": "obfuscated-address",
+                "detail": f"{recipient} is written in disguised form (e.g. [at]/(dot)), not as a plain address",
+            })
+        if lookalikes:
+            extra["discrepancies"].append({"kind": "lookalike-address", "detail": _lookalike_detail(recipient, lookalikes)})
         return _result(unit, "present", f"recipient found in {extra['foundIn']}", **extra)
+    if lookalikes:
+        extra["lookalikeAddresses"] = sorted(lookalikes)
+    note = f"; the page spells it with look-alike letters: {_lookalike_detail(recipient, lookalikes)}" if lookalikes else ""
     if len(facts.content_text) < MIN_TEXT_CHARS and len(facts.page_text) < MIN_TEXT_CHARS:
-        return _result(unit, "text-unverifiable", "fetched page has too little text to judge (image/script-rendered?); reachable", **extra)
+        return _result(unit, "text-unverifiable", "fetched page has too little text to judge (image/script-rendered?); reachable" + note, **extra)
+    if BLOCK_PAGE_RE.search(facts.page_text[:BLOCK_PAGE_SCAN_CHARS]) and len(facts.page_text) < BLOCK_PAGE_MAX_CHARS:
+        return _result(unit, "fetch-failed", "response looks like a bot challenge or access-denied page; fetch limitation, not invalidation", **extra)
     if previously_listed:
-        return _result(unit, "missing-from-notice", "recipient was extracted from this notice earlier and is no longer in its text", **extra)
+        if not has_election_context(facts.content_text):
+            if is_x_host(urlsplit(url).hostname or ""):
+                return _result(unit, "fetch-failed", "X returned a page without the post text (login wall or unavailable post?); fetch limitation, not invalidation", **extra)
+            return _result(unit, "notice-gone", "page no longer mentions the election; the notice may have moved or been replaced" + note, **extra)
+        return _result(unit, "missing-from-notice", "recipient was extracted from this notice earlier and is no longer in its text" + note, **extra)
     why = "stored notice had no extracted email" if notice.get("emailStatus") != "email-extracted" else "recipient was never in the extracted emails"
-    return _result(unit, "text-unverifiable", f"{why}; recipient may be in an image/attachment; reachable", **extra)
+    return _result(unit, "text-unverifiable", f"{why}; recipient may be in an image/attachment; reachable" + note, **extra)
 
 
 # --------------------------------------------------------------------------- run + report
@@ -507,6 +557,9 @@ def verify(
     for result in results:
         station_counts[result["classification"]] += 1 + result["dependentCount"]
     drift = [r for r in results if r["classification"] in DRIFT_CLASSES]
+    attempted = sum(unit_counts.get(name, 0) for name in ATTEMPTED_CLASSES)
+    # A run that could not read most notices (blocked runner, outage) must not look like a clean pass.
+    degraded = attempted >= DEGRADED_MIN_UNITS and unit_counts.get("fetch-failed", 0) * 2 > attempted
     return {
         "schemaVersion": 1,
         "generatedAt": utc_now(),
@@ -518,18 +571,21 @@ def verify(
         "urlsFetched": cache.fetch_count,
         "counts": {name: unit_counts.get(name, 0) for name in CLASSES},
         "stationCounts": {name: station_counts.get(name, 0) for name in CLASSES},
-        "drift": bool(drift),
-        "driftFingerprint": drift_fingerprint(results),
+        "degraded": degraded,
+        "drift": bool(drift) or degraded,
+        "driftFingerprint": drift_fingerprint(results, degraded),
         "results": results,
     }
 
 
-def drift_fingerprint(results: Iterable[Mapping[str, Any]]) -> str:
+def drift_fingerprint(results: Iterable[Mapping[str, Any]], degraded: bool = False) -> str:
     """Stable id of the current drift set (empty set included); ignores timestamps and other noise."""
     rows = sorted(
         [r["stationId"], r["classification"], r["recipient"], r["noticeUrl"], sorted(r.get("newAddresses", []))]
         for r in results if r["classification"] in DRIFT_CLASSES
     )
+    if degraded:
+        rows.append(["degraded"])
     return hashlib.sha256(json.dumps(rows, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()[:16]
 
 
@@ -547,6 +603,8 @@ def render_markdown(report: Mapping[str, Any]) -> str:
         f"({report['checkedRecipients']} checked recipients + {report['dependentStations']} non-resident dependents)",
         f"- Distinct notice URLs: **{report['distinctNoticeUrls']}**, fetched this run: **{report['urlsFetched']}**",
         f"- Drift: **{'YES - operator review needed' if report['drift'] else 'none'}**",
+        *(["- Degraded run: **YES** - most notices could not be fetched (`fetch-failed`); this run verified little. "
+           "Check the runner/network and the mission sites before trusting a clean result."] if report["degraded"] else []),
         "",
         "| Class | Checked recipients | Station records |",
         "| --- | ---: | ---: |",

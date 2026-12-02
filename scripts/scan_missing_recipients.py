@@ -219,21 +219,30 @@ def notice_signature(notice: Mapping[str, Any]) -> tuple[str, tuple[str, ...]]:
     )
 
 
+def notice_key(station_id: str, url: str) -> tuple[str, str, str, str]:
+    """Identify a notice by station and page, ignoring `www.`, a trailing slash and a fragment.
+
+    The same page reached through a differently spelled link must not read as a new notice.
+    """
+    parts = urlsplit(url)
+    return station_id, (parts.hostname or "").lower().removeprefix("www."), parts.path.rstrip("/"), parts.query
+
+
 def build_baseline(
     canonical: Mapping[str, Any], durable: Mapping[str, Any] | None, election_id: str
 ) -> dict[str, Any]:
     """What was already known for this election before the scan started."""
-    notices: dict[tuple[str, str], tuple[str, tuple[str, ...]]] = {}
+    notices: dict[tuple[str, str, str, str], tuple[str, tuple[str, ...]]] = {}
     for country in canonical.get("countries", []):
         for station in country.get("stations", []):
             notice = station.get("electionNotice")
             if isinstance(notice, Mapping) and notice.get("electionId") == election_id and notice.get("url"):
-                notices[(station["id"], notice["url"])] = notice_signature(notice)
+                notices[notice_key(station["id"], notice["url"])] = notice_signature(notice)
     candidate_ids: set[str] = set()
     if durable and durable.get("electionId") == election_id:
         for notice in durable.get("notices", []):
             if notice.get("electionId") == election_id:
-                notices[(notice["stationId"], notice["sourceUrl"])] = notice_signature(notice)
+                notices[notice_key(notice["stationId"], notice["sourceUrl"])] = notice_signature(notice)
         for candidate in durable.get("candidates", []):
             if candidate.get("electionId") == election_id and isinstance(candidate.get("candidateId"), str):
                 candidate_ids.add(candidate["candidateId"])
@@ -241,7 +250,7 @@ def build_baseline(
 
 
 def classify_notice(station_id: str, notice: Mapping[str, Any], baseline: Mapping[str, Any]) -> str:
-    known = baseline["notices"].get((station_id, notice.get("sourceUrl") or notice.get("url")))
+    known = baseline["notices"].get(notice_key(station_id, notice.get("sourceUrl") or notice.get("url")))
     if known is None:
         return "new"
     return "known" if known == notice_signature(notice) else "changed"

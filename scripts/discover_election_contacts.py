@@ -27,7 +27,7 @@ from io import BytesIO
 from pathlib import Path
 from typing import Iterable
 from urllib.error import HTTPError, URLError
-from urllib.parse import unquote, urljoin, urlsplit, urlunsplit
+from urllib.parse import parse_qs, unquote, urljoin, urlsplit, urlunsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from bs4 import BeautifulSoup
@@ -41,9 +41,14 @@ INDEX_URLS = (
 MFA_HOSTS = frozenset({"mfa.gov.rs", "www.mfa.gov.rs"})
 
 
-EMAIL_RE = re.compile(
-    r"(?<![\w.+%-])[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,63}(?![\w-]|\.[\w-])",
-    re.IGNORECASE,
+EMAIL_RE = re.compile(r"(?<![\w.+%-])[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,63}(?![\w-]|\.[\w-])")
+# Same shape with any letters, to find addresses that only *look* Latin (see lookalike_mailboxes).
+LOOKALIKE_TOKEN_RE = re.compile(r"(?<![\w.+%-])[\w.+%-]+@[\w.-]+\.\w{2,63}(?![\w-]|\.[\w-])")
+# Characters that render as nothing: soft hyphen, zero-width and bidi controls, word joiner, BOM.
+INVISIBLE_RE = re.compile("[\u00ad\u180e\u200b-\u200f\u202a-\u202e\u2060-\u2064\u2066-\u2069\ufeff]")
+# Non-Latin letters drawn like Latin ones (Cyrillic and Greek), folded to the letter they imitate.
+CONFUSABLES = str.maketrans(
+    dict(zip("аеорсхуіјѕһԁԛԝӏ" "АВЕКМНОРСТХУІЈЅ" "οαινρυχκτ", "aeopcxyijshdqwl" "ABEKMHOPCTXYIJS" "oainpuxkt"))
 )
 ELECTION_RE = re.compile(
     r"\b(?:izbor\w*|glasanj\w*|birac\w*|election\w*|vot(?:e|ing)\w*|electoral\w*)\b",
@@ -162,8 +167,62 @@ def is_hidden(element) -> bool:
     return bool(re.search(r"(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden)\s*(?:!important\s*)?(?:;|$)", style, re.IGNORECASE))
 
 
-INLINE_TAGS = ["a", "abbr", "b", "bdi", "bdo", "cite", "code", "em", "font", "i", "mark", "s", "small",
-               "span", "strike", "strong", "sub", "sup", "u"]
+INLINE_TAGS = ["a", "abbr", "b", "bdi", "bdo", "big", "cite", "code", "del", "em", "font", "i", "ins", "mark", "s",
+               "small", "span", "strike", "strong", "sub", "sup", "tt", "u", "wbr"]
+
+
+def parse_html(body: bytes | str):
+    """Parse HTML, reading UTF-8 bytes as UTF-8.
+
+    Without a charset declaration BeautifulSoup guesses a legacy encoding and garbles
+    UTF-8 (zero-width characters become `â€‹`); bytes that are not UTF-8 keep its detection.
+    """
+    if isinstance(body, bytes):
+        try:
+            body = body.decode("utf-8-sig")
+        except UnicodeDecodeError:
+            return BeautifulSoup(body, "html.parser")
+    return BeautifulSoup(body, "html.parser")
+
+
+def clean_text(text: str) -> str:
+    """Drop characters a reader never sees, then collapse whitespace (NBSP included)."""
+    return " ".join(INVISIBLE_RE.sub("", text).split())
+
+
+def decode_cloudflare_email(encoded: str) -> str | None:
+    """Decode Cloudflare's email obfuscation: hex string, first byte is the XOR key."""
+    try:
+        raw = bytes.fromhex(encoded.strip())
+        return bytes(byte ^ raw[0] for byte in raw[1:]).decode("utf-8") or None
+    except (ValueError, IndexError):
+        return None
+
+
+def decode_protected_emails(soup) -> None:
+    """Restore addresses hidden behind Cloudflare's `[email protected]` placeholders, text and link."""
+    for node in soup.select("[data-cfemail]"):
+        decoded = decode_cloudflare_email(str(node["data-cfemail"]))
+        if decoded is None:
+            continue
+        node.string = decoded.partition("?")[0]
+        anchor = node if node.name == "a" else node.find_parent("a", href=True)
+        if anchor is not None and "email-protection" in str(anchor.get("href", "")):
+            anchor["href"] = f"mailto:{decoded}"
+    for anchor in soup.select('a[href*="email-protection#"]'):
+        decoded = decode_cloudflare_email(str(anchor["href"]).partition("#")[2])
+        if decoded is not None:
+            anchor["href"] = f"mailto:{decoded}"
+
+
+def mailto_targets(href: str) -> set[str]:
+    """Lower-cased destinations of a `mailto:` link: its path and any `to=` parameter."""
+    target = urlsplit(href.strip())
+    if target.scheme.casefold() != "mailto":
+        return set()
+    values = [unquote(target.path)]
+    values += [value for key, items in parse_qs(target.query).items() if key.casefold() == "to" for value in items]
+    return {part.strip().lower() for value in values for part in re.split(r"[,;]", value) if part.strip()}
 
 
 def visible_text(element) -> str:
@@ -172,14 +231,32 @@ def visible_text(element) -> str:
         ignored.decompose()
     for hidden in reversed(copy.find_all(is_hidden)):
         hidden.decompose()
+    decode_protected_emails(copy)
     # Inline markup does not break words in a browser: `name<u>@host</u>` renders as one address.
     for inline in reversed(copy.find_all(INLINE_TAGS)):
         inline.unwrap()
     copy.smooth()
-    return " ".join(copy.get_text(" ", strip=True).split())
+    return clean_text(copy.get_text(" ", strip=True))
 
 def extract_visible_emails(text: str) -> list[str]:
     return sorted({match.group(0).lower() for match in EMAIL_RE.finditer(text)})
+
+
+def lookalike_mailboxes(text: str) -> dict[str, set[str]]:
+    """Map ASCII mailboxes to page spellings that only look like them (e.g. Cyrillic `о` in a Latin address).
+
+    Such text is never a match: mail to it goes elsewhere or nowhere. It is reported so a
+    human sees the notice's typo or substitution instead of a silent miss or a silent match.
+    """
+    found: dict[str, set[str]] = {}
+    for match in LOOKALIKE_TOKEN_RE.finditer(text):
+        token = match.group(0)
+        if token.isascii():
+            continue
+        folded = unicodedata.normalize("NFKC", token).translate(CONFUSABLES).lower()
+        if folded.isascii() and EMAIL_RE.fullmatch(folded):
+            found.setdefault(folded, set()).add(token)
+    return found
 
 
 def quote_for(text: str, email: str) -> str:
@@ -334,15 +411,14 @@ def mailto_target_matches_visible_email(block, email: str) -> bool:
     for anchor in block.find_all("a", href=True):
         if email not in extract_visible_emails(visible_text(anchor)):
             continue
-        target = urlsplit(str(anchor["href"]).strip())
-        if target.scheme.casefold() != "mailto":
-            continue
-        if target.netloc or unquote(target.path).casefold() != email.casefold():
+        href = str(anchor["href"]).strip()
+        if href[:7].casefold() == "mailto:" and email.casefold() not in mailto_targets(href):
             return False
     return True
 
-def evidence_soup(html: bytes):
-    soup = BeautifulSoup(html, "html.parser")
+def evidence_soup(html: bytes | str):
+    soup = parse_html(html)
+    decode_protected_emails(soup)
     # Site-wide contacts and navigation must not borrow a notice's year.
     for ignored in reversed(soup.select("nav, footer, aside, [role='navigation'], [role='contentinfo']")):
         ignored.decompose()

@@ -175,7 +175,6 @@ class ClassificationTests(unittest.TestCase):
         cases = {
             "http-503": Response(URL, "", b"", "HTTP 503"),
             "timeout": Response(URL, "", b"", "transport failure: timed out"),
-            "image": Response(URL, "image/png", b"\x89PNG"),
             "crash": RuntimeError("boom"),
         }
         for name, response in cases.items():
@@ -184,6 +183,157 @@ class ClassificationTests(unittest.TestCase):
                 report, _ = run([s], {URL: response})
                 self.assertEqual(only(report)["classification"], "fetch-failed")
                 self.assertFalse(report["drift"])
+
+    def test_image_and_document_notices_are_text_unverifiable_never_missing(self):
+        for content_type in ("image/png", "image/jpeg", "application/msword",
+                             "application/vnd.openxmlformats-officedocument.wordprocessingml.document"):
+            with self.subTest(content_type):
+                s = station("st-a", "izbori@mfa.rs", notice(URL, ["izbori@mfa.rs"]))
+                report, _ = run([s], {URL: Response(URL, content_type, b"\x00binary")})
+                result = only(report)
+                self.assertEqual(result["classification"], "text-unverifiable")
+                self.assertIn(content_type, result["reason"])
+                self.assertFalse(report["drift"])
+
+    def test_invisible_characters_entities_and_wbr_inside_an_address_do_not_hide_it(self):
+        # The page declares no charset: UTF-8 bytes must still be read as UTF-8 so U+200B is recognised.
+        cases = {
+            "zero-width space": "izbo\u200bri@mfa.rs",
+            "zero-width joiners, word joiner, BOM": "iz\u200cbo\u200dri\u2060@mf\ufeffa.rs",
+            "soft hyphen": "izbo&shy;ri@mfa.rs",
+            "bidi marks": "\u200eizbori@mfa.rs\u200f",
+            "word-break opportunity": "izbori<wbr>@mfa.rs",
+            "numeric entity": "izbori&#64;mfa.rs",
+            "named entity": "izbori&commat;mfa&period;rs",
+        }
+        for name, markup in cases.items():
+            with self.subTest(name):
+                s = station("st-a", "izbori@mfa.rs", notice(URL, ["izbori@mfa.rs"]))
+                result = only(run([s], {URL: html(URL, f"<p>{markup}</p>")})[0])
+                self.assertEqual(result["classification"], "present")
+                self.assertEqual(result["foundIn"], "notice-content")
+                self.assertEqual(result["newAddresses"], [])
+
+    def test_an_address_split_by_a_real_break_or_cell_boundary_is_not_present(self):
+        for markup in ("izbori@<br>mfa.rs", "<table><tr><td>izbori</td><td>@mfa.rs</td></tr></table>", "izbori&nbsp;@mfa.rs"):
+            with self.subTest(markup):
+                s = station("st-a", "izbori@mfa.rs", notice(URL, ["izbori@mfa.rs"]))
+                self.assertEqual(only(run([s], {URL: html(URL, f"<p>{markup}</p>")})[0])["classification"], "missing-from-notice")
+
+    def test_cloudflare_link_carrying_its_own_encoding_is_decoded(self):
+        # Kuwait's X post: the <a> itself has data-cfemail and a bare email-protection href.
+        encoded = "14677166767f7b7a6e7f63547379757d783a777b79"
+        from discover_election_contacts import decode_cloudflare_email
+        self.assertEqual(decode_cloudflare_email(encoded), "serbkonzkw@gmail.com")
+        s = station("st-a", "serbkonzkw@gmail.com", notice(URL, ["serbkonzkw@gmail.com"]))
+        body = (
+            '<p>- електронским путем на имејл: <a href="/cdn-cgi/l/email-protection" class="__cf_email__" '
+            f'data-cfemail="{encoded}">[email&#160;protected]</a> (захтев)</p>'
+        )
+        result = only(run([s], {URL: html(URL, body)})[0])
+        self.assertEqual((result["classification"], result["foundIn"], result["discrepancies"]), ("present", "notice-content", []))
+        self.assertEqual(result["mailtoTargets"], ["serbkonzkw@gmail.com"])
+
+    def test_cloudflare_protected_link_without_visible_text_is_a_mailto_only_match(self):
+        encoded = "14677166767f7b7a6e7f63547379757d783a777b79"
+        s = station("st-a", "serbkonzkw@gmail.com", notice(URL, ["serbkonzkw@gmail.com"]))
+        body = f'<p><a href="/cdn-cgi/l/email-protection#{encoded}">Pošaljite ovde</a></p>'
+        result = only(run([s], {URL: html(URL, body)})[0])
+        self.assertEqual((result["classification"], result["foundIn"]), ("present", "mailto-only"))
+
+    def test_mailto_forms_are_parsed_as_destinations(self):
+        for href in (
+            "mailto:izbori@mfa.rs?subject=Prijava%20za%20glasanje",
+            "mailto:izbori%40mfa.rs",
+            "MAILTO:Izbori@MFA.rs",
+            "mailto:other@mfa.rs, izbori@mfa.rs",
+            "mailto:?to=izbori@mfa.rs&subject=x",
+        ):
+            with self.subTest(href):
+                s = station("st-a", "izbori@mfa.rs", notice(URL, ["izbori@mfa.rs"]))
+                result = only(run([s], {URL: html(URL, f'<a href="{href}">Pošaljite ovde</a>')})[0])
+                self.assertEqual((result["classification"], result["foundIn"]), ("present", "mailto-only"))
+        # a different destination behind the displayed address stays a reported discrepancy
+        s = station("st-a", "izbori@mfa.rs", notice(URL, ["izbori@mfa.rs"]))
+        body = '<a href="mailto:izbori@gmial.com?subject=x">izbori@mfa.rs</a>'
+        self.assertEqual([d["kind"] for d in only(run([s], {URL: html(URL, body)})[0])["discrepancies"]], ["mailto-mismatch"])
+
+    def test_lookalike_letters_are_reported_and_never_matched(self):
+        cases = {
+            "cyrillic o in local part": ("izbori@mfa.rs", "izb\u043eri@mfa.rs"),
+            "cyrillic a in domain": ("izbori@mfa.rs", "izbori@mf\u0430.rs"),
+            "fullwidth letter": ("izbori@mfa.rs", "\uff49zbori@mfa.rs"),
+            "kelvin sign": ("kuwait@mfa.rs", "\u212auwait@mfa.rs"),
+        }
+        for name, (recipient, spelling) in cases.items():
+            with self.subTest(name):
+                s = station("st-a", recipient, notice(URL, [recipient]))
+                report, _ = run([s], {URL: html(URL, f"<p>Pošaljite na {spelling}</p>")})
+                result = only(report)
+                self.assertEqual(result["classification"], "missing-from-notice")
+                self.assertEqual(result["lookalikeAddresses"], [recipient])
+                self.assertIn("look-alike", result["reason"])
+                self.assertEqual(result["newAddresses"], [])  # no truncated "ri@mfa.rs" fragment
+                self.assertTrue(report["drift"])
+        # the genuine address elsewhere on the page still matches, with the substitute flagged
+        s = station("st-a", "izbori@mfa.rs", notice(URL, ["izbori@mfa.rs"]))
+        result = only(run([s], {URL: html(URL, "<p>izbori@mfa.rs</p><p>izb\u043eri@mfa.rs</p>")})[0])
+        self.assertEqual(result["classification"], "present")
+        self.assertEqual([d["kind"] for d in result["discrepancies"]], ["lookalike-address"])
+
+    def test_disguised_address_is_present_with_a_discrepancy_but_a_spaced_one_is_not(self):
+        for text in ("izbori [at] mfa [dot] rs", "izbori (at) mfa.rs", "izbori at mfa.rs", "IZBORI{AT}MFA.RS"):
+            with self.subTest(text):
+                s = station("st-a", "izbori@mfa.rs", notice(URL, ["izbori@mfa.rs"]))
+                result = only(run([s], {URL: html(URL, f"<p>{text}</p>")})[0])
+                self.assertEqual(result["classification"], "present")
+                self.assertEqual([d["kind"] for d in result["discrepancies"]], ["obfuscated-address"])
+        s = station("st-a", "izbori@mfa.rs", notice(URL, ["izbori@mfa.rs"]))
+        self.assertEqual(only(run([s], {URL: html(URL, "<p>izbori @ mfa.rs</p>")})[0])["classification"], "missing-from-notice")
+
+    def test_challenge_page_is_a_fetch_limitation_not_missing(self):
+        body = (
+            "<html><body><h1>Just a moment...</h1><p>Checking your browser before accessing the site. "
+            + "Please enable JavaScript and cookies to continue. " * 3 + "</p></body></html>"
+        ).encode()
+        s = station("st-a", "izbori@mfa.rs", notice(URL, ["izbori@mfa.rs"]))
+        report, _ = run([s], {URL: Response(URL, "text/html", body)})
+        self.assertEqual(only(report)["classification"], "fetch-failed")
+        self.assertFalse(report["drift"])
+
+    def test_page_that_no_longer_mentions_the_election_is_gone_but_an_x_wall_is_not(self):
+        body = ("<html><body><main><h1>Vesti</h1><p>" + "Dnevne vesti iz ambasade i kulturni program. " * 8 + "</p></main></body></html>").encode()
+        s = station("st-a", "izbori@mfa.rs", notice(URL, ["izbori@mfa.rs"]))
+        report, _ = run([s], {URL: Response(URL, "text/html", body)})
+        self.assertEqual(only(report)["classification"], "notice-gone")
+        self.assertTrue(report["drift"])
+        x_url = "https://x.com/Mission/status/1"
+        s = station("st-a", "izbori@mfa.rs", notice(x_url, ["izbori@mfa.rs"]))
+        report, _ = run([s], {x_url: Response(x_url, "text/html", body)})
+        self.assertEqual(only(report)["classification"], "fetch-failed")
+        self.assertFalse(report["drift"])
+
+    def test_redirect_to_another_page_is_recorded_on_a_missing_result(self):
+        other = "https://a.mfa.gov.rs/mediji/aktivnosti/drugo-obavestenje"
+        s = station("st-a", "izbori@mfa.rs", notice(URL, ["izbori@mfa.rs"]))
+        result = only(run([s], {URL: html(other, "<p>Nova adresa: novo@mfa.rs</p>")})[0])
+        self.assertEqual((result["classification"], result["redirectedTo"]), ("missing-from-notice", other))
+        # www/trailing-slash spelling of the same page is not a redirect
+        same = only(run([s], {URL: html("https://www.a.mfa.gov.rs/izbori/", "<p>izbori@mfa.rs</p>")})[0])
+        self.assertNotIn("redirectedTo", same)
+
+    def test_run_that_could_not_read_most_notices_is_degraded_not_clean(self):
+        urls = [f"https://m{i}.mfa.gov.rs/n" for i in range(6)]
+        stations = [station(f"st-{i}", f"a{i}@mfa.rs", notice(u, [f"a{i}@mfa.rs"])) for i, u in enumerate(urls)]
+        failing = {u: Response(u, "", b"", "HTTP 403") for u in urls}
+        report, _ = run(stations, failing)
+        self.assertTrue(report["degraded"])
+        self.assertTrue(report["drift"])
+        self.assertNotEqual(report["driftFingerprint"], VERIFY.drift_fingerprint(report["results"]))
+        # a few failures among readable notices, or a tiny run, is not degraded
+        mixed = {**failing, **{u: html(u, f"<p>a{i}@mfa.rs</p>") for i, u in enumerate(urls[:4])}}
+        self.assertFalse(run(stations, mixed)[0]["degraded"])
+        self.assertFalse(run(stations[:3], failing)[0]["degraded"])
 
     def test_pdf_notice_text_is_checked(self):
         s = station("st-a", "izbori@mfa.rs", notice(URL, ["izbori@mfa.rs"]))

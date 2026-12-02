@@ -200,6 +200,22 @@ class ClassificationTests(unittest.TestCase):
         notice = self.notice("st-a", "https://a.mfa.gov.rs/n", "email-extracted", ["A@x.org", "b@x.org"])
         self.assertEqual(SCAN.classify_notice("st-a", notice, baseline), "known")
 
+    def test_url_spelling_of_the_same_page_does_not_make_a_notice_new(self):
+        baseline = SCAN.build_baseline(
+            document(station("st-a", electionNotice={
+                "url": "https://a.mfa.gov.rs/mediji/n", "electionId": ELECTION,
+                "emailStatus": "email-extracted", "emails": ["a@x.org"],
+            })),
+            None,
+            ELECTION,
+        )
+        for url in ("https://www.a.mfa.gov.rs/mediji/n/", "https://A.mfa.gov.rs/mediji/n#izbori"):
+            with self.subTest(url):
+                notice = self.notice("st-a", url, "email-extracted", ["a@x.org"])
+                self.assertEqual(SCAN.classify_notice("st-a", notice, baseline), "known")
+        different = self.notice("st-a", "https://a.mfa.gov.rs/mediji/n?lang=en", "email-extracted", ["a@x.org"])
+        self.assertEqual(SCAN.classify_notice("st-a", different, baseline), "new")
+
     def test_durable_store_only_counts_for_the_same_election(self):
         durable = {
             "electionId": ELECTION,

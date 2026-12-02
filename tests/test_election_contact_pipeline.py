@@ -393,6 +393,38 @@ class ElectionContactPipelineTests(unittest.TestCase):
 
         self.assertEqual(evidence, [])
 
+    def test_discovery_decodes_cloudflare_protected_address_and_ignores_invisible_characters(self) -> None:
+        # Structure of Kuwait's X post: the link itself carries data-cfemail.
+        _, _, evidence = DISCOVERY.extract_html_evidence(
+            """
+            <html><body><main>
+              <p>Za glasanje u inostranstvu pišite na
+                <a href="/cdn-cgi/l/email-protection" class="__cf_email__"
+                   data-cfemail="14677166767f7b7a6e7f63547379757d783a777b79">[email&#160;protected]</a>.</p>
+              <p>Za prijavu za izbore pišite i na izbo&shy;ri\u200b.beograd@mfa.gov.rs.</p>
+            </main></body></html>
+            """.encode("utf-8")
+        )
+
+        self.assertEqual([item.email for item in evidence], ["izbori.beograd@mfa.gov.rs", "serbkonzkw@gmail.com"])
+
+    def test_discovery_never_reads_lookalike_letters_as_a_latin_mailbox(self) -> None:
+        for spelling in ("izb\u043eri@mfa.gov.rs", "\u212aonsul@mfa.gov.rs", "\uff49zbori@mfa.gov.rs"):
+            with self.subTest(spelling):
+                self.assertEqual(DISCOVERY.extract_visible_emails(f"Za izbore pišite na {spelling}."), [])
+        self.assertEqual(
+            DISCOVERY.lookalike_mailboxes("Za izbore pišite na izb\u043eri@mfa.gov.rs."),
+            {"izbori@mfa.gov.rs": {"izb\u043eri@mfa.gov.rs"}},
+        )
+
+    def test_discovery_accepts_a_mailto_with_subject_or_to_parameter_for_the_visible_address(self) -> None:
+        for href in ("mailto:izbori@mfa.gov.rs?subject=Prijava", "mailto:?to=izbori@mfa.gov.rs"):
+            with self.subTest(href):
+                _, _, evidence = DISCOVERY.extract_html_evidence(
+                    f'<main><p>Za glasanje u inostranstvu pišite na <a href="{href}">izbori@mfa.gov.rs</a>.</p></main>'.encode("utf-8")
+                )
+                self.assertEqual([item.email for item in evidence], ["izbori@mfa.gov.rs"])
+
     # Election context is attached to the local notice group, so an archival notice on
     # the same page cannot lend its mailbox or year to the current-election candidate.
 
