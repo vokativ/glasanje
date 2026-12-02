@@ -121,6 +121,18 @@ class ClassificationTests(unittest.TestCase):
         self.assertEqual(result["foundIn"], "mailto-only")
         self.assertEqual([d["kind"] for d in result["discrepancies"]], ["mailto-only"])
 
+    def test_address_split_by_inline_markup_is_visible_text(self):
+        # Buenos Aires notice: the underline wraps only the "@mfa.rs" part of the link text.
+        s = station("st-a", "consulado.argentina@mfa.rs", notice(URL, ["consulado.argentina@mfa.rs"]))
+        body = (
+            "<p>- електронским путем на имејл:&nbsp;"
+            '<a href="mailto:consulado.argentina@mfa.rs">consulado.argentina<u>@mfa.rs</u></a>&nbsp;(захтев)</p>'
+        )
+        result = only(run([s], {URL: html(URL, body)})[0])
+        self.assertEqual(result["classification"], "present")
+        self.assertEqual(result["foundIn"], "notice-content")
+        self.assertEqual(result["discrepancies"], [])
+
     def test_cloudflare_protected_address_is_decoded(self):
         key = 0x42
         encoded = bytes([key]) + bytes(byte ^ key for byte in b"izbori@mfa.rs")

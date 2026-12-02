@@ -162,12 +162,20 @@ def is_hidden(element) -> bool:
     return bool(re.search(r"(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden)\s*(?:!important\s*)?(?:;|$)", style, re.IGNORECASE))
 
 
+INLINE_TAGS = ["a", "abbr", "b", "bdi", "bdo", "cite", "code", "em", "font", "i", "mark", "s", "small",
+               "span", "strike", "strong", "sub", "sup", "u"]
+
+
 def visible_text(element) -> str:
     copy = BeautifulSoup(str(element), "html.parser")
     for ignored in reversed(copy.find_all(["script", "style", "noscript", "template", "svg", "form"])):
         ignored.decompose()
     for hidden in reversed(copy.find_all(is_hidden)):
         hidden.decompose()
+    # Inline markup does not break words in a browser: `name<u>@host</u>` renders as one address.
+    for inline in reversed(copy.find_all(INLINE_TAGS)):
+        inline.unwrap()
+    copy.smooth()
     return " ".join(copy.get_text(" ", strip=True).split())
 
 def extract_visible_emails(text: str) -> list[str]:
