@@ -171,6 +171,9 @@ class ElectionContactPipelineTests(unittest.TestCase):
             }
             for station_id in ("st-au-emb-main", "st-se-emb-main"):
                 overrides["missionOverrides"].setdefault(station_id, {})["electionNotice"] = current_notice
+            overrides["missionOverrides"].setdefault("st-am-emb-main", {}).update(
+                electionNoticeStatus="not-published", electionNoticeElectionId="2026-parliamentary",
+            )
             path.write_text(json.dumps(overrides))
             original = json.loads((root / "data/missions_canonical.json").read_text())
             built = build()
@@ -189,8 +192,8 @@ class ElectionContactPipelineTests(unittest.TestCase):
                         self.assertNotIn(station["id"], built)
                         continue
                     self.assertEqual(
-                        {k: v for k, v in station.items() if k != "electionNotice"},
-                        {k: v for k, v in built[station["id"]].items() if k != "electionNotice"},
+                        {k: v for k, v in station.items() if k not in {"electionNotice", "electionNoticeStatus"}},
+                        {k: v for k, v in built[station["id"]].items() if k not in {"electionNotice", "electionNoticeStatus"}},
                     )
             self.assertNotIn("st-fr-emb-main-info", built)
             self.assertNotIn("st-nonres-mc-info", built)

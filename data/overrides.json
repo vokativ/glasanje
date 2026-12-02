@@ -1570,6 +1570,9 @@
     },
     "st-ua-emb-main": {
       "website": "https://kyiv.mfa.gov.rs",
+      "electionNoticeStatus": "not-published",
+      "electionNoticeElectionId": "2026-presidential",
+      "_electionNoticeNote": "Operator authorized a not-published decision on 2026-12-02 after a fresh check of the mission homepage, announcements and activities found no notice for the 27 December 2026 presidential election.",
       "_operatorNote": "Website corrected 2026-11-30: the live MFA Ukraine country page (https://www.mfa.gov.rs/spoljna-politika/bilateralna-saradnja/ukrajina/ambasade-konzulati) links https://kyiv.mfa.gov.rs/, and https://kiev.mfa.gov.rs/ answers 301 to it. Recipient, approval and notice are unchanged."
     },
     "st-us-emb-main": {
@@ -3761,8 +3764,8 @@
     },
     "st-am-emb-main": {
       "electionNoticeStatus": "not-published",
-      "electionNoticeElectionId": "2026-parliamentary",
-      "_electionNoticeNote": "Maintainer explicitly states on 2026-09-13 that this mission has no 2026 election announcement. Applies to its resolved covered countries as well. This records announcement availability only; existing recipient approvals remain unchanged."
+      "electionNoticeElectionId": "2026-presidential",
+      "_electionNoticeNote": "Operator authorized a not-published decision on 2026-12-02 after the current MFA Armenia directory listed no mission website or news channel and no notice for the 27 December 2026 presidential election was found. Applies to resolved Georgia for notices only; both recipient decisions stay unconfirmed. Supersedes the 2026-09-13 absence decision for the earlier parliamentary election."
     },
     "st-at-cons-salcburg": {
       "electionNotice": {
@@ -4666,6 +4669,9 @@
       }
     },
     "st-zw-emb-main": {
+      "electionNoticeStatus": "not-published",
+      "electionNoticeElectionId": "2026-presidential",
+      "_electionNoticeNote": "Operator authorized a not-published decision on 2026-12-02 after checking the MFA Zimbabwe directory and the public posts visible on its linked official X account; no notice for the 27 December 2026 presidential election was found.",
       "_operatorNote": "Maintainer confirmed on 2026-09-12 UTC: Zimbabwe mission has no website, only https://x.com/SRBinZimbabwe, with no mention of the election. Keep existing public contact; do not infer Pretoria coverage from the conflicting bilateral overview."
     },
     "st-lv-emb-main-srb-emb-latvia": {
@@ -5089,6 +5095,30 @@
     },
     "st-kw-emb-main": {
       "email": "serbkonzkw@gmail.com",
+      "electionNotice": {
+        "url": "https://x.com/SRBinKuwait/status/2126814271413862747",
+        "title": "Избори за председника Републике Србије ће се одржати 27. децембра 2026. године",
+        "electionId": "2026-presidential",
+        "electionYear": "2026",
+        "observedAt": "2026-12-02T03:46:19Z",
+        "emailStatus": "email-extracted",
+        "emails": [
+          "serbkonzkw@gmail.com"
+        ]
+      },
+      "electionEmail": "serbkonzkw@gmail.com",
+      "_operatorNote": "Maintainer explicitly approved on 2026-12-02 the submission address printed in the presidential notice https://x.com/SRBinKuwait/status/2126814271413862747, including its inherited use for Yemen.",
+      "_electionContactProvenance": {
+        "schemaVersion": 2,
+        "authorization": {
+          "type": "operator"
+        },
+        "electionId": "2026-presidential",
+        "electionYear": "2026",
+        "sourceUrl": "https://x.com/SRBinKuwait/status/2126814271413862747",
+        "title": "Избори за председника Републике Србије ће се одржати 27. децембра 2026. године",
+        "observedAt": "2026-12-02T03:46:19Z"
+      },
       "_correctionNote": "The MFA directory prints two addresses back to back (embrskw@gmail.com and serbkonzkw@gmail.com) and the scrape fused them into the invalid embrskw@gmail.comserbkonzkw. serbkonzkw@gmail.com is the consular address printed in the MFA directory, and the maintainer chose it as the general contact on 2026-11-29. This does not approve a recipient."
     },
     "st-iq-emb-main": {
@@ -5167,6 +5197,95 @@
         "sourceUrl": "https://abuja.mfa.gov.rs/lat/mediji/najave-i-obavestenja/izbori-za-predsednika-republike-srbije-prijava-za-glasanje",
         "title": "IZBORI ZA PREDSEDNIKA REPUBLIKE SRBIJE - Prijava za glasanje",
         "observedAt": "2026-12-01T00:44:51Z"
+      }
+    },
+    "st-va-emb-main": {
+      "electionNoticeStatus": "not-published",
+      "electionNoticeElectionId": "2026-presidential",
+      "_electionNoticeNote": "Operator authorized a not-published decision on 2026-12-02 after a fresh check of the mission homepage, announcements and activities found no notice for the 27 December 2026 presidential election."
+    },
+    "st-cd-emb-main": {
+      "electionNoticeStatus": "not-published",
+      "electionNoticeElectionId": "2026-presidential",
+      "_electionNoticeNote": "Operator authorized a not-published decision on 2026-12-02 after a fresh check of the mission homepage, announcements and activities found no notice for the 27 December 2026 presidential election."
+    },
+    "st-et-emb-main": {
+      "electionNoticeStatus": "not-published",
+      "electionNoticeElectionId": "2026-presidential",
+      "_electionNoticeNote": "Operator authorized a not-published decision on 2026-12-02 after a fresh check of the mission homepage, announcements and activities found no notice for the 27 December 2026 presidential election."
+    },
+    "st-sa-emb-main": {
+      "electionNoticeStatus": "not-published",
+      "electionNoticeElectionId": "2026-presidential",
+      "_electionNoticeNote": "Operator authorized a not-published decision on 2026-12-02 after a fresh check of the mission homepage, announcements and activities found no notice for the 27 December 2026 presidential election."
+    },
+    "st-sy-emb-main": {
+      "electionNoticeStatus": "not-published",
+      "electionNoticeElectionId": "2026-presidential",
+      "_electionNoticeNote": "Operator authorized a not-published decision on 2026-12-02 after a fresh check of the mission homepage, announcements and activities found no notice for the 27 December 2026 presidential election."
+    },
+    "st-bh-emb-main": {
+      "electionNoticeStatus": "not-published",
+      "electionNoticeElectionId": "2026-presidential",
+      "_electionNoticeNote": "Operator authorized a not-published decision on 2026-12-02 after the current MFA Bahrain directory listed no mission website or news channel and no notice for the 27 December 2026 presidential election was found."
+    },
+    "st-cl-emb-main": {
+      "electionNoticeStatus": "not-published",
+      "electionNoticeElectionId": "2026-presidential",
+      "_electionNoticeNote": "Operator authorized a not-published decision on 2026-12-02 after the current MFA Chile directory listed no mission website or news channel and no notice for the 27 December 2026 presidential election was found."
+    },
+    "st-gh-emb-main": {
+      "electionNoticeStatus": "not-published",
+      "electionNoticeElectionId": "2026-presidential",
+      "_electionNoticeNote": "Operator authorized a not-published decision on 2026-12-02 after the current MFA Ghana directory listed no mission website or news channel and no notice for the 27 December 2026 presidential election was found."
+    },
+    "st-zm-emb-main": {
+      "electionNotice": {
+        "url": "https://lusaka.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+        "title": "Председнички избори: пријављивање за гласање у иностранству",
+        "electionId": "2026-presidential",
+        "electionYear": "2026",
+        "observedAt": "2026-12-02T03:42:46Z",
+        "emailStatus": "email-extracted",
+        "emails": [
+          "srb.emb.zambia@mfa.rs"
+        ]
+      },
+      "electionEmail": "srb.emb.zambia@mfa.rs",
+      "_operatorNote": "Maintainer explicitly approved on 2026-12-02 the submission address printed in the presidential notice https://lusaka.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu.",
+      "_electionContactProvenance": {
+        "schemaVersion": 2,
+        "authorization": {
+          "type": "operator"
+        },
+        "electionId": "2026-presidential",
+        "electionYear": "2026",
+        "sourceUrl": "https://lusaka.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+        "title": "Председнички избори: пријављивање за гласање у иностранству",
+        "observedAt": "2026-12-02T03:42:46Z"
+      }
+    },
+    "st-ve-emb-main": {
+      "electionNotice": {
+        "url": "https://x.com/SRBinVenezuela/status/2126341520076795989",
+        "title": "IZBORI ZA PREDSEDNIKA REPUBLIKE SRBIJE, 27. decembra 2026.",
+        "electionId": "2026-presidential",
+        "electionYear": "2026",
+        "observedAt": "2026-12-02T03:46:19Z",
+        "emailStatus": "no-email-extracted"
+      },
+      "electionEmail": "srb.emb.venezuela@mfa.rs",
+      "_operatorNote": "Maintainer explicitly approved on 2026-12-02 the embassy's usual published contact srb.emb.venezuela@mfa.rs as the election recipient, because the embassy's own official post https://x.com/SRBinVenezuela/status/2126341520076795989 (linked from its MFA directory page) announces the registration at the embassy; the post names no email address.",
+      "_electionContactProvenance": {
+        "schemaVersion": 2,
+        "authorization": {
+          "type": "operator"
+        },
+        "electionId": "2026-presidential",
+        "electionYear": "2026",
+        "sourceUrl": "https://x.com/SRBinVenezuela/status/2126341520076795989",
+        "title": "IZBORI ZA PREDSEDNIKA REPUBLIKE SRBIJE, 27. decembra 2026.",
+        "observedAt": "2026-12-02T03:46:19Z"
       }
     }
   },

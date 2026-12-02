@@ -810,17 +810,10 @@ describe('Registration Email Status', () => {
     expect(render(notice)).not.toContain('nije objavila');
   });
 
-  test('never surfaces notice metadata or absence decisions of an earlier election', () => {
-    // The parliamentary-election notices and "not-published" decisions stay in the
-    // maintained data as history; only the current election's metadata is published.
+  test('publishes notice metadata only for the current election', () => {
     for (const station of COUNTRIES.flatMap((country) => country.stations)) {
       if (station.electionNotice) {
         expect(station.electionNotice.electionId).toBe(CURRENT_ELECTION_ID);
-      }
-    }
-    for (const code of ['AM', 'GE']) {
-      for (const station of COUNTRY_BY_CODE.get(code)!.stations) {
-        expect(station.electionNoticeStatus).toBeUndefined();
       }
     }
   });

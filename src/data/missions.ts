@@ -569,7 +569,8 @@ export const COUNTRIES: VotingCountry[] = [
         "isElectionContactConfirmed": false,
         "website": "",
         "address": "BLD 899ROAD 3218Manama/Buashirah 332Kingdom of Bahrain",
-        "isResident": true
+        "isResident": true,
+        "electionNoticeStatus": "not-published"
       }
     ],
     "aliases": [
@@ -1227,7 +1228,8 @@ export const COUNTRIES: VotingCountry[] = [
         "isElectionContactConfirmed": false,
         "website": "https://vatican.mfa.gov.rs",
         "address": "Via dei Monti Parioli 2000197 РИМВАТИКАН",
-        "isResident": true
+        "isResident": true,
+        "electionNoticeStatus": "not-published"
       }
     ],
     "aliases": [
@@ -1250,11 +1252,20 @@ export const COUNTRIES: VotingCountry[] = [
         "embassy": "Ambasada Republike Srbije (Venecuela)",
         "embassyCyr": "Амбасада Републике Србије (Венецуела)",
         "email": "srb.emb.venezuela@mfa.rs",
-        "electionContactApproval": "unconfirmed",
+        "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "",
         "address": "Зграда Парке Кристал (Parque Cristal), Источна кула (Torre Este), 6. спрат Авенија Франсиска Миранда (Avenida Francisco Miranda) Лос Палос Грандес (Los Palos Grandes) Каракас Венецуела",
-        "isResident": true
+        "isResident": true,
+        "electionNotice": {
+          "url": "https://x.com/SRBinVenezuela/status/2126341520076795989",
+          "title": "IZBORI ZA PREDSEDNIKA REPUBLIKE SRBIJE, 27. decembra 2026.",
+          "electionId": "2026-presidential",
+          "electionYear": "2026",
+          "observedAt": "2026-12-02T03:46:19Z",
+          "emailStatus": "no-email-extracted",
+          "emails": []
+        }
       }
     ],
     "aliases": [
@@ -1395,7 +1406,8 @@ export const COUNTRIES: VotingCountry[] = [
         "isElectionContactConfirmed": false,
         "website": "",
         "address": "3 Dade Close, GL-043-8875, Labone, Accra, Ghana",
-        "isResident": true
+        "isResident": true,
+        "electionNoticeStatus": "not-published"
       }
     ],
     "aliases": [
@@ -1613,7 +1625,8 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "10 Vazgen Sargsyan St. 0010 Yerevan Piazza Grande Business Center, 1st floor, office 109",
         "isResident": false,
         "coverageSourceEmail": "embserbia.yerevan@gmail.com",
-        "coveringStationId": "st-am-emb-main"
+        "coveringStationId": "st-am-emb-main",
+        "electionNoticeStatus": "not-published"
       }
     ],
     "aliases": [
@@ -1732,7 +1745,8 @@ export const COUNTRIES: VotingCountry[] = [
         "isElectionContactConfirmed": false,
         "website": "https://kinshasa.mfa.gov.rs",
         "address": "Avenue de 1 Etoile 112,Gombe, КИНШАСА, КОНГО, ДР",
-        "isResident": true
+        "isResident": true,
+        "electionNoticeStatus": "not-published"
       }
     ],
     "aliases": [
@@ -2087,7 +2101,8 @@ export const COUNTRIES: VotingCountry[] = [
         "isElectionContactConfirmed": false,
         "website": "https://addisababa.mfa.gov.rs",
         "address": "",
-        "isResident": true
+        "isResident": true,
+        "electionNoticeStatus": "not-published"
       }
     ],
     "aliases": [
@@ -2108,11 +2123,22 @@ export const COUNTRIES: VotingCountry[] = [
         "embassy": "Ambasada Republike Srbije (Zambija)",
         "embassyCyr": "Амбасада Републике Србије (Замбија)",
         "email": "srb.emb.zambia@mfa.rs",
-        "electionContactApproval": "unconfirmed",
+        "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://lusaka.mfa.gov.rs",
         "address": "5216, Diplomatic Triangleoff Indepedence Av.ЛУСАКАЗАМБИЈА",
-        "isResident": true
+        "isResident": true,
+        "electionNotice": {
+          "url": "https://lusaka.mfa.gov.rs/mediji/najave-i-obavestenja/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "title": "Председнички избори: пријављивање за гласање у иностранству",
+          "electionId": "2026-presidential",
+          "electionYear": "2026",
+          "observedAt": "2026-12-02T03:42:46Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "srb.emb.zambia@mfa.rs"
+          ]
+        }
       }
     ],
     "aliases": [
@@ -2177,7 +2203,8 @@ export const COUNTRIES: VotingCountry[] = [
         "isElectionContactConfirmed": false,
         "website": "",
         "address": "Lanark Road 1 Belgravia - Harare Република Зимбабве",
-        "isResident": true
+        "isResident": true,
+        "electionNoticeStatus": "not-published"
       }
     ],
     "aliases": [
@@ -2640,13 +2667,24 @@ export const COUNTRIES: VotingCountry[] = [
         "embassy": "Ambasada Republike Srbije (Kuvajt) (pokriva Jemen)",
         "embassyCyr": "Амбасада Републике Србије (Кувајт) (покрива Јемен)",
         "email": "serbkonzkw@gmail.com",
-        "electionContactApproval": "unconfirmed",
+        "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://kuwait.mfa.gov.rs",
         "address": "BayanBlock No. 13, Street No. 1, Villa No.18Safat 13066P.O. Box 20511КУВАЈТКУВАЈТ",
         "isResident": false,
         "coverageSourceEmail": "embrskw@gmail.comserbkonzkw",
-        "coveringStationId": "st-kw-emb-main"
+        "coveringStationId": "st-kw-emb-main",
+        "electionNotice": {
+          "url": "https://x.com/SRBinKuwait/status/2126814271413862747",
+          "title": "Избори за председника Републике Србије ће се одржати 27. децембра 2026. године",
+          "electionId": "2026-presidential",
+          "electionYear": "2026",
+          "observedAt": "2026-12-02T03:46:19Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "serbkonzkw@gmail.com"
+          ]
+        }
       }
     ],
     "aliases": [
@@ -2671,7 +2709,8 @@ export const COUNTRIES: VotingCountry[] = [
         "isElectionContactConfirmed": false,
         "website": "",
         "address": "10 Vazgen Sargsyan St. 0010 Yerevan Piazza Grande Business Center, 1st floor, office 109",
-        "isResident": true
+        "isResident": true,
+        "electionNoticeStatus": "not-published"
       }
     ],
     "aliases": [
@@ -2698,7 +2737,8 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "Mazzeh Eastern Villas, Farabi Street,Damascus,Syria",
         "isResident": false,
         "coverageSourceEmail": "srb.emb.syria@mfa.rs",
-        "coveringStationId": "st-sy-emb-main"
+        "coveringStationId": "st-sy-emb-main",
+        "electionNoticeStatus": "not-published"
       }
     ],
     "aliases": [
@@ -2912,7 +2952,8 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "Avenue de 1 Etoile 112,Gombe, КИНШАСА, КОНГО, ДР",
         "isResident": false,
         "coverageSourceEmail": "serbambakin@gmail.com",
-        "coveringStationId": "st-cd-emb-main"
+        "coveringStationId": "st-cd-emb-main",
+        "electionNoticeStatus": "not-published"
       }
     ],
     "aliases": [
@@ -3337,11 +3378,22 @@ export const COUNTRIES: VotingCountry[] = [
         "embassy": "Ambasada Republike Srbije (Kuvajt)",
         "embassyCyr": "Амбасада Републике Србије (Кувајт)",
         "email": "serbkonzkw@gmail.com",
-        "electionContactApproval": "unconfirmed",
+        "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "https://kuwait.mfa.gov.rs",
         "address": "BayanBlock No. 13, Street No. 1, Villa No.18Safat 13066P.O. Box 20511КУВАЈТКУВАЈТ",
-        "isResident": true
+        "isResident": true,
+        "electionNotice": {
+          "url": "https://x.com/SRBinKuwait/status/2126814271413862747",
+          "title": "Избори за председника Републике Србије ће се одржати 27. децембра 2026. године",
+          "electionId": "2026-presidential",
+          "electionYear": "2026",
+          "observedAt": "2026-12-02T03:46:19Z",
+          "emailStatus": "email-extracted",
+          "emails": [
+            "serbkonzkw@gmail.com"
+          ]
+        }
       }
     ],
     "aliases": [
@@ -5274,7 +5326,8 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "Avenue de 1 Etoile 112,Gombe, КИНШАСА, КОНГО, ДР",
         "isResident": false,
         "coverageSourceEmail": "serbambakin@gmail.com",
-        "coveringStationId": "st-cd-emb-main"
+        "coveringStationId": "st-cd-emb-main",
+        "electionNoticeStatus": "not-published"
       }
     ],
     "aliases": [
@@ -5550,7 +5603,8 @@ export const COUNTRIES: VotingCountry[] = [
         "isElectionContactConfirmed": false,
         "website": "https://riyadh.mfa.gov.rs",
         "address": "Abdulqader Al Jaza'eri Street,Building No.26РијадСаудијска Арабија",
-        "isResident": true
+        "isResident": true,
+        "electionNoticeStatus": "not-published"
       }
     ],
     "aliases": [
@@ -5918,7 +5972,8 @@ export const COUNTRIES: VotingCountry[] = [
         "isElectionContactConfirmed": false,
         "website": "https://damascus.mfa.gov.rs",
         "address": "Mazzeh Eastern Villas, Farabi Street,Damascus,Syria",
-        "isResident": true
+        "isResident": true,
+        "electionNoticeStatus": "not-published"
       }
     ],
     "aliases": [
@@ -6184,7 +6239,8 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "Via dei Monti Parioli 2000197 РИМВАТИКАН",
         "isResident": false,
         "coverageSourceEmail": "amb.serbia.vatican@ambroma.com",
-        "coveringStationId": "st-va-emb-main"
+        "coveringStationId": "st-va-emb-main",
+        "electionNoticeStatus": "not-published"
       }
     ],
     "aliases": [
@@ -6835,7 +6891,8 @@ export const COUNTRIES: VotingCountry[] = [
         "isElectionContactConfirmed": false,
         "website": "https://kyiv.mfa.gov.rs",
         "address": "Улица Богдана Хмељницког 48, трећи спрат01045 КИЈЕВУКРАЈИНА",
-        "isResident": true
+        "isResident": true,
+        "electionNoticeStatus": "not-published"
       }
     ],
     "aliases": [
@@ -7292,7 +7349,8 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "Avenue de 1 Etoile 112,Gombe, КИНШАСА, КОНГО, ДР",
         "isResident": false,
         "coverageSourceEmail": "serbambakin@gmail.com",
-        "coveringStationId": "st-cd-emb-main"
+        "coveringStationId": "st-cd-emb-main",
+        "electionNoticeStatus": "not-published"
       }
     ],
     "aliases": [
@@ -7377,7 +7435,8 @@ export const COUNTRIES: VotingCountry[] = [
         "address": "Avenue de 1 Etoile 112,Gombe, КИНШАСА, КОНГО, ДР",
         "isResident": false,
         "coverageSourceEmail": "serbambakin@gmail.com",
-        "coveringStationId": "st-cd-emb-main"
+        "coveringStationId": "st-cd-emb-main",
+        "electionNoticeStatus": "not-published"
       }
     ],
     "aliases": [
@@ -7438,7 +7497,8 @@ export const COUNTRIES: VotingCountry[] = [
         "isElectionContactConfirmed": false,
         "website": "",
         "address": "",
-        "isResident": true
+        "isResident": true,
+        "electionNoticeStatus": "not-published"
       }
     ],
     "aliases": [
