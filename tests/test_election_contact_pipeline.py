@@ -324,6 +324,98 @@ class ElectionContactPipelineTests(unittest.TestCase):
         ''', task, '2026')
         self.assertEqual([link.url for link in links], ['https://ankara.mfa.gov.rs/mediji/izbori-2026'])
 
+    def test_joint_notice_with_postal_code_takes_its_kind_from_the_heading(self) -> None:
+        # Canberra/Sydney: the kind is only in the heading, the target year is in the
+        # deadline paragraph, and Sydney's postcode (NSW 2025) reads as another year.
+        payload = self._run_discovery_fixture("2026-presidential", '''
+            <html><body><main><h1>ПРЕДСЕДНИЧКИ ИЗБОРИ – ПРИЈАВЉИВАЊЕ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ</h1>
+            <p>Држављани Републике Србије са бирачким правом, који на дан гласања бораве у иностранству,
+            могу поднети захтев за гласање у иностранству до 5. децембра 2026. године.</p>
+            <p>Пријава се доставља на следећи начин:</p>
+            <p>- лично у Генералном конзулату у Сиднеју (12 Trelawney St, Woollahra, Sydney, NSW 2025)</p>
+            <p>- електронским путем на имејл: consular.canberra@mfa.rs, односно srb.cons.sydney@mfa.rs</p>
+            </main></body></html>
+        ''')
+        notice = payload["notices"][0]
+        self.assertEqual(notice["emailStatus"], "email-extracted")
+        self.assertEqual(notice["emails"], ["consular.canberra@mfa.rs", "srb.cons.sydney@mfa.rs"])
+
+    def test_parliamentary_notices_naming_the_president_are_not_presidential_notices(self) -> None:
+        # Sydney/Lisbon (September): the President is the actor calling a parliamentary election.
+        # Vukovar (September): parliamentary heading with a stray "presidential elections" sentence.
+        bodies = (
+            '<h1>ОБАВЕШТЕЊЕ О ПРИЈАВИ ЗА ГЛАСАЊЕ У ИНОСТРАНСТВУ</h1>'
+            '<p>Председник Републике Србије Александар Вучић донео је Одлуку о расписивању избора за народне '
+            'посланике Народне скупштине Републике Србије, који су заказани за 25. октобар 2026. године.</p>'
+            '<p>Пријаву за гласање у иностранству послати на srb.cons.sydney@mfa.rs.</p>',
+            '<h1>OБАВЕШТЕЊЕ - ИЗБОРИ ЗА НАРОДНЕ ПОСЛАНИКЕ</h1>'
+            '<p>Рок за подношење захтева да се у јединствени бирачки списак упише податак да ће бирач на '
+            'предстојећим председничким изборима гласати у иностранству истиче 03. октобра 2026. године.</p>',
+        )
+        previous_kind = DISCOVERY.target_election_kind
+        DISCOVERY.target_election_kind = 'presidential'
+        try:
+            for body in bodies:
+                with self.subTest(body=body[:40]):
+                    self.assertIsNone(DISCOVERY.extract_html_notice(
+                        f'<html><body><main>{body}</main></body></html>'.encode(), '2026'
+                    ))
+            current = DISCOVERY.extract_html_notice(
+                '<html><body><main><h1>Обавештење о пријави за гласање у иностранству</h1>'
+                '<p>За гласање у иностранству на изборима за председника Републике Србије, који су заказани '
+                'за 27. децембар 2026. године, потребно је поднети пријаву.</p></main></body></html>'.encode(),
+                '2026',
+            )
+            # Vienna's FAQ page: the heading has the year only; the body names the election.
+            vienna = DISCOVERY.extract_html_notice(
+                '<html><body><main><h1>ИЗБОРИ 2026</h1><p>Избори ће бити одржани 27. децембра 2026. године.</p>'
+                '<p>Пријава за гласање у иностранству доставља се електронским путем, искључиво на наменски '
+                'отворену адресу izbori.bec@mfa.rs</p></main></body></html>'.encode(),
+                '2026',
+            )
+        finally:
+            DISCOVERY.target_election_kind = previous_kind
+        self.assertIsNotNone(current)
+        self.assertEqual(vienna["emails"], ["izbori.bec@mfa.rs"])
+
+    def test_card_link_and_cyrillic_label_are_followed_but_language_switcher_is_not(self) -> None:
+        station = DISCOVERY.Station('AT', 'st-at', 'vienna.mfa.gov.rs')
+        task = DISCOVERY.PageTask('https://vienna.mfa.gov.rs/', 'AT', (station,), 0)
+        links = DISCOVERY.mission_links('''
+            <a class="language-link" hreflang="sr-Latn"
+               href="/lat/mediji/aktivnosti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu">Latinica</a>
+            <div class="banner">
+              <a class="link link--absolute" href="https://vienna.mfa.gov.rs/gradjani/najcesca-pitanja-0">https://vienna.mfa.gov.rs/gradjani/najcesca-pitanja-0 </a>
+              <div class="banner__info"><h4 class="banner__title">ПРЕДСЕДНИЧКИ ИЗБОРИ 2026</h4><div>ПРИЈАВА ЗА ГЛАСАЊЕ</div></div>
+            </div>
+            <a href="/gradjani/usluge/prijava-boravka">Председнички избори</a>
+            <a href="/gradjani/usluge/putne-isprave">Путне исправе</a>
+        '''.encode(), task, '2026')
+        self.assertEqual(
+            [link.url for link in links],
+            [
+                'https://vienna.mfa.gov.rs/gradjani/najcesca-pitanja-0',
+                'https://vienna.mfa.gov.rs/gradjani/usluge/prijava-boravka',
+            ],
+        )
+        self.assertIn('ПРЕДСЕДНИЧКИ ИЗБОРИ 2026', links[0].title_hint)
+
+    def test_depth_limit_is_reported_only_for_an_unexplored_election_link(self) -> None:
+        news_only = self._run_discovery_fixture(
+            "2026-presidential",
+            '<html><body><main><h1>Vesti</h1><a href="/mediji/najave-i-obavestenja/poseta-delegacije">Poseta delegacije</a></main></body></html>',
+            max_depth=0,
+            return_report=True,
+        )
+        self.assertEqual(news_only["counts"].get("depth-limited", 0), 0)
+        election_link = self._run_discovery_fixture(
+            "2026-presidential",
+            '<html><body><main><h1>Vesti</h1><a href="/mediji/aktivnosti/predsednicki-izbori-2026">Predsednički izbori</a></main></body></html>',
+            max_depth=0,
+            return_report=True,
+        )
+        self.assertEqual(election_link["counts"].get("depth-limited"), 1)
+
     # Only an address visibly presented as an election-registration contact is evidence;
     # hidden markup and mismatched mailto links must not create a public candidate.
 
@@ -865,7 +957,14 @@ class ElectionContactPipelineTests(unittest.TestCase):
             self.assertEqual(result.returncode, 2, result.stderr)
             self.assertEqual(self._read_json(paths["overrides"]), baseline)
 
-    def _run_discovery_fixture(self, election_id: str, notice_html: str) -> dict[str, object]:
+    def _run_discovery_fixture(
+        self,
+        election_id: str,
+        notice_html: str,
+        *,
+        max_depth: int | None = None,
+        return_report: bool = False,
+    ) -> dict[str, object]:
         country_url = "https://www.mfa.gov.rs/spoljna-politika/bilateralna-saradnja/austrija/ambasade-konzulati"
         notice_url = "https://vienna.mfa.gov.rs/konzularne-usluge/izbori"
         station = DISCOVERY.Station("AT", "embassy-vienna", "vienna.mfa.gov.rs")
@@ -916,7 +1015,11 @@ class ElectionContactPipelineTests(unittest.TestCase):
                 ),
                 mock.patch.object(DISCOVERY, "country_links", return_value={country_url: {"AT"}}),
                 mock.patch.object(DISCOVERY, "linked_mission_tasks", return_value=[notice_task]),
-                mock.patch.object(DISCOVERY, "mission_links", return_value=[]),
+                (
+                    mock.patch.object(DISCOVERY, "mission_links", return_value=[])
+                    if max_depth is None
+                    else mock.patch.object(DISCOVERY, "mission_links", wraps=DISCOVERY.mission_links)
+                ),
                 mock.patch.object(DISCOVERY, "fetch_many", side_effect=fetch_many),
                 mock.patch.object(
                     DISCOVERY.sys,
@@ -945,11 +1048,12 @@ class ElectionContactPipelineTests(unittest.TestCase):
                         "0",
                         "--max-pages",
                         "20",
+                        *(["--max-depth", str(max_depth)] if max_depth is not None else []),
                     ],
                 ),
             ):
                 self.assertEqual(DISCOVERY.main(), 0)
-            return self._read_json(output)
+            return self._read_json(report if return_report else output)
     def _write_v2_promotion_fixture(
         self,
         directory: Path,

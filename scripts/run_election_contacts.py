@@ -81,6 +81,12 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
         help="Attest locally that --import-reviews came from actual harness invocations.",
     )
     parser.add_argument("--apply", action="store_true", help="Promote only groups eligible in this run's dry-run.")
+    parser.add_argument(
+        "--roll-over",
+        action="store_true",
+        help="Archive the durable candidate store and crawl state of another election under "
+        "data/election_archive/<electionId>/, then start this election from empty stores.",
+    )
     args = parser.parse_args(argv)
     args.max_pages = args.max_pages if args.max_pages is not None else (
         DEEP_RETRY_MAX_PAGES if args.mode == "deep-retry" else DEFAULT_MAX_PAGES
@@ -188,6 +194,39 @@ def read_json(path: Path, label: str) -> dict[str, Any]:
     if not isinstance(value, dict):
         raise RunnerError(f"{label} at {path} must be a JSON object")
     return value
+
+
+ROLL_OVER_STORES = ("election_candidates.json", "election_crawl_state.json")
+
+
+def roll_over_stores(data_dir: Path, election_id: str) -> list[Path]:
+    """Move another election's durable store and crawl state into `election_archive/<its id>/`.
+
+    The archive copy is verified before the original is removed and an existing
+    archive file is never overwritten, so the earlier election's source snapshots
+    (and the evidence bindings recorded against them) stay intact. A store that
+    already belongs to `election_id` is left alone.
+    """
+    archived: list[Path] = []
+    for name in ROLL_OVER_STORES:
+        source = data_dir / name
+        if not source.exists():
+            continue
+        previous = read_json(source, name).get("electionId")
+        if previous == election_id:
+            continue
+        if not isinstance(previous, str) or not previous or "/" in previous or previous.startswith("."):
+            raise RunnerError(f"{name} has no usable electionId; refusing to roll it over")
+        destination = data_dir / "election_archive" / previous / name
+        content = source.read_bytes()
+        if destination.exists() and destination.read_bytes() != content:
+            raise RunnerError(f"Refusing to overwrite the different archived {destination}")
+        atomic_copy(source, destination)
+        if destination.read_bytes() != content:
+            raise RunnerError(f"Archive copy {destination} does not match {source}; original kept")
+        source.unlink()
+        archived.append(destination)
+    return archived
 
 
 def review_binding(document: dict[str, Any], label: str) -> tuple[int, str, str]:
@@ -330,6 +369,10 @@ def run_workflow(args: argparse.Namespace, root: Path = ROOT) -> Path:
     # workflow lock makes artifacts from overlapping runs distinguishable.
     try:
         run_dir.mkdir(parents=True, exist_ok=False)
+        if args.roll_over:
+            audit["rolledOver"] = [
+                str(path.relative_to(root)) for path in roll_over_stores(data_dir, args.election_id)
+            ]
         copy_if_present(paths["durable candidates"], paths["run candidates"])
         if args.review or args.import_reviews is not None:
             copy_if_present(paths["durable reviews"], paths["run reviews"])

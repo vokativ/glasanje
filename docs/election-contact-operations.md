@@ -47,7 +47,9 @@ Crawler čuva `notices` u trajnom `data/election_candidates.json`, nezavisno od 
 
 `discovery-report.json` sadrži samo obaveštenja opažena u tekućem prolazu, a svaka stanica ima `noticeUrls` iz tog prolaza. Konzolni ispis navodi URL i ishod izdvajanja i upozorava kada je prikupljanje delimično. Ranije opaženo obaveštenje ostaje u trajnom artefaktu posle neuspelog ponovnog pokušaja, sa starim datumom opažanja; ne predstavlja se kao nov uspeh.
 
-Prepoznavanje obaveštenja traži izborni naslov same stranice i kontekst ciljne godine. Lista vesti sa vezom ka izborima nije sama po sebi izborno obaveštenje. Navigacija, bočni sadržaj i podnožje ne daju adresu obaveštenja. Dugačak članak zadržava kontekst godine i kada je ona daleko iznad uputstva za slanje. Usputne veze ka slikama ne preuzimaju se kao HTML stranice; izričito zadat nepodržani `--notice-url` i dalje prijavljuje neuspeh.
+Prepoznavanje obaveštenja traži izborni naslov same stranice i kontekst ciljne godine. Kada izbor deli godinu sa drugim izborom, vrsta izbora (npr. „predsednički“) može stajati samo u naslovu, a godina u pasusu roka; druge četvorocifrene brojke (npr. poštanski broj u zajedničkom obaveštenju Kanbere i Sidneja) tada ne poništavaju obaveštenje. Lista vesti sa vezom ka izborima nije sama po sebi izborno obaveštenje. Navigacija, bočni sadržaj i podnožje ne daju adresu obaveštenja. Dugačak članak zadržava kontekst godine i kada je ona daleko iznad uputstva za slanje. Usputne veze ka slikama ne preuzimaju se kao HTML stranice; izričito zadat nepodržani `--notice-url` i dalje prijavljuje neuspeh.
+
+Crawler sleduje veze sa početne strane misije do dubine 2 (dubina 6 u `--mode deep-retry`) samo ako putanja ili tekst veze (ćirilica se pretvara u latinicu) sadrži izbornu ili vesničku reč; veza koja je samo kartica/baner čiji tekst je sam URL čita tekst kartice (npr. baner „Predsednički izbori 2026“ ka stranici najčešćih pitanja u Beču). Veze za promenu jezika/pisma (`hreflang`) ne sleduju se jer vode na istu stranicu. Status `depth-limited` znači da je na granici dubine ostala nepregledana veza sa izbornom putanjom ili tekstom, a ne bilo koja vest.
 
 `bun run build:data` proverava poreklo, hash teksta i vezu ka kanonskoj misiji preko postojećeg validatora izvora, pa dodaje javni `electionNotice` sa URL-om, naslovom, `electionId`, godinom, datumom opažanja, statusom izdvajanja i vidljivim adresama `emails` (izdvojene iz teksta obaveštenja). Objavljuju se samo obaveštenja čiji `electionId` odgovara `CURRENT_ELECTION_ID` (`scripts/election_contact_common.py`); starija obaveštenja iste godine (npr. parlamentarni izbori 2026) ostaju u podacima kao istorija. Održavani `electionNotice` u `data/overrides.json` mora imati `electionId`, a `electionNoticeStatus: "not-published"` mora imati `electionNoticeElectionId`; bez njih izgradnja ne uspeva. Za izbore koji dele godinu sa drugim izborima (`ELECTION_KIND_MARKERS` u `scripts/discover_election_contacts.py`) tekst obaveštenja mora izričito navesti vrstu izbora (npr. predsedničke). Bira najnovije opažanje, uz prednost varijante bez `/lat/` kada su datumi isti. Sopstveno obaveštenje stanice ima prednost; inače stanica sa već razrešenim `coveringStationId` može prikazati obaveštenje pokrivajuće misije. Sirove kandidat-adrese ne prenose se ovim putem u javni izbor primaoca.
 
@@ -63,6 +65,16 @@ bun run contacts:run -- --election-id 2026-parliamentary \
 ```
 
 `--station` je ponovljiv. Izričito navedena stanica može se ponovo proveriti i kada je ranije potvrđena; rutinski prolaz je ne proverava samo zato što je već potvrđena.
+
+### Prelazak na drugi izbor
+
+`data/election_candidates.json` i `data/election_crawl_state.json` pripadaju tačno jednom izboru; alat odbija da ih koristi za drugi (`crawl state belongs to another election…`). Pri prelasku na novi `--election-id` jednom pokrenuti prolaz sa izričitim `--roll-over`:
+
+```bash
+bun run contacts:run -- --election-id 2026-presidential --roll-over --station STATION_ID
+```
+
+Pod zaključavanjem tok premešta oba trajna zapisa drugog izbora u `data/election_archive/<raniji electionId>/` (kopija se proverava pre brisanja originala, postojeća arhivska datoteka se nikada ne prepisuje) i počinje sa praznim zapisima za novi izbor; putanje se beleže u `run.json` (`rolledOver`). Zapis koji već pripada izboru se ne dira. Graditelj čita `data/election_candidates.json` samo za `CURRENT_ELECTION_ID`, pa arhiviranje ranijeg izbora ne menja javna obaveštenja; arhiva čuva njegove izvorne snimke. Bez `--roll-over` ništa se ne premešta. Skeniranje (`scan_missing_recipients.py`) ne zahteva prelazak: u svom izolovanom direktorijumu ionako ne kopira zapise drugog izbora.
 
 ## Izričito prikupljanje službenog obaveštenja
 

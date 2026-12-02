@@ -287,9 +287,18 @@ def derive_election_year(election_id: str) -> str | None:
 # an election ID that names a kind listed here, the notice text must also name
 # that kind (searchable text is lowercase Latin, so Cyrillic is covered); a 2026
 # parliamentary page is therefore not accepted as a presidential notice. Add an
-# entry only when two elections share a year.
+# entry only when two elections share a year. The marker names the election, not
+# the office-holder: "Predsednik Republike ... raspisao izbore za narodne poslanike"
+# announces a parliamentary election.
 ELECTION_KIND_MARKERS = {
-    "presidential": re.compile(r"predsedni|prezident|27\.\s*12\.|27\.\s*decemb(?:ar|ra)"),
+    "presidential": re.compile(
+        r"predsednick|presidential|izbor\w*\s+(?:\w+\s+){0,2}predsednik|prezident|27\.\s*12\.|27\.\s*decemb(?:ar|ra)"
+    ),
+}
+# A heading naming another election decides over a stray mention in the body
+# (Vukovar's parliamentary notice repeats a sentence about "presidential elections").
+OTHER_ELECTION_HEADING_MARKERS = {
+    "presidential": re.compile(r"narodn\w*\s+poslanik|parlament"),
 }
 target_election_kind: str | None = None
 
@@ -475,7 +484,9 @@ def extract_html_notice(html: bytes, election_year: str) -> dict | None:
     if heading is None or not has_election_context(visible_text(heading)):
         return None
     title = visible_text(heading)
-    if YEAR_RE.search(title) and not has_target_election_context(title, election_year):
+    # An old election's heading is rejected; a heading with only the target year
+    # ("IZBORI 2026", Vienna) leaves the election kind to the body below.
+    if YEAR_RE.search(title) and {match.group(1) for match in YEAR_RE.finditer(title)} != {election_year}:
         return None
     source_text = visible_text(soup)
     content = soup.find("main") or soup.find("article") or soup.body
@@ -484,9 +495,25 @@ def extract_html_notice(html: bytes, election_year: str) -> dict | None:
     text = visible_text(content)
     if not REGISTRATION_NOTICE_RE.search(searchable_text(text)):
         return None
+    # A joint notice can carry other four-digit numbers (a postal code reads as a
+    # year) and name its kind only in the heading. The heading then supplies the
+    # kind; the target year must still stand alone in the part that carries it.
+    kind_marker = ELECTION_KIND_MARKERS.get(target_election_kind) if target_election_kind else None
+    title_names_kind = bool(kind_marker and kind_marker.search(searchable_text(title)))
+    other_kind = OTHER_ELECTION_HEADING_MARKERS.get(target_election_kind) if target_election_kind else None
+    if other_kind and not title_names_kind and other_kind.search(searchable_text(title)):
+        return None
+
+    def names_target_election(part: str) -> bool:
+        return has_target_election_context(part, election_year) or (
+            title_names_kind
+            and has_election_context(part)
+            and {match.group(1) for match in YEAR_RE.finditer(part)} == {election_year}
+        )
+
     context = next((
         part for part in [title, *(visible_text(p) for p in content.select("p")), text]
-        if has_target_election_context(part, election_year) and part in source_text
+        if names_target_election(part) and part in source_text
     ), None)
     if context is None:
         return None
@@ -719,20 +746,46 @@ def mission_priority(task: PageTask, election_year: str | None) -> tuple[int, st
     return (0 if current else 1 if election else 2 if contact else 3, task.url)
 
 
+URL_LABEL_RE = re.compile(r"(?:https?://|www\.)\S+", re.IGNORECASE)
+
+
+def link_label(anchor) -> str:
+    """Visible link text; a card-wide link whose text is empty or a bare URL reads its card.
+
+    Vienna's election banner is `<a>https://…/najcesca-pitanja-0</a>` beside a
+    `<h4>PREDSEDNIČKI IZBORI 2026</h4>`: neither the URL nor the link text names the topic.
+    """
+    label = visible_text(anchor)
+    if label and not URL_LABEL_RE.fullmatch(label):
+        return label
+    for parent in anchor.parents:
+        if parent.name in {"main", "body", "html", "nav", "header", "footer"} or len(parent.get_text()) > 600:
+            break
+        card = visible_text(parent).replace(label, "").strip()
+        if card:
+            return card
+    return label
+
+
 def mission_links(html: bytes, task: PageTask, election_year: str | None = None) -> list[PageTask]:
     soup = BeautifulSoup(html, "html.parser")
     next_tasks: dict[str, PageTask] = {}
     for anchor in soup.find_all("a", href=True):
+        # The language switcher links the same page in another script/language.
+        # Following it doubles the crawl without reaching anything new.
+        if anchor.has_attr("hreflang"):
+            continue
         target = absolute_https_url(urljoin(task.url, anchor["href"]))
         if target is None or url_host(target) != url_host(task.url):
             continue
         parsed = urlsplit(target)
-        anchor_text = visible_text(anchor)
+        anchor_text = link_label(anchor)
         suffix = Path(parsed.path).suffix.casefold()
         is_pdf = suffix == ".pdf"
         if suffix in ATTACHMENT_SUFFIXES | IMAGE_SUFFIXES or FORM_URL_RE.search(parsed.path):
             continue
-        if not is_pdf and not ACTIVITY_RE.search(f"{parsed.path} {parsed.query} {anchor_text}"):
+        # Anchor text is usually Cyrillic; the patterns are Latin.
+        if not is_pdf and not ACTIVITY_RE.search(searchable_text(f"{parsed.path} {parsed.query} {anchor_text}")):
             continue
         next_tasks[target] = PageTask(
             target,
@@ -869,7 +922,10 @@ def load_state(path: Path, election_id: str) -> dict:
         return {"schemaVersion": 1, "electionId": election_id, "hostCursor": 0, "countryChains": {}}
     payload = read_mapping(path, "crawl state")
     if payload.get("schemaVersion") != 1 or payload.get("electionId") != election_id:
-        raise ValueError("crawl state belongs to another election or has an unsupported schema")
+        raise ValueError(
+            "crawl state belongs to another election or has an unsupported schema "
+            "(for a new election, archive the old stores with run_election_contacts.py --roll-over)"
+        )
     if not isinstance(payload.get("hostCursor"), int) or payload["hostCursor"] < 0:
         raise ValueError("crawl state has an invalid hostCursor")
     chains = payload.get("countryChains")
@@ -907,7 +963,10 @@ def load_candidate_artifact(path: Path, election_id: str, election_year: str) ->
         return {"schemaVersion": 1, "electionId": election_id, "electionYear": election_year, "candidates": [], "sources": {}}
     payload = read_mapping(path, "candidate artifact")
     if payload.get("electionId") != election_id or payload.get("electionYear") != election_year:
-        raise ValueError("candidate artifact belongs to another election; refusing an incompatible overwrite")
+        raise ValueError(
+            "candidate artifact belongs to another election; refusing an incompatible overwrite "
+            "(archive it with run_election_contacts.py --roll-over)"
+        )
     if not isinstance(payload.get("candidates"), list):
         raise ValueError("candidate artifact has invalid candidates")
     sources = payload.get("sources", {})
@@ -1542,9 +1601,11 @@ def main() -> int:
                     if task.depth < args.max_depth:
                         next_tasks.extend(mission_links(response.body, task, args.election_year))
                     elif any(
-                        task_key(link) not in seen_task_keys
+                        task_key(link) not in seen_task_keys and mission_priority(link, args.election_year)[0] <= 1
                         for link in mission_links(response.body, task, args.election_year)
                     ):
+                        # Only an unexplored election-related link can hide a notice;
+                        # unrelated news left past the cap is not a coverage gap.
                         # Repeated navigation to this batch or earlier pages
                         # does not mean the depth cap prevented exploration.
                         depth_hosts.update(task_hosts)

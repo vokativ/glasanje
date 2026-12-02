@@ -430,7 +430,8 @@ class ElectionIncrementalDiscoveryTests(unittest.TestCase):
                 self._write_json(paths["state"], self._state({"alpha.mfa.gov.rs": "https://alpha.mfa.gov.rs/"}))
                 navigation = '<a href="/mediji/aktuelnosti">Aktuelnosti</a>'
                 notices = '<a href="/mediji/notice-a">News A</a><a href="/mediji/notice-b">News B</a>'
-                extra = '<a href="/mediji/unseen">News C</a>' if has_unseen_link else ''
+                # Only an unexplored election link at the cap means the depth limit may hide a notice.
+                extra = '<a href="/mediji/unseen">Izbori 2026</a>' if has_unseen_link else ''
                 responses = {
                     "https://alpha.mfa.gov.rs/": self._html(navigation),
                     "https://alpha.mfa.gov.rs/mediji/aktuelnosti": self._html(navigation + notices),

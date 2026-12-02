@@ -92,6 +92,34 @@ class ElectionWorkflowTests(unittest.TestCase):
 
             self.assertEqual(runner.print_worklist(candidates), ["current-station"])
 
+    def test_roll_over_archives_only_another_elections_stores_and_never_overwrites(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            data = Path(temporary_directory)
+            old = {"electionId": "2026-parliamentary", "schemaVersion": 1, "notices": [{"stationId": "a"}]}
+            for name in runner.ROLL_OVER_STORES:
+                (data / name).write_text(json.dumps(old), encoding="utf-8")
+
+            # A store that already belongs to the election is left in place.
+            self.assertEqual(runner.roll_over_stores(data, "2026-parliamentary"), [])
+            self.assertTrue((data / "election_candidates.json").exists())
+
+            archived = runner.roll_over_stores(data, "2026-presidential")
+            self.assertEqual(
+                sorted(path.name for path in archived), sorted(runner.ROLL_OVER_STORES)
+            )
+            for name in runner.ROLL_OVER_STORES:
+                self.assertFalse((data / name).exists())
+                kept = json.loads((data / "election_archive" / "2026-parliamentary" / name).read_text("utf-8"))
+                self.assertEqual(kept, old)
+
+            # A different store for the same earlier election must not replace the archive.
+            (data / "election_candidates.json").write_text(
+                json.dumps({**old, "notices": []}), encoding="utf-8"
+            )
+            with self.assertRaisesRegex(runner.RunnerError, "Refusing to overwrite"):
+                runner.roll_over_stores(data, "2026-presidential")
+            self.assertTrue((data / "election_candidates.json").exists())
+
     def test_deep_retry_requires_station_and_resolves_mode_sensitive_limits(self) -> None:
         with self.assertRaises(SystemExit):
             runner.parse_args(["--election-id", "2026-parliamentary", "--mode", "deep-retry"])
