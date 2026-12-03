@@ -5225,9 +5225,27 @@
       "_electionNoticeNote": "Operator authorized a not-published decision on 2026-12-02 after a fresh check of the mission homepage, announcements and activities found no notice for the 27 December 2026 presidential election."
     },
     "st-bh-emb-main": {
-      "electionNoticeStatus": "not-published",
-      "electionNoticeElectionId": "2026-presidential",
-      "_electionNoticeNote": "Operator authorized a not-published decision on 2026-12-02 after the current MFA Bahrain directory listed no mission website or news channel and no notice for the 27 December 2026 presidential election was found."
+      "electionNotice": {
+        "url": "https://x.com/SRBinBahrain/status/2126365197044719974",
+        "title": "https://mfa.rs/mediji/vesti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+        "electionId": "2026-presidential",
+        "electionYear": "2026",
+        "observedAt": "2026-12-03T10:02:00Z",
+        "emailStatus": "no-email-extracted"
+      },
+      "electionEmail": "serbia.consular.bahrain@mfa.rs",
+      "_operatorNote": "Maintainer explicitly approved on 2026-12-03 the embassy's usual published consular contact serbia.consular.bahrain@mfa.rs (listed on its MFA directory page) as the election recipient, because the embassy's own official X account (bio: Званични налог Амбасаде Републике Србије у Краљевини Бахреин) posted on 2026-11-27 https://x.com/SRBinBahrain/status/2126365197044719974, which only links the central MFA presidential registration notice https://mfa.rs/mediji/vesti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu; the post names no email address.",
+      "_electionContactProvenance": {
+        "schemaVersion": 2,
+        "authorization": {
+          "type": "operator"
+        },
+        "electionId": "2026-presidential",
+        "electionYear": "2026",
+        "sourceUrl": "https://x.com/SRBinBahrain/status/2126365197044719974",
+        "title": "https://mfa.rs/mediji/vesti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+        "observedAt": "2026-12-03T10:02:00Z"
+      }
     },
     "st-cl-emb-main": {
       "electionNoticeStatus": "not-published",
@@ -5235,9 +5253,27 @@
       "_electionNoticeNote": "Operator authorized a not-published decision on 2026-12-02 after the current MFA Chile directory listed no mission website or news channel and no notice for the 27 December 2026 presidential election was found."
     },
     "st-gh-emb-main": {
-      "electionNoticeStatus": "not-published",
-      "electionNoticeElectionId": "2026-presidential",
-      "_electionNoticeNote": "Operator authorized a not-published decision on 2026-12-02 after the current MFA Ghana directory listed no mission website or news channel and no notice for the 27 December 2026 presidential election was found."
+      "electionNotice": {
+        "url": "https://x.com/SRBinGhana/status/2126077300374675644",
+        "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ - пријављивање за гласање у иностранству",
+        "electionId": "2026-presidential",
+        "electionYear": "2026",
+        "observedAt": "2026-12-03T10:02:00Z",
+        "emailStatus": "no-email-extracted"
+      },
+      "electionEmail": "milutin.stanojevic@mfa.rs",
+      "_operatorNote": "Maintainer explicitly approved on 2026-12-03 the embassy's usual published contact milutin.stanojevic@mfa.rs (listed on its MFA directory page) as the election recipient, because the embassy's own official X account (bio: Званични налог Амбасаде Републике Србије у Републици Гани) posted on 2026-11-26 https://x.com/SRBinGhana/status/2126077300374675644 announcing registration for voting abroad at the embassy; the post names no email address.",
+      "_electionContactProvenance": {
+        "schemaVersion": 2,
+        "authorization": {
+          "type": "operator"
+        },
+        "electionId": "2026-presidential",
+        "electionYear": "2026",
+        "sourceUrl": "https://x.com/SRBinGhana/status/2126077300374675644",
+        "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ - пријављивање за гласање у иностранству",
+        "observedAt": "2026-12-03T10:02:00Z"
+      }
     },
     "st-zm-emb-main": {
       "electionNotice": {

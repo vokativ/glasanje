@@ -565,12 +565,20 @@ export const COUNTRIES: VotingCountry[] = [
         "embassy": "Ambasada Republike Srbije (Bahrein)",
         "embassyCyr": "Амбасада Републике Србије (Бахреин)",
         "email": "serbia.consular.bahrain@mfa.rs",
-        "electionContactApproval": "unconfirmed",
+        "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "",
         "address": "BLD 899ROAD 3218Manama/Buashirah 332Kingdom of Bahrain",
         "isResident": true,
-        "electionNoticeStatus": "not-published"
+        "electionNotice": {
+          "url": "https://x.com/SRBinBahrain/status/2126365197044719974",
+          "title": "https://mfa.rs/mediji/vesti/predsednicki-izbori-prijavljivanje-za-glasanje-u-inostranstvu",
+          "electionId": "2026-presidential",
+          "electionYear": "2026",
+          "observedAt": "2026-12-03T10:02:00Z",
+          "emailStatus": "no-email-extracted",
+          "emails": []
+        }
       }
     ],
     "aliases": [
@@ -1402,12 +1410,20 @@ export const COUNTRIES: VotingCountry[] = [
         "embassy": "Ambasada Republike Srbije (Gana)",
         "embassyCyr": "Амбасада Републике Србије (Гана)",
         "email": "milutin.stanojevic@mfa.rs",
-        "electionContactApproval": "unconfirmed",
+        "electionContactApproval": "operator-approved",
         "isElectionContactConfirmed": false,
         "website": "",
         "address": "3 Dade Close, GL-043-8875, Labone, Accra, Ghana",
         "isResident": true,
-        "electionNoticeStatus": "not-published"
+        "electionNotice": {
+          "url": "https://x.com/SRBinGhana/status/2126077300374675644",
+          "title": "ПРЕДСЕДНИЧКИ ИЗБОРИ - пријављивање за гласање у иностранству",
+          "electionId": "2026-presidential",
+          "electionYear": "2026",
+          "observedAt": "2026-12-03T10:02:00Z",
+          "emailStatus": "no-email-extracted",
+          "emails": []
+        }
       }
     ],
     "aliases": [
