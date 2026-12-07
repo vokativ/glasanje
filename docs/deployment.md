@@ -9,7 +9,7 @@ The application is retired: the registration deadline for the presidential elect
 | [korakdoglasa.org](https://korakdoglasa.org/) | HTTP 302 to the GitHub Pages page (Firebase Hosting redirect; Cloudflare edge redirect once the retirement procedure below is applied) |
 | [korakdoglasa.com](https://korakdoglasa.com/) | Same as `.org` |
 | [korakdoglasa.rs](https://korakdoglasa.rs/) | Same as `.org` |
-| [коракдогласа.срб](https://коракдогласа.срб/) | Cloudflare edge redirect (HTTP 302). Firebase does not support the Cyrillic domain; the zone keeps one proxied placeholder `A` record (`192.0.2.1`, originless). Its zone Single Redirect rule points at `https://korakdoglasa.com` while the application is live and is deleted when the domain joins the Bulk list. |
+| [коракдогласа.срб](https://коракдогласа.срб/) | Cloudflare edge redirect (HTTP 302) straight to the GitHub Pages page via the account Bulk Redirect list `korakdoglasa_retired` (one hop, no detour through `.com`). Firebase does not support the Cyrillic domain; the zone keeps one proxied placeholder `A` record (`192.0.2.1`, originless). The zone Single Redirect rule that pointed at `https://korakdoglasa.com` has been deleted, since Single Redirects run before Bulk Redirects. |
 
 Redirects must stay 302, never 301, so browsers never pin them. The account-level Bulk Redirect list `korakdoglasa_retired` and its account redirect rule are the edge mechanism for retiring the domains. GitHub Pages serves the `/docs` folder of the `master` branch (landing page `docs/index.html`, `.nojekyll`, https://vokativ.github.io/glasanje/).
 
